@@ -1,0 +1,31 @@
+---
+// The one way the site asks for contact, the same on Home and About:
+// what I am open to, Email as the primary action, the CV second, and the address
+// as plain text so it can be copied when no mail app is set up.
+import Button from "./Button.astro";
+import ExternalLink from "./ExternalLink.astro";
+import { profile } from "../data/profile";
+
+interface Props {
+  /** Also list GitHub and LinkedIn (About). Home already has them in its first screen. */
+  profiles?: boolean;
+}
+const { profiles = false } = Astro.props;
+---
+
+<p class="max-w-measure">{profile.openTo}</p>
+<div class="mt-5 flex flex-wrap gap-3">
+  <Button href={`mailto:${profile.email}`}>Email me</Button>
+  <Button href={profile.cv} variant="plain" download>Download CV (PDF)</Button>
+</div>
+<p class="mt-4 text-sm text-muted">
+  Or write to <span class="font-medium text-text select-all">{profile.email}</span>
+</p>
+{
+  profiles && (
+    <ul class="link-list mt-2 flex flex-wrap gap-x-6" aria-label="Profiles">
+      <li><ExternalLink href={profile.links.github} me>GitHub</ExternalLink></li>
+      <li><ExternalLink href={profile.links.linkedin} me>LinkedIn</ExternalLink></li>
+    </ul>
+  )
+}

@@ -1,5 +1,6 @@
 ---
 import type { Repo } from "../data/site";
+import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
   repos: Repo[];
@@ -24,15 +25,13 @@ const sections = grouped.length
 ---
 
 {sections.map((s) => (
-  <section class="mt-6" aria-label={s.label || undefined}>
-    {s.label && <h3 class="mb-2 text-base font-semibold">{s.label}</h3>}
+  <section class="mt-10" aria-label={s.label || undefined}>
+    {s.label && <h3 class="mb-4 text-base font-semibold">{s.label}</h3>}
     <ul class="divide-y divide-line border-y border-line">
       {s.items.map((r) => (
         <li class="py-3">
           <p class="flex flex-wrap items-baseline justify-between gap-x-4">
-            <a href={r.url} class="font-medium" target="_blank" rel="noopener">
-              {r.name}
-            </a>
+            <ExternalLink href={r.url} class="font-medium">{r.name}</ExternalLink>
             <span class="tabular text-sm text-muted">
               {[r.language, r.year, r.archived ? "archived" : null].filter(Boolean).join(" · ")}
             </span>

@@ -173,7 +173,7 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       </Button>
       <span
         aria-disabled="true"
-        class="inline-flex min-h-11 cursor-not-allowed items-center rounded bg-surface px-4 font-medium text-disabled"
+        class="inline-flex min-h-11 cursor-not-allowed items-center rounded-md bg-surface px-4 font-medium text-disabled"
       >
         Disabled
       </span>
@@ -196,14 +196,14 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       Status messages
     </h2>
     <div class="mt-4 space-y-2">
-      <p class="rounded bg-success-soft px-4 py-2 text-success-text">Saved. The page is live.</p>
-      <p class="rounded bg-accent-soft px-4 py-2 text-accent-text">
+      <p class="rounded-md bg-success-soft px-4 py-2 text-success-text">Saved. The page is live.</p>
+      <p class="rounded-md bg-accent-soft px-4 py-2 text-accent-text">
         The list refreshes every week.
       </p>
-      <p class="rounded bg-warning-soft px-4 py-2 text-warning-text">
+      <p class="rounded-md bg-warning-soft px-4 py-2 text-warning-text">
         Too many requests. Try again in a minute.
       </p>
-      <p class="rounded bg-danger-soft px-4 py-2 text-danger-text">The request failed.</p>
+      <p class="rounded-md bg-danger-soft px-4 py-2 text-danger-text">The request failed.</p>
     </div>
   </section>
 
@@ -329,7 +329,7 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
     </svg>
     <p class="mt-2">
       <span
-        class="inline-block rounded px-2 py-1 text-sm"
+        class="inline-block rounded-md px-2 py-1 text-sm"
         style="background: var(--tooltip-bg); color: var(--tooltip-text)"
       >
         Tooltip: 12 contributions on 3 Nov 2026
@@ -348,12 +348,12 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       <p class="font-mono text-sm" style="color: var(--demo-meta)">
         claude-opus-5-5 · 1.2 s
       </p>
-      <div class="rounded px-4 py-3" style="background: var(--demo-user-bg)">
+      <div class="rounded-md px-4 py-3" style="background: var(--demo-user-bg)">
         <p class="text-sm text-muted">You</p>
         <p>What did you build Hop with?</p>
       </div>
       <div
-        class="rounded border border-line px-4 py-3"
+        class="rounded-md border border-line px-4 py-3"
         style="background: var(--demo-assistant-bg)"
       >
         <p class="text-sm text-muted">Assistant</p>
@@ -367,13 +367,13 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       <p class="font-mono text-sm" style="color: var(--demo-meta)" role="status">
         Writing…
       </p>
-      <p class="rounded bg-warning-soft px-4 py-2 text-warning-text">
+      <p class="rounded-md bg-warning-soft px-4 py-2 text-warning-text">
         The demo is busy. Try again in a minute.
       </p>
-      <p class="rounded bg-danger-soft px-4 py-2 text-danger-text">
+      <p class="rounded-md bg-danger-soft px-4 py-2 text-danger-text">
         The answer could not be loaded.
       </p>
-      <p class="rounded border border-line px-4 py-6 text-center text-muted">
+      <p class="rounded-md border border-line px-4 py-6 text-center text-muted">
         Nothing yet. Ask about one of the projects.
       </p>
     </div>

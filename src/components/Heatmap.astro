@@ -124,7 +124,7 @@ const summary = `${data.total.toLocaleString("en-US")} contributions on GitHub o
       Less
       {[0, 1, 2, 3, 4].map((level) => (
         <span
-          class="inline-block size-[10px] rounded-[2px]"
+          class="inline-block size-[10px] rounded-sm"
           style={`background: ${fill(level)}; ${level === 0 ? "box-shadow: inset 0 0 0 0.5px var(--border)" : ""}`}
         />
       ))}

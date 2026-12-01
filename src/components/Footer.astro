@@ -1,32 +1,20 @@
 ---
 import { profile } from "../data/profile";
 import { version, releaseUrl } from "../data/site";
+import ExternalLink from "./ExternalLink.astro";
 ---
 
 <footer class="border-t border-line text-sm text-muted">
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-8 sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
     <p>Built by {profile.name}</p>
     <ul class="link-list flex flex-wrap gap-x-5">
-      <li>
-        <a href={`mailto:${profile.email}`}>Email</a>
-      </li>
-      <li>
-        <a href={profile.links.github} target="_blank" rel="me noopener">
-          GitHub<span class="sr-only"> (opens in a new tab)</span>
-        </a>
-      </li>
-      <li>
-        <a href={profile.links.linkedin} target="_blank" rel="me noopener">
-          LinkedIn<span class="sr-only"> (opens in a new tab)</span>
-        </a>
-      </li>
-      <li>
-        <a href={profile.links.source} target="_blank" rel="noopener">Source</a>
-      </li>
-      <li>
-        <a href={releaseUrl} class="tabular" target="_blank" rel="noopener">
-          v{version}
-        </a>
+      <li><a href={`mailto:${profile.email}`}>Email</a></li>
+      <li><ExternalLink href={profile.links.github} me>GitHub</ExternalLink></li>
+      <li><ExternalLink href={profile.links.linkedin} me>LinkedIn</ExternalLink></li>
+      <!-- Source and version stay together when the row wraps on phones. -->
+      <li class="flex gap-x-5 whitespace-nowrap">
+        <ExternalLink href={profile.links.source}>Source</ExternalLink>
+        <ExternalLink href={releaseUrl} class="tabular">v{version}</ExternalLink>
       </li>
     </ul>
   </div>
