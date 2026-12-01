@@ -1,10 +1,19 @@
 ---
+import { getCollection } from "astro:content";
 import type { Repo } from "../data/site";
+import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
   repos: Repo[];
 }
 const { repos } = Astro.props;
+
+// A repository that has a story on Work links to it (matched on the story's repo field).
+const stories = new Map(
+  (await getCollection("projects"))
+    .filter((p) => p.data.repo)
+    .map((p) => [p.data.repo!.toLowerCase(), p.id]),
+);
 
 // Grouping by GitHub topic (plan section 5). Until the topics are set on GitHub,
 // every repository falls into one list sorted by year.
@@ -24,20 +33,23 @@ const sections = grouped.length
 ---
 
 {sections.map((s) => (
-  <section class="mt-6" aria-label={s.label || undefined}>
-    {s.label && <h3 class="mb-2 text-base font-semibold">{s.label}</h3>}
+  <section class="mt-10" aria-label={s.label || undefined}>
+    {s.label && <h3 class="mb-4 text-base font-semibold">{s.label}</h3>}
     <ul class="divide-y divide-line border-y border-line">
       {s.items.map((r) => (
         <li class="py-3">
           <p class="flex flex-wrap items-baseline justify-between gap-x-4">
-            <a href={r.url} class="font-medium" target="_blank" rel="noopener">
-              {r.name}
-            </a>
+            <ExternalLink href={r.url} class="font-medium">{r.name}</ExternalLink>
             <span class="tabular text-sm text-muted">
               {[r.language, r.year, r.archived ? "archived" : null].filter(Boolean).join(" · ")}
             </span>
           </p>
           {r.description && <p class="mt-0.5 max-w-measure text-muted">{r.description}</p>}
+          {stories.has(r.name.toLowerCase()) && (
+            <p class="mt-1 text-sm">
+              <a href={`/work/${stories.get(r.name.toLowerCase())}/`}>Read the story</a>
+            </p>
+          )}
         </li>
       ))}
     </ul>

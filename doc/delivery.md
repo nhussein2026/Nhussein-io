@@ -16,11 +16,40 @@ Each entry: date, version or branch, then **Delivered**, **Updated** (changes to
 
 ---
 
+## 2026-12-01 (afternoon) · design audit fixes, `claude/trusting-pascal-ndea6q` (based on `v2-design`)
+
+All 23 findings of the design audit (UI/UX, brand and design system), approved as proposed. Audit IDs in brackets.
+
+**Delivered**
+- `check:a11y`: axe-core against WCAG 2.2 A/AA on every built page, at 360 and 1280px, light and dark; in CI and before each deploy. Shown to fail (28 violations) when the link fix is reverted.
+- Components: `Section` (spacing steps), `ContactBlock`, `ExternalLink`, `Status`.
+- Screenshots: `scripts/capture-screenshots.mjs` (1600×900, light, reduced motion, sample data). Mawaheb: staff workspace cover and public profiles figure; Safha: home page cover. Stories can list `figures`, shown under Screens.
+- `/styleguide`: link roles, spacing steps, radii, project states.
+
+**Updated**
+- Links in running text are underlined in mint again: Preflight's `text-decoration: inherit` had removed every underline (C1).
+- Home: Email, GitHub, LinkedIn and CV in the first screen; the duplicate row above the footer is gone (H2, L3).
+- Story actions are buttons, the first one primary (H1). Every new-tab link shows ↗ and a screen-reader note (M8).
+- Content schema: `status` becomes `state` (Live, In use, Maintained, Archived, Offline) and `context` (M2). Project rows: arrow, dates, team and three stack items, and the state dot (M1, M10). The lead row is larger only with a cover (M4).
+- Story pages on phones: hairline and ink label per section (M3). Mawaheb story trimmed to the five-part format, about 280 words (M11).
+- Heatmap: keyboard scrolling, legend, 12px labels, no clipped month (M6).
+- Spacing: four steps; headings at weight 600; radii 4px and 2px (M7, L4). Skill group "Programming languages" (L1). Footer keeps Source and version together (L5). 404 title at page-title size (L6). Repositories with a story link to it (L7).
+- Header: the N. mark beside the name (M9). Route art links to Journey and stays visible on phones (L2).
+- `doc/questions.md`: D3 answered (mint); B6 now has evidence.
+
+**Notes**
+- B6 blocks the deploy on purpose: safha.dev's code blocks render right to left, against the story's claim. See `doc/questions.md`.
+- Left for me: DevLab's GitHub description breaks the voice rules ("…help us create the ultimate dev toolkit!"); edit it on GitHub (L8). Hop and Eskici have no screenshots yet (Hop is private; Eskici is offline).
+- Mawaheb story cuts, to restore if wanted: the decisions "One codebase, any brand" and "Two languages" (now one sentence), and the "about 2,450 texts translated" figure.
+- Safha's blog list underlines every word of each card (whole cards are links): a Safha styling issue, not this site's.
+
+---
+
 ## 2026-12-01 · Blocker questions, first pass
 
 **Updated**
 - `src/data/profile.ts`: English shows "TOEFL iBT 67 (Nov 2025)" (I5).
-- `doc/questions.md`: answered I3 (safha.dev starts Dec 2023), I5, I7 (closed), D-a and J4 (Hop is public). B6 checked against the safha.dev repository: the left-to-right code blocks are true, the "live example editor" is not.
+- `doc/questions.md`: answered I3 (safha.dev starts Dec 2023), I5, I7 (closed), D-a and J4 (Hop is public). B6 checked against the safha.dev repository: its code sets the code blocks left to right, though the design audit found them right to left on the live site; the "live example editor" is not true.
 
 **Notes**
 - Skipped for later: I1, I4, I6, I8, E (the identity and design work is happening in a separate session), B6 wording, C, J2, J3, J5. B8 is your own review.
@@ -29,7 +58,7 @@ Each entry: date, version or branch, then **Delivered**, **Updated** (changes to
 
 ## 2026-12-01 · Mawaheb story with demo links; hop and learn-turkish reviewed
 
-**Delivered** (`v2-design`, not committed yet)
+**Delivered** (`v2-design`, `43b5a42` and `d0db349`)
 - New story `src/content/projects/mawaheb.md`, written from the Mawaheb portfolio brief: the problem, my part (five areas), key decisions, the result. Solo, June 2025 to now; no code link (the code is private) and no tool names, as the brief asks.
 - Demo links on the story: "Live demo (sample data)" and "Public profiles demo (sample data)", with one line saying the demos run under the fictional name Madar, every record is invented and the code is private.
 - Content schema: `demos` (labelled links) and `demoNote`.

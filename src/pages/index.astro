@@ -3,7 +3,9 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import RouteArt from "../components/RouteArt.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import Button from "../components/Button.astro";
+import Section from "../components/Section.astro";
+import ContactBlock from "../components/ContactBlock.astro";
+import ExternalLink from "../components/ExternalLink.astro";
 import { profile, experience } from "../data/profile";
 
 // Three home cards: Hop, Eskici and Mawaheb (the volunteer platform, live since
@@ -27,31 +29,30 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
     <RouteArt class="mt-8 mb-8 max-w-xl" />
     <p class="max-w-measure">{profile.why}</p>
     <p class="mt-4 text-muted">{profile.now}</p>
+    <!-- How to reach me, in the first screen (plan section 11: "what I do and how to reach me"). -->
+    <ul class="link-list mt-4 flex flex-wrap gap-x-6" aria-label="Contact and profiles">
+      <li><a href={`mailto:${profile.email}`}>Email</a></li>
+      <li><ExternalLink href={profile.links.github} me>GitHub</ExternalLink></li>
+      <li><ExternalLink href={profile.links.linkedin} me>LinkedIn</ExternalLink></li>
+      <li><a href={profile.cv}>CV (PDF)</a></li>
+    </ul>
   </section>
 
-  <section aria-labelledby="work" class="mt-16">
-    <div class="flex items-baseline justify-between gap-4">
-      <h2 id="work" class="text-xl">
-        Selected work
-      </h2>
-      <a href="/work/">All work</a>
-    </div>
-    <div class="mt-2 divide-y divide-line border-b border-line">
+  <Section id="work" title="Selected work" link={{ href: "/work/", label: "All work" }}>
+    <div class="divide-y divide-line border-b border-line">
       {featured.map((p, i) => (
         <ProjectCard project={p} lead={i === 0} />
       ))}
     </div>
-  </section>
+  </Section>
 
   <!-- Experience in three lines; the full history, word for word as on LinkedIn, is on About. -->
-  <section aria-labelledby="experience" class="mt-16">
-    <div class="flex items-baseline justify-between gap-4">
-      <h2 id="experience" class="text-xl">
-        Experience
-      </h2>
-      <a href="/about/#experience">Full history</a>
-    </div>
-    <ul class="mt-4 divide-y divide-line border-y border-line">
+  <Section
+    id="experience"
+    title="Experience"
+    link={{ href: "/about/#experience", label: "Full history" }}
+  >
+    <ul class="divide-y divide-line border-y border-line">
       {experience.map((e) => (
         <li class="flex flex-wrap items-baseline justify-between gap-x-6 py-3">
           <p>
@@ -67,34 +68,9 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
         </li>
       ))}
     </ul>
-  </section>
+  </Section>
 
-  <section aria-labelledby="open" class="mt-16">
-    <h2 id="open" class="text-xl">
-      Open to
-    </h2>
-    <p class="mt-2 max-w-measure">{profile.openTo}</p>
-    <div class="mt-5 flex flex-wrap gap-3">
-      <Button href={`mailto:${profile.email}`}>Email me</Button>
-      <Button href={profile.cv} variant="plain">
-        Download CV (PDF)
-      </Button>
-    </div>
-  </section>
-
-  <ul class="link-list mt-10 flex flex-wrap gap-x-6" aria-label="Elsewhere">
-    <li>
-      <a href={profile.links.github} target="_blank" rel="me noopener">
-        GitHub<span class="sr-only"> (opens in a new tab)</span>
-      </a>
-    </li>
-    <li>
-      <a href={profile.links.linkedin} target="_blank" rel="me noopener">
-        LinkedIn<span class="sr-only"> (opens in a new tab)</span>
-      </a>
-    </li>
-    <li>
-      <a href={profile.cv}>CV</a>
-    </li>
-  </ul>
+  <Section id="open" title="Open to">
+    <ContactBlock />
+  </Section>
 </Base>

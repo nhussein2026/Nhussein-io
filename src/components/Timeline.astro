@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
   items: CollectionEntry<"journey">[];
@@ -26,10 +27,10 @@ const kindLabel = { study: "Study", work: "Work", project: "Project", community:
       </p>
       <div>
         <h3 class="text-base font-semibold">
-          {data.link ? (
-            <a href={data.link} {...(/^https?:/.test(data.link) ? { target: "_blank", rel: "noopener" } : {})}>
-              {data.title}
-            </a>
+          {data.link && /^https?:/.test(data.link) ? (
+            <ExternalLink href={data.link}>{data.title}</ExternalLink>
+          ) : data.link ? (
+            <a href={data.link}>{data.title}</a>
           ) : (
             data.title
           )}

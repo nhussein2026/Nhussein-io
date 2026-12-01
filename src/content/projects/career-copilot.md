@@ -4,7 +4,8 @@ summary: AI skills that guide a job search
 role: Author and maintainer
 team: Solo
 start: Jul 2026
-status: Open source
+state: Maintained
+context: Open source
 stack: [Claude Code skills, Python, GitHub Actions]
 repo: career-copilot
 featured: false

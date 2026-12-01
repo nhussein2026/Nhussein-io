@@ -1,0 +1,26 @@
+---
+// A page section: an h2, an optional link on the right, then the content.
+//
+// Spacing steps used across the site (1rem = 17px), shown on /styleguide:
+//   section        4rem    mt-16   between sections of a page
+//   subsection     2.5rem  mt-10   between blocks headed by an h3
+//   heading        1rem    mt-4    from a heading to its content; between plain list items
+//   title          0.25rem mt-1    from a title to its one-line summary
+interface Props {
+  id: string;
+  title: string;
+  link?: { href: string; label: string };
+  class?: string;
+}
+const { id, title, link, class: className } = Astro.props;
+---
+
+<section aria-labelledby={id} class:list={["mt-16", className]}>
+  <div class="flex items-baseline justify-between gap-4">
+    <h2 id={id} class="text-xl">{title}</h2>
+    {link && <a href={link.href}>{link.label}</a>}
+  </div>
+  <div class="mt-4">
+    <slot />
+  </div>
+</section>

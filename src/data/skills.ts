@@ -19,9 +19,9 @@ const p = {
 } satisfies Record<string, Project>;
 
 export const skills: Skill[] = [
-  { name: "TypeScript", group: "Languages", proof: [p.hop] },
-  { name: "JavaScript", group: "Languages", proof: [p.eskici, p.devlab] },
-  { name: "Python", group: "Languages", proof: [p.careerCopilot] },
+  { name: "TypeScript", group: "Programming languages", proof: [p.hop] },
+  { name: "JavaScript", group: "Programming languages", proof: [p.eskici, p.devlab] },
+  { name: "Python", group: "Programming languages", proof: [p.careerCopilot] },
   { name: "React", group: "Frontend", proof: [p.hop, p.eskici] },
   { name: "Astro", group: "Frontend", proof: [p.safha, p.learnTurkish, p.site] },
   { name: "Node.js and Express", group: "Backend", proof: [p.hop, p.eskici] },
