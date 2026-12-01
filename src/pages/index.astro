@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import RouteArt from "../components/RouteArt.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Button from "../components/Button.astro";
+import ExternalLink from "../components/ExternalLink.astro";
 import { profile, experience } from "../data/profile";
 
 // Three home cards: Hop, Eskici and Mawaheb (the volunteer platform, live since
@@ -27,6 +28,13 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
     <RouteArt class="mt-8 mb-8 max-w-xl" />
     <p class="max-w-measure">{profile.why}</p>
     <p class="mt-4 text-muted">{profile.now}</p>
+    <!-- How to reach me, in the first screen (plan section 11: "what I do and how to reach me"). -->
+    <ul class="link-list mt-4 flex flex-wrap gap-x-6" aria-label="Contact and profiles">
+      <li><a href={`mailto:${profile.email}`}>Email</a></li>
+      <li><ExternalLink href={profile.links.github} me>GitHub</ExternalLink></li>
+      <li><ExternalLink href={profile.links.linkedin} me>LinkedIn</ExternalLink></li>
+      <li><a href={profile.cv}>CV (PDF)</a></li>
+    </ul>
   </section>
 
   <section aria-labelledby="work" class="mt-16">
@@ -81,20 +89,4 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
       </Button>
     </div>
   </section>
-
-  <ul class="link-list mt-10 flex flex-wrap gap-x-6" aria-label="Elsewhere">
-    <li>
-      <a href={profile.links.github} target="_blank" rel="me noopener">
-        GitHub<span class="sr-only"> (opens in a new tab)</span>
-      </a>
-    </li>
-    <li>
-      <a href={profile.links.linkedin} target="_blank" rel="me noopener">
-        LinkedIn<span class="sr-only"> (opens in a new tab)</span>
-      </a>
-    </li>
-    <li>
-      <a href={profile.cv}>CV</a>
-    </li>
-  </ul>
 </Base>
