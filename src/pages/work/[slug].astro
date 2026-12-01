@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/Button.astro";
+import Status from "../../components/Status.astro";
 import { profile } from "../../data/profile";
 import { publicRepoUrl } from "../../data/site";
 
@@ -34,7 +35,7 @@ const links = [
 const dates = d.end ? `${d.start} – ${d.end}` : `${d.start} – now`;
 ---
 
-<Base title={d.title} description={`${d.title}: ${d.summary}. ${d.status}.`}>
+<Base title={d.title} description={`${d.title}: ${d.summary}. ${d.state}.${d.context ? ` ${d.context}.` : ""}`}>
   <article>
     <p class="text-sm">
       <a href="/work/" class="inline-block py-1">
@@ -45,8 +46,9 @@ const dates = d.end ? `${d.start} – ${d.end}` : `${d.start} – now`;
       <h1 class="text-2xl">{d.title}</h1>
       <p class="mt-2 max-w-measure text-lg text-muted">{d.summary}</p>
       <p class="mt-5 text-sm text-muted">
-        <span class="text-text">{d.status}</span>
-        <span aria-hidden="true"> · </span>
+        <Status state={d.state} class="text-text" />{d.context && <span> · {d.context}</span>}
+      </p>
+      <p class="mt-1 text-sm text-muted">
         <time class="tabular">{dates}</time>
         <span aria-hidden="true"> · </span>
         <span>{d.team}</span>

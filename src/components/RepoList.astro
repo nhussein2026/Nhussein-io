@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import type { Repo } from "../data/site";
 import ExternalLink from "./ExternalLink.astro";
 
@@ -6,6 +7,13 @@ interface Props {
   repos: Repo[];
 }
 const { repos } = Astro.props;
+
+// A repository that has a story on Work links to it (matched on the story's repo field).
+const stories = new Map(
+  (await getCollection("projects"))
+    .filter((p) => p.data.repo)
+    .map((p) => [p.data.repo!.toLowerCase(), p.id]),
+);
 
 // Grouping by GitHub topic (plan section 5). Until the topics are set on GitHub,
 // every repository falls into one list sorted by year.
@@ -37,6 +45,11 @@ const sections = grouped.length
             </span>
           </p>
           {r.description && <p class="mt-0.5 max-w-measure text-muted">{r.description}</p>}
+          {stories.has(r.name.toLowerCase()) && (
+            <p class="mt-1 text-sm">
+              <a href={`/work/${stories.get(r.name.toLowerCase())}/`}>Read the story</a>
+            </p>
+          )}
         </li>
       ))}
     </ul>

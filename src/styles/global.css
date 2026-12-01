@@ -179,8 +179,28 @@
     margin-top: 1rem;
   }
   .story li > strong:first-child {
-    display: block;
     font-weight: 600;
+  }
+  /* Key decisions: the title on its own line, the reason below. Other lists keep bold inline. */
+  .story #key-decisions + ul li > strong:first-child {
+    display: block;
+  }
+  .story p + ul {
+    margin-top: 1rem;
+  }
+
+  /*
+    Phones have no label column, so each section opens with a hairline and an ink label.
+    Without them, the bold decision titles read as the headings.
+  */
+  @media (max-width: 639.98px) {
+    .story h2 {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      font-weight: 600;
+    }
   }
 
   @media (min-width: 640px) {

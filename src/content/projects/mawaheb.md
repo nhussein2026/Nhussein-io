@@ -4,8 +4,9 @@ summary: A platform for nurturing gifted students
 role: Designer and sole developer
 team: Solo
 start: Jun 2025
-status: Built for Mawaheb Foundation, a non-profit in Yemen
-stack: [React, Redux Toolkit, Tailwind CSS, Node.js, Express, MongoDB]
+state: Live
+context: Built for Mawaheb Foundation, a non-profit in Yemen
+stack: [React, Node.js, MongoDB, Express, Redux Toolkit, Tailwind CSS]
 demos:
   - label: Live demo (sample data)
     href: https://mawaheb-demo.nhussein.io

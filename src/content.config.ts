@@ -14,7 +14,11 @@ const projects = defineCollection({
       team: z.string(),
       start: z.string(),
       end: z.string().optional(),
-      status: z.string(),
+      // Where the project stands, from a fixed list so the line can be scanned (audit M2).
+      // Running: Live, In use, Maintained. Stopped: Archived, Offline.
+      state: z.enum(["Live", "In use", "Maintained", "Archived", "Offline"]),
+      // Anything else worth one line: who it was for, how it ended.
+      context: z.string().optional(),
       stack: z.array(z.string()),
       // Repository name under github.com/nhussein2026. The link only shows while the
       // repository is public (checked against src/data/repos.json at build time).

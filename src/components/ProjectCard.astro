@@ -1,38 +1,49 @@
 ---
-// One project in a list: title, what it does, where it stands. The whole row is one link.
+// One project in a list: title, what it does, the facts to choose by, and where it stands.
+// The whole row is one link; the arrow says so on phones, where there is no hover.
 // Lists put a hairline between rows (divide-y on the parent).
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
+import Status from "./Status.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
   headingLevel?: "h2" | "h3";
-  /** The lead project on Home: larger title, and its screenshot once one exists. */
+  /** The lead project on Home: its screenshot, and a larger title, once a cover exists. */
   lead?: boolean;
 }
 const { project, headingLevel = "h3", lead = false } = Astro.props;
-const { title, summary, status, cover, coverAlt } = project.data;
+const { title, summary, state, context, start, end, team, stack, cover, coverAlt } = project.data;
 const Heading = headingLevel;
+const showCover = lead && cover;
+const dates = `${start} – ${end ?? "now"}`;
 ---
 
 <article class="group relative py-6">
-  {lead && cover && (
-    <Image
-      src={cover}
-      alt={coverAlt ?? ""}
-      widths={[640, 960, 1600]}
-      sizes="(min-width: 768px) 720px, 100vw"
-      class="mb-5 h-auto w-full rounded-md border border-line"
-    />
-  )}
-  <Heading class:list={[lead ? "text-xl" : "text-lg"]}>
+  {
+    showCover && (
+      <Image
+        src={cover}
+        alt={coverAlt ?? ""}
+        widths={[640, 960, 1600]}
+        sizes="(min-width: 768px) 720px, 100vw"
+        class="mb-5 h-auto w-full rounded-md border border-line"
+      />
+    )
+  }
+  <Heading class:list={[showCover ? "text-xl" : "text-lg"]}>
     <a
       href={`/work/${project.id}/`}
       class="text-text no-underline group-hover:underline after:absolute after:inset-0"
     >
-      {title}
+      {title}<span aria-hidden="true" class="ml-1.5 inline-block text-accent-text">→</span>
     </a>
   </Heading>
   <p class="mt-1 max-w-measure">{summary}</p>
-  <p class="mt-1 text-sm text-muted">{status}</p>
+  <p class="mt-1 text-sm text-muted">
+    <span class="tabular">{dates}</span> · {team} · {stack.slice(0, 3).join(", ")}
+  </p>
+  <p class="mt-1 text-sm text-muted">
+    <Status state={state} class="text-text" />{context && <span> · {context}</span>}
+  </p>
 </article>

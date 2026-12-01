@@ -4,7 +4,8 @@ summary: Tutorials for Arabic-speaking developers
 role: Creator and sole developer
 team: Solo
 start: Dec 2023
-status: Live at safha.dev
+state: Live
+context: My developer blog, in Arabic
 stack: [Astro, MDX, Tailwind CSS]
 live: https://safha.dev
 order: 5
