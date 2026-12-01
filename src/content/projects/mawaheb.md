@@ -13,6 +13,12 @@ demos:
   - label: Public profiles demo (sample data)
     href: https://mawaheb-profiles-demo.nhussein.io
 demoNote: The demos run in your browser under a fictional name, Madar. Every person and record in them is invented. The code is private.
+cover: ../../assets/work/mawaheb-workspace.png
+coverAlt: "The staff workspace in Arabic, right to left, from the demo: totals for users, students and pending role requests, a chart of users by role, and a sidebar grouped into students, reviews, support, programmes, the institute and settings."
+figures:
+  - src: ../../assets/work/mawaheb-profiles.png
+    alt: "The public profiles site in Arabic from the demo, with counts of published profiles, a search by name, skill, field and school, and four student cards."
+    caption: "The public profiles site. It shows only what each student chose to publish, never contact details or grades."
 featured: true
 order: 3
 ---

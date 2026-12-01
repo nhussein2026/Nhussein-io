@@ -8,12 +8,13 @@ interface Props {
   src?: ImageMetadata;
   alt: string;
   caption: string;
+  class?: string;
 }
-const { src, alt, caption } = Astro.props;
+const { src, alt, caption, class: className } = Astro.props;
 ---
 
 {src && (
-  <figure class="my-8">
+  <figure class:list={["my-8", className]}>
     <Image
       src={src}
       alt={alt}

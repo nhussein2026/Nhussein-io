@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/Button.astro";
 import Status from "../../components/Status.astro";
+import Figure from "../../components/Figure.astro";
 import { profile } from "../../data/profile";
 import { publicRepoUrl } from "../../data/site";
 
@@ -82,6 +83,16 @@ const dates = d.end ? `${d.start} – ${d.end}` : `${d.start} – now`;
 
     <div class="story mt-10">
       <Content />
+      {d.figures && d.figures.length > 0 && (
+        <>
+          <h2 id="screens">Screens</h2>
+          <div>
+            {d.figures.map((f, i) => (
+              <Figure src={f.src} alt={f.alt} caption={f.caption} class={i === 0 ? "mt-0" : ""} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   </article>
 
