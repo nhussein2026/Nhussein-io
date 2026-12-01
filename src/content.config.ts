@@ -14,7 +14,11 @@ const projects = defineCollection({
       team: z.string(),
       start: z.string(),
       end: z.string().optional(),
-      status: z.string(),
+      // Where the project stands, from a fixed list so the line can be scanned (audit M2).
+      // Running: Live, In use, Maintained. Stopped: Archived, Offline.
+      state: z.enum(["Live", "In use", "Maintained", "Archived", "Offline"]),
+      // Anything else worth one line: who it was for, how it ended.
+      context: z.string().optional(),
       stack: z.array(z.string()),
       // Repository name under github.com/nhussein2026. The link only shows while the
       // repository is public (checked against src/data/repos.json at build time).
@@ -26,8 +30,14 @@ const projects = defineCollection({
       demos: z.array(z.object({ label: z.string(), href: z.url() })).optional(),
       // One line under the links, such as the demo's stand-in name.
       demoNote: z.string().optional(),
+      // Screenshots: captured by scripts/capture-screenshots.mjs, all framed the same way
+      // (1600×900, light, sample data only). The cover opens the story; figures follow it
+      // under "Screens", each with a caption.
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      figures: z
+        .array(z.object({ src: image(), alt: z.string(), caption: z.string() }))
+        .optional(),
       featured: z.boolean().default(false),
       order: z.number(),
     }),

@@ -20,7 +20,7 @@ Written 17 Nov 2026 on the `v2` branch; first round of answers applied the same 
 ## B. Wording
 
 - **B1–B5**: confirmed as written.
-- **B6** (Safha, "code blocks that stay left to right" and "a live example editor"): **open**. Check against the safha.dev repository.
+- **B6** (Safha, "code blocks that stay left to right" and "a live example editor"): **open, and now blocks the deploy.** Checked on 1 Dec 2026: on safha.dev the code blocks render right to left (`pre` and `code` computed as `rtl`, right-aligned; `# Output:` shows as `:Output #`). A `TO CONFIRM` marker sits above the line in `src/content/projects/safha.md`. Fix Safha's code-block CSS (`dir="ltr"` on `pre`), or change the sentence. The live example editor is still unchecked.
 - **B7**: done (see A4).
 - **B8** (Journey milestone lines): **open**. You will check each one against its repository.
 
@@ -52,7 +52,7 @@ Change any of these and I will follow it.
 | # | Used | Where to change |
 | --- | --- | --- |
 | D2 | Light and dark, following the device; no toggle | `src/styles/tokens.css` |
-| D3 | Accent blue `#205bc4` (light) / `#82affc` (dark), now OKLCH tokens in `src/styles/tokens.css`, approved 17 Nov. **Is there a specific blue from your LinkedIn cover?** Send the hex. | `src/styles/tokens.css` (then `public/favicon.svg`, `src/layouts/Base.astro`; `bun run check:contrast` says if they drift) |
+| D3 | **Answered 17 Nov:** one calm mint, `#2f9379` (light) / `#7ed1b7` (dark), replacing the first blue (see `doc/delivery.md`, 17 Nov late). Ink buttons and links, mint for link underlines, the route, the logo and project-state dots. | `src/styles/tokens.css` (then `public/favicon.svg`, `src/layouts/Base.astro`; `bun run check:contrast` says if they drift) |
 | D4 | Inter + JetBrains Mono, self-hosted | `src/styles/global.css` |
 | D5 | "Build. Learn. Grow." is **not** used anywhere | — |
 | D10 | Heatmap kept, drawn at build time on Journey | `src/components/Heatmap.astro` |

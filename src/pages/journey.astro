@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import Timeline from "../components/Timeline.astro";
 import RepoList from "../components/RepoList.astro";
 import Heatmap from "../components/Heatmap.astro";
+import Section from "../components/Section.astro";
 import { repos } from "../data/site";
 
 const milestones = (await getCollection("journey")).sort((a, b) =>
@@ -20,27 +21,18 @@ const milestones = (await getCollection("journey")).sort((a, b) =>
     The path so far, newest first. Early and unfinished work is listed as what it is.
   </p>
 
-  <section aria-labelledby="milestones" class="mt-10">
-    <h2 id="milestones" class="mb-5 text-xl">
-      Milestones
-    </h2>
+  <Section id="milestones" title="Milestones">
     <Timeline items={milestones} />
-  </section>
+  </Section>
 
-  <section aria-labelledby="activity" class="mt-16">
-    <h2 id="activity" class="mb-4 text-xl">
-      The last twelve months on GitHub
-    </h2>
+  <Section id="activity" title="The last twelve months on GitHub">
     <Heatmap />
-  </section>
+  </Section>
 
-  <section aria-labelledby="repos" class="mt-16">
-    <h2 id="repos" class="text-xl">
-      Public repositories
-    </h2>
-    <p class="mt-2 text-muted">
+  <Section id="repos" title="Public repositories">
+    <p class="text-muted">
       {repos.length} reviewed repositories so far. More are added as each one is reviewed.
     </p>
     <RepoList repos={repos} />
-  </section>
+  </Section>
 </Base>

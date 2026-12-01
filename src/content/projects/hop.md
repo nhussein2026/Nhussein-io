@@ -5,7 +5,8 @@ role: Designer and sole developer
 team: Solo
 start: Sep 2026
 end: Oct 2026 (v1)
-status: In daily use
+state: In use
+context: Used every day
 stack: [TypeScript, React, Node.js, SQLite]
 repo: hop
 featured: true
