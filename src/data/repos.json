@@ -35,6 +35,23 @@
     "archived": false
   },
   {
+    "name": "learn-turkish",
+    "description": "A website where I write up and practise the Turkish I study: words, suffixes, grammar and practice.",
+    "topics": [
+      "astro",
+      "language-learning",
+      "personal-project",
+      "preact",
+      "tailwindcss",
+      "turkish"
+    ],
+    "language": "Astro",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/learn-turkish",
+    "homepage": "https://learn-turkish.nhussein.io/",
+    "archived": false
+  },
+  {
     "name": "Rafiq-ai",
     "description": "Prototype Arabic/English AI companion that shares Islamic guidance only from verified sources (Hacktoberfest Hack Day Istanbul 2026).",
     "topics": [

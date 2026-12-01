@@ -97,7 +97,7 @@ Done when: the live site serves the new PDF and shows the credit line.
 | Part | Decision | In the new site |
 | --- | --- | --- |
 | Hero, about, skills, experience, projects, contact | Rewrite and split into pages | Home, Work, Journey, About |
-| `/resources` | Drop | Redirects to `/journey`; the list lives on in the Software-Engineering-Resources repository |
+| `/resources` | Drop | Redirects to `/journey` (the Software-Engineering-Resources repository was deleted on 1 Dec 2026) |
 | `/github-profile` | Replace | Redirects to `/journey`; the repository list is built in advance, so no browser calls GitHub |
 | Contribution heatmap | Drop | It loads data from a third-party service |
 | Custom cursor, side rails, numbered headings, navy and mint | Remove | They are the v4 template |
@@ -437,7 +437,7 @@ The site launches only when every line is ticked.
 
 The one place to see what is done and what remains. Updated at the end of every work session; what was delivered in each session is logged in `doc/delivery.md`, and answers I still owe are in `doc/questions.md`.
 
-Last updated: **24 Nov 2026, quiz-managemnt-system GitHub settings** · current version `2.0.0-alpha.1` · next release `v2.0.0-beta.1`
+Last updated: **1 Dec 2026, Mawaheb story; hop and learn-turkish reviewed** · current version `2.0.0-alpha.1` · next release `v2.0.0-beta.1`
 
 Legend: `[x]` done · `[ ]` to do · *(me)* needs my answer or action · *(Claude)* Claude builds it.
 
@@ -480,7 +480,8 @@ Legend: `[x]` done · `[ ]` to do · *(me)* needs my answer or action · *(Claud
 - [ ] Skills with proof: final yes or no (D1) *(me)*
 - [ ] Screenshots, 2–4 per story *(me; Claude for Hop)*
 - [ ] Eskici demo or walkthrough link (D8) *(me)*
-- [ ] Volunteer platform story: only after its launch
+- [x] Volunteer platform story: **Mawaheb** (`/work/mawaheb/`), from the project brief, with both demo links labelled "(sample data)" and a note that the demos run under the fictional name Madar; third home card instead of career-copilot (1 Dec)
+- [ ] Mawaheb screenshots: the four demo screenshots from the brief into the story *(Claude, after your OK)*
 
 ### Visibility and GitHub
 
@@ -488,7 +489,7 @@ Legend: `[x]` done · `[ ]` to do · *(me)* needs my answer or action · *(Claud
 - [x] Launch set: DevLab, career-copilot. livecodes is a milestone (forks are never listed). Rafiq-ai and Ghiras stay off until reviewed.
 - [ ] Review standard for the remaining repositories, written together, following the plan *(me + Claude, next)*
 - [ ] Repository review: decide D-a to D-e *(me; no longer blocks launch, everything unreviewed is off the site)*
-- [ ] Repository review, one repository at a time, tracked in `doc/repo-checklist.md` (public, 8 of 43 done) and `doc/private/repo-checklist-private.md` (private, never committed):
+- [ ] Repository review, one repository at a time, tracked in `doc/repo-checklist.md` (public, 10 of 43 done) and `doc/private/repo-checklist-private.md` (private, never committed):
   - [x] DevLab: data removed from history, dead tools removed, README to the README Standard v1.1, MIT licence, PR template, Snippets formatting fixed *(pushed 19 Nov)*
   - [x] **DevLab review: done (19 Nov).** Deferred, not blocking: description, website and `university-project` topic; 3 good-first-issues; GitHub Support purge of old PR commits; AI-use and Learning lines in its README *(me, later)*
   - [x] livecodes: Journey milestone only, nothing to change (20 Nov)
@@ -496,10 +497,12 @@ Legend: `[x]` done · `[ ]` to do · *(me)* needs my answer or action · *(Claud
   - [x] Rafiq-ai: history checked (no secrets, no real data, 32 tests pass), README to the README Standard v1.1 with status Archived, `NOTICE` split from `LICENSE`, on `SHOWN`, Hack Day milestone linked again. description and `hackathon` topic set, repository archived *(pushed 22 Nov, `ed9ae49`)*
   - [x] brewhaus-practicum-learning-travel-agency (Wanderly Travel): history checked (no secrets, no `.env`, no real data; sample reviews, credited Wikimedia photos), README to the README Standard v1.1 with status Completed, detail moved to `docs/`, client-pitch wording softened, description and `university-project` topic set, wiki off, on `SHOWN` *(pushed 22 Nov, `ca662c2`)*
   - [x] quiz-managemnt-system (first Java app, OOP course, Dec 2022 – Jan 2023): history kept as is; README to the README Standard v1.1 with status Archived, the March 2023 README's setup screenshots moved into `docs/images/` (a private schema name covered); duplicate `quiz-management-system` deleted; renamed back from `-old`; on `SHOWN`, First Java milestone linked again *(pushed by me 22 Nov, `35cd1a7`)*. Description, `university-project` topic, wiki off, archived (24 Nov)
+  - [x] learn-turkish: history safe; README to the README Standard v1.1, status Active; unused chatbot `.docx` and legacy README removed; canonical and sitemap fixed to `learn-turkish.nhussein.io`; description, `personal-project` topic, wiki off; on `SHOWN`; Astro proof in skills *(pushed 1 Dec, `3fcef5b`)*
+  - [x] Software-Engineering-Resources: deleted (copyrighted books and third-party roadmaps) *(1 Dec)*
 - [ ] READMEs as the source (`doc/readme-standard.md`): `fetch-repos.mjs` reads Project Journey and Project Status from each public README; Journey shows them
 - [x] README Standard v1.1 (`doc/github-readme-standard.md`): format contract, Project Facts, status definitions, Learning, Credits, No Real Data
 - [ ] Apply the README Standard to each repository (DevLab and this repository done)
-- [ ] Hop repository public, or remove the link from the CV (D-a) *(me)*
+- [x] Hop repository public (D-a): public mirror since 28 Nov; reviewed 1 Dec, safe. Left: README says v1.5.1 (now v1.5.3, fix in the private repo), `personal-project` topic, website field *(me)*
 - [ ] Repository descriptions and topics set on GitHub, so Journey can group by topic *(me)*
 
 ### Design

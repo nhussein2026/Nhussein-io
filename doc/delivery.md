@@ -16,6 +16,27 @@ Each entry: date, version or branch, then **Delivered**, **Updated** (changes to
 
 ---
 
+## 2026-12-01 · Mawaheb story with demo links; hop and learn-turkish reviewed
+
+**Delivered** (`v2-design`, not committed yet)
+- New story `src/content/projects/mawaheb.md`, written from the Mawaheb portfolio brief: the problem, my part (five areas), key decisions, the result. Solo, June 2025 to now; no code link (the code is private) and no tool names, as the brief asks.
+- Demo links on the story: "Live demo (sample data)" and "Public profiles demo (sample data)", with one line saying the demos run under the fictional name Madar, every record is invented and the code is private.
+- Content schema: `demos` (labelled links) and `demoNote`.
+- Home: Mawaheb is the third card; career-copilot moves to Work only (order 4), Safha to 5.
+
+**Updated**
+- Story header links (live, demos, code) open in a new tab, marked for screen readers, like the site's other external links.
+
+**Notes**
+- learn-turkish review done (learn-turkish `main`, `3fcef5b`): history safe; README to the README Standard v1.1 (Active, no AI-use line, as decided today); unused chatbot vocabulary `.docx` and the legacy README removed; canonical links and sitemap fixed from `learn-turkish.io` to `learn-turkish.nhussein.io`; description, `personal-project` topic, wiki off. Added to `SHOWN`; still Astro proof in skills.
+- Decided: READMEs no longer carry an AI-use line, except repositories built before AI tools.
+- Software-Engineering-Resources deleted from GitHub (copyrighted book PDFs and third-party roadmaps; nothing of mine).
+- hop review: history safe (3 release commits, made-up test data, noreply email). Left for me: README version line (v1.5.1 → v1.5.3, in the private repo), `personal-project` topic, website field. Then hop joins `SHOWN`.
+- Mawaheb repository: stays private; the Mawaheb-platform organisation has no public repositories.
+- The 8 old, archived Mawaheb drafts were deleted from GitHub, with no local copy kept: everything is in the current Mawaheb repository, which the foundation has approved. `Mawaheb` is now the only Mawaheb repository.
+
+---
+
 ## 2026-11-22 · quiz-managemnt-system review done
 
 **Delivered** (quiz-managemnt-system `main`, committed and pushed by me as `35cd1a7`)

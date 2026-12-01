@@ -13,6 +13,7 @@ const SHOWN = new Set([
   "Rafiq-ai",
   "brewhaus-practicum-learning-travel-agency",
   "quiz-managemnt-system",
+  "learn-turkish",
 ]);
 
 async function main() {

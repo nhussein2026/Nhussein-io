@@ -16,7 +16,7 @@ Private repositories are tracked in `doc/private/repo-checklist-private.md`, whi
 
 **On the site:** Journey lists only reviewed repositories (the `SHOWN` list in `scripts/fetch-repos.mjs`). The portfolio launches with the reviewed ones; each repository joins the list when its review is done, so the launch does not wait for all 43. Repositories marked *on site* are on the list.
 
-**Progress:** 8 of 43 done (34 own, 9 forks; 2 deleted) · 5 on the site (DevLab, career-copilot, Rafiq-ai, brewhaus-practicum-learning-travel-agency, quiz-managemnt-system).
+**Progress:** 10 of 43 done (34 own, 9 forks; 3 deleted) · 6 on the site (DevLab, career-copilot, Rafiq-ai, brewhaus-practicum-learning-travel-agency, quiz-managemnt-system, learn-turkish).
 
 ## Own repositories
 
@@ -25,15 +25,15 @@ Private repositories are tracked in `doc/private/repo-checklist-private.md`, whi
 - [x] ~~**Rafiq-ai**~~ · 2026-10 · hackathon (Hack Day Istanbul); archived · *on site* · done 22 Nov 2026
 - [x] ~~**brewhaus-practicum-learning-travel-agency**~~ · 2026-10 · BrewHaus Practicum (Wanderly Travel) · *on site* · done 22 Nov 2026
 - [x] ~~**career-copilot**~~ · 2026-07 · has a story page · *on site* · done 20 Nov 2026
-- [ ] **Software-Engineering-Resources** · 2026-05
+- [x] ~~**Software-Engineering-Resources** · 2026-05 [deleted 1 Dec 2026: copies of copyrighted books and third-party roadmaps, none of it my own work]~~
 - [ ] **Assignment--3---AI-Agent-with-Tools** · 2026-05 · course assignment; hidden from Journey (D-c)
 - [ ] **ai-local-agent-assignment-2** · 2026-05 · course assignment; hidden from Journey (D-c)
 - [ ] **ai-bootcamp-assignment-1** · 2026-05 · course assignment; hidden from Journey (D-c)
-- [ ] **learn-turkish** · 2026-04 · backlink to nhussein.io planned
+- [x] ~~**learn-turkish**~~ · 2026-04 · README to the Standard v1.1, Active; unused files removed; site URL fixed; backlink to nhussein.io planned · *on site* · done 1 Dec 2026
 - [ ] **toefl-resources** · 2026-03
 - [ ] **interview-prep** · 2026-02
 - [ ] **Ghiras** · 2026-01 · off the site until reviewed
-- [x] ~~**breva** · 2026-01 [deleted as old not related and repo that did not have any real value]~~
+- [x] ~~**breva** · 2026-01 [deleted as old not related and repo that did not have any real value there werw breva-web we convert it to breva and it is ready and i remeber that it follow our standards]~~
 
 ### 2025
 
