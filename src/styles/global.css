@@ -85,8 +85,14 @@
     text-wrap: balance;
   }
 
+  /*
+    Links are ink with a mint underline. Tailwind's Preflight sets text-decoration: inherit on
+    every link, so the underline has to be switched on here, not only styled. Links that are
+    not running text (header, buttons, project titles) opt out with no-underline.
+  */
   a {
     color: var(--link);
+    text-decoration-line: underline;
     text-underline-offset: 0.2em;
     text-decoration-thickness: 1px;
     text-decoration-color: var(--link-underline);
