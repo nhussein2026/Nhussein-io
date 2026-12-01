@@ -20,7 +20,7 @@ Written 17 Nov 2026 on the `v2` branch; first round of answers applied the same 
 ## B. Wording
 
 - **B1–B5**: confirmed as written.
-- **B6** (Safha, "code blocks that stay left to right" and "a live example editor"): **open**. Check against the safha.dev repository.
+- **B6** (Safha, "code blocks that stay left to right" and "a live example editor"): **open**. Checked 1 Dec against the safha.dev repository: the left-to-right code blocks are true (`CodeBlock.astro`, `dir="ltr"`); the "live example editor" is not (there is only an editor-style code window for display and an admin rich-text editor for writing posts). Choose the replacement wording or drop that bullet.
 - **B7**: done (see A4).
 - **B8** (Journey milestone lines): **open**. You will check each one against its repository.
 
@@ -39,7 +39,7 @@ Since 20 Nov, Journey lists only reviewed repositories (the `SHOWN` list in `scr
 
 | # | Question |
 | --- | --- |
-| D-a | The **Hop repository** is private. Its story links to GitHub automatically once it is public. The CV links `github.com/nhussein2026/hop`, which shows visitors a 404 until then. |
+| D-a | **Answered 1 Dec: Hop is public now (checked with `gh`), same name and link; the CV link works.** ~~The **Hop repository** is private.~~ Its story links to GitHub automatically once it is public. The CV links `github.com/nhussein2026/hop`, which shows visitors a 404 until then. |
 | D-b | Is `non-profit-association-backend/-frontend` (Feb 2025) the volunteer project you are keeping private? *Hidden for now.* |
 | D-c | Should course-assignment repositories (`ai-bootcamp-assignment-1`, `ai-local-agent-assignment-2`, `Assignment--3---AI-Agent-with-Tools`) show on Journey? *Hidden for now.* **`brewhaus-practicum-learning-travel-agency`: answered 22 Nov, shown after its README rewrite.** |
 | D-d | Should the Al Sharq Forum IT-support volunteering (on the CV) be a Journey milestone? *Not added.* |
@@ -81,11 +81,11 @@ Fixes already made are ticked in plan section 14. These need you:
 | --- | --- |
 | I1 | About says "going deeper into the foundations and into machine learning". The claim ladder allows "studying machine learning" only from Mar 2027. Because About is LinkedIn word for word (A4), change both, for example to "statistics and Python now, machine learning next". Your wording? |
 | I2 | About ends with "You can see my work at github.com/nhussein2026". On the site, link to `/work/`? Same LinkedIn question as I1. |
-| I3 | Safha has three start dates: site Dec 2023, LinkedIn Jul 2024, CV Feb 2025. Which one, everywhere? Then it gets a Journey line. |
+| I3 | Safha has three start dates: site Dec 2023, LinkedIn Jul 2024, CV Feb 2025. Which one, everywhere? Then it gets a Journey line. **Answered 1 Dec: Dec 2023 for safha.dev (the live site's own history is the truth); the bootcamp Safha is a separate project.** Update LinkedIn and the CV to match; then it gets a Journey line. |
 | I4 | Eskici's code link goes to `github.com/3skici`, the name the plan dropped. Rename the GitHub organisation, or keep the URL with the neutral label "Code on GitHub"? |
-| I5 | TOEFL is shown without a score. Add the score, or leave it as is? |
+| I5 | TOEFL is shown without a score. Add the score, or leave it as is? **Answered 1 Dec: show it, "TOEFL iBT 67 (Nov 2025)"; applied in `src/data/profile.ts`. The score expires 1 Nov 2027; remove it then.** |
 | I6 | Heatmap: keep it knowingly (it reads an undocumented GitHub page that may change, and it shows quiet months up close) or drop it? |
-| I7 | Until the 27 Nov GitHub cleanup, hide repositories with no description from Journey? |
+| I7 | ~~Until the 27 Nov GitHub cleanup, hide repositories with no description from Journey?~~ **Closed 1 Dec: the `SHOWN` allowlist already keeps them off; no extra rule.** |
 | I8 | Ghiras is no longer used as proof in skills. Clean up its README and description and add it back, or leave it out? |
 | I9 | The review notes the plan reserves November for LinkedIn, the CV, GitHub and Gate 2, with site work from 8 Jan. Keep site work paused until then, apart from answers here? |
 
@@ -98,7 +98,7 @@ Done: status first in the metadata line; the "How AI was used" box removed from 
 | J1 | **Screenshot.** One of the Today view with test data, 1600 × 900, under the header; later the phone PWA view. I can make it from Hop's test data if you give me access, or you take it. |
 | J2 | **The result.** Proposed: a fact line "6 releases · 40 test files · in daily use since Oct 2026", then one sentence such as "I've used it every day since v1; it holds my study, habit and career plans." Is that true as written? |
 | J3 | **What I would change.** My earlier draft: "I would design for two devices from day one. Hop started as a single SQLite file on one machine, and using it from my phone came later." True, or what is? |
-| J4 | **Code link.** Hop is private. Add "Code: private for now; a public copy is planned"? Only if a public copy really is planned. |
+| J4 | **Answered 1 Dec: Hop is public, so the story links to the code.** ~~**Code link.**~~ Hop is private. Add "Code: private for now; a public copy is planned"? Only if a public copy really is planned. |
 | J5 | **Offline sync.** How do you handle the phone and laptop both changing data offline (last write wins, the server decides, merge, or the phone is read-only offline)? One sentence on this turns the PWA line into a decision. |
 | J6 | ~~**AI notes on other stories.**~~ **Answered 17 Nov:** removed everywhere. The box read as forced; where AI matters (Hop), "My part" already says how it was used. |
 

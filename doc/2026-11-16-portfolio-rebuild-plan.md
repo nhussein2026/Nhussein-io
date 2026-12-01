@@ -33,7 +33,7 @@ Facts used on About, with the same wording as LinkedIn:
 | EARTech | Software Engineer Intern, Dec 2023 – Feb 2024 |
 | M.Sc. | Computer Engineering (thesis), İTÜ, Sep 2026 – present; the entry carries one line: "Turkish language preparation year" |
 | B.Sc. | Software Engineering, İstanbul Nişantaşı Üniversitesi, Oct 2021 – Jul 2025 |
-| Languages | Arabic (native), English (TOEFL iBT), Turkish (A2, working toward C1) |
+| Languages | Arabic (native), English (TOEFL iBT 67, Nov 2025), Turkish (A2, working toward C1) |
 | Open source | livecodes PR #905, merged: Astro language **documentation** |
 
 Voice: first person, calm, plain and specific. One idea per sentence. No keyword lists. Retired words: "passionate", "thrilled", "robust", "exciting endeavors", "revolutionizing".
@@ -539,7 +539,7 @@ Open, see `doc/questions.md` section I:
 - [ ] Safha: one start date used everywhere (site Dec 2023, LinkedIn Jul 2024, CV Feb 2025) *(me)*
 - [ ] Safha: a Journey milestone, once the date is settled *(me, then Claude)*
 - [ ] Eskici: the code link goes to `github.com/3skici`; rename the organisation or relabel the link *(me)*
-- [ ] TOEFL: add the score or leave it as is *(me)*
+- [x] TOEFL: score shown, "TOEFL iBT 67 (Nov 2025)" (I5, 1 Dec); remove it after 1 Nov 2027
 - [ ] Heatmap: keep it knowingly (it reads an undocumented GitHub page, and shows quiet months) or drop it *(me)*
 - [ ] Journey: hide repositories with no description until the GitHub cleanup *(me: yes or no)*
 - [ ] GitHub cleanup (27 Nov block): descriptions, typos, topics; this fixes the Journey list *(me)*

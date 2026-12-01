@@ -16,6 +16,17 @@ Each entry: date, version or branch, then **Delivered**, **Updated** (changes to
 
 ---
 
+## 2026-12-01 · Blocker questions, first pass
+
+**Updated**
+- `src/data/profile.ts`: English shows "TOEFL iBT 67 (Nov 2025)" (I5).
+- `doc/questions.md`: answered I3 (safha.dev starts Dec 2023), I5, I7 (closed), D-a and J4 (Hop is public). B6 checked against the safha.dev repository: the left-to-right code blocks are true, the "live example editor" is not.
+
+**Notes**
+- Skipped for later: I1, I4, I6, I8, E (the identity and design work is happening in a separate session), B6 wording, C, J2, J3, J5. B8 is your own review.
+
+---
+
 ## 2026-12-01 · Mawaheb story with demo links; hop and learn-turkish reviewed
 
 **Delivered** (`v2-design`, not committed yet)

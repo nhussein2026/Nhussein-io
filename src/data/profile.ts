@@ -83,6 +83,6 @@ export const education = [
 
 export const languages = [
   { name: "Arabic", level: "native" },
-  { name: "English", level: "TOEFL iBT" },
+  { name: "English", level: "TOEFL iBT 67 (Nov 2025)" }, // score valid until 1 Nov 2027; drop it then
   { name: "Turkish", level: "A2, working toward C1" },
 ];
