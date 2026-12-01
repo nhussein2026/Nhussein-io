@@ -4,6 +4,25 @@ All notable changes to nhussein.io. The format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
+### Added
+- Accessibility check in CI and before each deploy: axe-core, WCAG 2.2 A and AA, every page at phone and laptop width in both themes.
+- Screenshots on the Mawaheb and Safha stories, with a script that captures them the same way each time.
+- Project state (Live, In use, Maintained, Archived, Offline) with a dot, and dates, team and stack on every project row.
+- The N. mark beside the name in the header.
+- Contact links (Email, GitHub, LinkedIn, CV) in Home's first screen.
+- Heatmap legend; Journey links repositories to their stories.
+
+### Changed
+- Story actions (live site, demos, code) are buttons.
+- One contact block on Home and About; one spacing scale; headings at weight 600; two corner radii.
+- Every link that opens a new tab shows ↗.
+- The Mawaheb story follows the five-part format.
+
+### Fixed
+- Links in running text are underlined again (WCAG 1.4.1).
+- The heatmap can be scrolled by keyboard, and its labels are no longer 10px or clipped.
+- Story section labels are visible on phones.
+
 ## [2.0.0-alpha.1] - Unreleased
 
 The site is rebuilt from scratch on Astro. Work in progress on the `v2` branch; not live yet.
