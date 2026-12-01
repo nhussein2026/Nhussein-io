@@ -22,6 +22,10 @@ const projects = defineCollection({
       // Any other code link, such as a GitHub organisation.
       code: z.url().optional(),
       live: z.url().optional(),
+      // Demo sites with sample data, each with its own label ("Live demo (sample data)").
+      demos: z.array(z.object({ label: z.string(), href: z.url() })).optional(),
+      // One line under the links, such as the demo's stand-in name.
+      demoNote: z.string().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       featured: z.boolean().default(false),

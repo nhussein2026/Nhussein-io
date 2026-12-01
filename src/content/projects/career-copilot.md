@@ -7,8 +7,8 @@ start: Jul 2026
 status: Open source
 stack: [Claude Code skills, Python, GitHub Actions]
 repo: career-copilot
-featured: true
-order: 3
+featured: false
+order: 4
 ---
 
 ## The problem

@@ -25,6 +25,7 @@ const { Content } = await render(project);
 const repoUrl = publicRepoUrl(d.repo);
 const links = [
   d.live && { href: d.live, label: `Live: ${new URL(d.live).host}` },
+  ...(d.demos ?? []),
   repoUrl && { href: repoUrl, label: "Code on GitHub" },
   !repoUrl && d.code && { href: d.code, label: "Code on GitHub" },
 ].filter(Boolean) as { href: string; label: string }[];
@@ -56,11 +57,15 @@ const dates = d.end ? `${d.start} – ${d.end}` : `${d.start} – now`;
         <ul class="link-list mt-2 flex flex-wrap gap-x-6">
           {links.map((l) => (
             <li>
-              <a href={l.href}>{l.label}</a>
+              <a href={l.href} target="_blank" rel="noopener">
+                {l.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
             </li>
           ))}
         </ul>
       )}
+      {d.demoNote && <p class="mt-1 max-w-measure text-sm text-muted">{d.demoNote}</p>}
     </header>
 
     {d.cover && (
