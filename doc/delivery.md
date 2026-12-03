@@ -25,6 +25,7 @@ Each entry: date, version or branch, then **Delivered**, **Updated** (changes to
 **Updated**
 - Mawaheb story rewritten in plain words to match LinkedIn: "talented", not "gifted" (Mawaheb means "talents"); volunteer work; state In development instead of Live; the demo note says every *student* is invented, since the admin account carries my name.
 - "What I would change" dropped from the story format for every story (C and J3 closed).
+- Story trimmed to 245 words: dropped the repeated "still in development" (the state says it), "with nothing to install", and "never shows contact details or grades" (the screenshot caption says it).
 
 **Notes**
 - The real platform is not online yet (Mawaheb decision 0002, 4 Nov 2026); only the Madar demo is live.

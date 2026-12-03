@@ -482,7 +482,7 @@ Legend: `[x]` done · `[ ]` to do · *(me)* needs my answer or action · *(Claud
 - [x] Volunteer platform story: **Mawaheb** (`/work/mawaheb/`), from the project brief, with both demo links labelled "(sample data)" and a note that the demos run under the fictional name Madar; third home card instead of career-copilot (1 Dec)
 - [x] Mawaheb screenshots: staff workspace (cover) and public profiles (figure), 1 Dec
 - [x] Mawaheb story matches LinkedIn (3 Dec): "talented", not "gifted"; volunteer work; state **In development** (the real platform is not deployed; only the demo is live); plain wording. On LinkedIn Projects with the demo link
-- [ ] Mawaheb: trim the story after your read-through (about 260 words; the plan allows 250) *(me)*
+- [x] Mawaheb story trimmed to 245 words (3 Dec)
 
 ### Visibility and GitHub
 

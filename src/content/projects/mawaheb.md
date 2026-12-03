@@ -41,8 +41,8 @@ I volunteered to build it, and I have worked on it alone since June 2025, from t
 
 - **Roles from a list of permissions** A new role is a new mix of permissions, so it needs no new code.
 - **Reports that can't be changed quietly** Once a term report is submitted, it is locked. A correction is saved as a new version, with the reason.
-- **Private by default** A profile goes public only when the student publishes it and the foundation approves, and for younger students a parent agrees too. It never shows contact details or grades.
+- **Private by default** A profile goes public only when the student publishes it and the foundation approves, and for younger students a parent agrees too.
 
 ## The result
 
-The platform is still in development. In the demo you can try all 14 roles, in Arabic or English, with nothing to install. Tests run on every change, including a browser test of every role in both languages.
+In the demo you can try all 14 roles, in Arabic or English. Tests run on every change, including a browser test of every role in both languages.
