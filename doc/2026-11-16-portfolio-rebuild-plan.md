@@ -436,7 +436,7 @@ The site launches only when every line is ticked.
 
 The one place to see what is done and what remains. Updated at the end of every work session; what was delivered in each session is logged in `doc/delivery.md`, and answers I still owe are in `doc/questions.md`.
 
-Last updated: **3 Dec 2026, Mawaheb story finished; on LinkedIn Projects** · current version `2.0.0-alpha.1` · next release `v2.0.0-beta.1`
+Last updated: **3 Dec 2026, Mawaheb finished; Safha date and editor claim fixed** · current version `2.0.0-alpha.1` · next release `v2.0.0-beta.1`
 
 Legend: `[x]` done · `[ ]` to do · *(me)* needs my answer or action · *(Claude)* Claude builds it.
 
@@ -473,7 +473,7 @@ Legend: `[x]` done · `[ ]` to do · *(me)* needs my answer or action · *(Claud
 - [x] Hop, Eskici, career-copilot, Safha stories drafted
 - [x] Story dates for Hop, Eskici, Safha (A1–A3)
 - [x] About text from LinkedIn (A4)
-- [ ] Safha wording checked against safha.dev (B6) *(me)*
+- [ ] Safha wording checked against safha.dev (B6): live editor claim removed (3 Dec); the code-block line is still open *(me)*
 - [ ] Journey milestones checked against each repository (B8) *(me)*
 - [x] ~~"What I would change" lines (C)~~: dropped (3 Dec). The lines read as abstract and pulled attention from the story; stories keep four parts
 - [ ] Skills with proof: final yes or no (D1) *(me)*
@@ -537,8 +537,8 @@ Open, see `doc/questions.md` section I:
 
 - [ ] About: "going deeper … into machine learning" breaks the claim ladder until Mar 2027; change it on LinkedIn and the site together *(me)*
 - [ ] About: last line links to GitHub; link to `/work/` instead *(me, same reason)*
-- [ ] Safha: one start date used everywhere (site Dec 2023, LinkedIn Jul 2024, CV Feb 2025) *(me)*
-- [ ] Safha: a Journey milestone, once the date is settled *(me, then Claude)*
+- [x] Safha: one start date everywhere, Dec 2023 (site, LinkedIn Projects, CV), 3 Dec
+- [x] Safha: Journey milestone, Dec 2023, 3 Dec
 - [ ] Eskici: the code link goes to `github.com/3skici`; rename the organisation or relabel the link *(me)*
 - [x] TOEFL: score shown, "TOEFL iBT 67 (Nov 2025)" (I5, 1 Dec); remove it after 1 Nov 2027
 - [ ] Heatmap: keep it knowingly (it reads an undocumented GitHub page, and shows quiet months) or drop it *(me)*

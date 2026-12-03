@@ -49,6 +49,12 @@
   title: Eskici
   kind: project
   line: Led a team of three on a marketplace in Arabic, English and Turkish.
+- id: safha
+  date: "2023-12"
+  title: Safha
+  kind: project
+  line: Started safha.dev, my developer blog in Arabic. It runs on Astro today.
+  link: https://safha.dev
 - id: eartech
   date: "2023-12"
   title: First internship

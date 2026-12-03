@@ -16,6 +16,21 @@ Each entry: date, version or branch, then **Delivered**, **Updated** (changes to
 
 ---
 
+## 2026-12-03 (later) · Safha: one start date; editor claim removed (`v2-design`)
+
+**Updated**
+- Safha starts **Dec 2023** everywhere: LinkedIn Projects (was Jul 2024; changed by Claude in Chrome), the CV (`base-v2/Nasser_Hussein_Resume.html`; the PDF rebuilt with headless Chrome, one A4 page, only that line differs), and a new Journey milestone linking safha.dev (I3).
+- Safha story: the "live example editor" bullet removed. It was planned and never built properly (B6, part one).
+- LinkedIn Projects: "3skici" renamed to "Eskici - a second-hand marketplace in three languages", dates Nov 2024 – Jul 2025 (was "Present"), description rewritten from the portfolio story. Contributors, skills and the university link kept; the logo image still reads 3skici.
+
+**Notes**
+- GitHub dates back Dec 2023: `Safha-Theme` was created 19 Dec 2023. The `Safha2022` organisation (Oct to Nov 2022) is the bootcamp Safha, a separate project; its repositories are for a later review.
+- Still open in B6: "code blocks that stay left to right", while the live site shows them right to left.
+- Still open from 3 Dec: keep or shorten the WordPress sentence in Safha's "My part"; I4 (the `github.com/3skici` code link).
+- Older private CVs (2025, Feb 2026) still mention "a simple example editor"; the public CV never did.
+
+---
+
 ## 2026-12-03 · Mawaheb finished; LinkedIn project added (`v2-design`, not committed)
 
 **Delivered**
