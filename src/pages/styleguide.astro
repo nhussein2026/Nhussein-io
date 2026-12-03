@@ -88,7 +88,7 @@ const spacing = [
   ["Heading", "mt-4", "1rem", "from a heading to its content; between plain list items"],
   ["Title", "mt-1", "0.25rem", "from a title to its one-line summary"],
 ] as const;
-const states = ["Live", "In use", "Maintained", "Archived", "Offline"] as const;
+const states = ["Live", "In use", "Maintained", "In development", "Archived", "Offline"] as const;
 const sample = `// Repositories are fetched at build time, so no visitor calls GitHub.
 const repos = await fetchRepos("nhussein2026", { limit: 100 });
 const shown = repos.filter((r) => !r.fork && r.description !== "");`;

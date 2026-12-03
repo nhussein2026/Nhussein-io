@@ -1,18 +1,18 @@
 ---
 title: Mawaheb
-summary: A platform for nurturing gifted students
+summary: A platform for nurturing talented students
 role: Designer and sole developer
 team: Solo
 start: Jun 2025
-state: Live
-context: Built for Mawaheb Foundation, a non-profit in Yemen
+state: In development
+context: Volunteer work for Mawaheb Foundation, a non-profit in Yemen
 stack: [React, Node.js, MongoDB, Express, Redux Toolkit, Tailwind CSS]
 demos:
   - label: Live demo (sample data)
     href: https://mawaheb-demo.nhussein.io
   - label: Public profiles demo (sample data)
     href: https://mawaheb-profiles-demo.nhussein.io
-demoNote: The demos run in your browser under a fictional name, Madar. Every person and record in them is invented. The code is private.
+demoNote: The demos run in your browser under a fictional name, Madar. Every student and record in them is invented. The code is private.
 cover: ../../assets/work/mawaheb-workspace.png
 coverAlt: "The staff workspace in Arabic, right to left, from the demo: totals for users, students and pending role requests, a chart of users by role, and a sidebar grouped into students, reviews, support, programmes, the institute and settings."
 figures:
@@ -25,24 +25,24 @@ order: 3
 
 ## The problem
 
-Mawaheb Foundation supports gifted school and university students in Yemen. It needed one system for very different people: staff, scholarship students, an institute's supervisors and trainers, parents, and the public. It had to work in Arabic, right to left, and keep students' personal data private by default.
+Mawaheb means "talents" in Arabic. Mawaheb Foundation is a non-profit in Yemen that supports talented school and university students. It needed one system for very different people: staff, university students, the foundation's institute, parents and the public. It had to work in Arabic, right to left, and keep students' information private.
 
 ## My part
 
-I designed and built it alone, starting in June 2025: the API, both web apps, their tests and the demo. One backend serves five front doors, each shaped by roles and permissions rather than built as a separate app. Every screen works in Arabic and English.
+I volunteered to build it, and I have worked on it alone since June 2025, from the design to the code. Every screen works in Arabic and English.
 
-- **Staff workspace:** student profiles, verifying achievements, term reports, roles and the audit log.
-- **University student portal:** courses and GPA, scholarship details and half-yearly term reports.
-- **Institute portal:** results, behaviour, fees, and leave with sign-out and return.
-- **Parent portal:** a read-only view of the child's results, behaviour and fees.
-- **Public profiles site:** profiles students choose to publish, with a printable CV.
+- **Staff** manage students, review their achievements and follow their term reports.
+- **University students** see their courses, GPA, scholarship and term reports.
+- **The institute** records results, behaviour, fees and leave.
+- **Parents** see their child's results, behaviour and fees.
+- **The public** see the profiles students choose to share.
 
 ## Key decisions
 
-- **Permissions, not hard-coded roles** Roles are built from a fixed list of permissions, so a new role needs no new code.
-- **Reports that can't be quietly changed** A submitted term report is a frozen, versioned snapshot with a SHA-256 fingerprint. A correction becomes a new version with its reason.
-- **Private by default** Public profiles stay off until a student publishes them, never show contact details or grades, and need the foundation's approval and a parent's consent for minors.
+- **Roles from a list of permissions** A new role is a new mix of permissions, so it needs no new code.
+- **Reports that can't be changed quietly** Once a term report is submitted, it is locked. A correction is saved as a new version, with the reason.
+- **Private by default** A profile goes public only when the student publishes it and the foundation approves, and for younger students a parent agrees too. It never shows contact details or grades.
 
 ## The result
 
-You can try the whole platform in the live demo, as any of its 14 roles, in Arabic or English, with nothing to install. Backend tests, API contract checks and a browser test of all 14 roles in both languages run on every change.
+The platform is still in development. In the demo you can try all 14 roles, in Arabic or English, with nothing to install. Tests run on every change, including a browser test of every role in both languages.

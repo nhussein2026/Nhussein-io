@@ -15,8 +15,8 @@ const projects = defineCollection({
       start: z.string(),
       end: z.string().optional(),
       // Where the project stands, from a fixed list so the line can be scanned (audit M2).
-      // Running: Live, In use, Maintained. Stopped: Archived, Offline.
-      state: z.enum(["Live", "In use", "Maintained", "Archived", "Offline"]),
+      // Running: Live, In use, Maintained, In development. Stopped: Archived, Offline.
+      state: z.enum(["Live", "In use", "Maintained", "In development", "Archived", "Offline"]),
       // Anything else worth one line: who it was for, how it ended.
       context: z.string().optional(),
       stack: z.array(z.string()),

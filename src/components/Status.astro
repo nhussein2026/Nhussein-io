@@ -1,6 +1,6 @@
 ---
 // A project's state, in the route art's language: a filled mint dot for work that is
-// running (Live, In use, Maintained), a hollow dot for work that has stopped (Archived,
+// running (Live, In use, Maintained, In development), a hollow dot for work that has stopped (Archived,
 // Offline). The word carries the meaning; the dot is decoration.
 import type { CollectionEntry } from "astro:content";
 
@@ -9,7 +9,7 @@ interface Props {
   class?: string;
 }
 const { state, class: className } = Astro.props;
-const running = state === "Live" || state === "In use" || state === "Maintained";
+const running = state !== "Archived" && state !== "Offline";
 ---
 
 <span class:list={["inline-flex items-center gap-1.5 whitespace-nowrap", className]}>
