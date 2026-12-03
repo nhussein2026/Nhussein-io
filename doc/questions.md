@@ -26,6 +26,8 @@ Written 17 Nov 2026 on the `v2` branch; first round of answers applied the same 
 
 ## C. "What I would change": proposals, not on the site
 
+**Closed 3 Dec: dropped.** No story gets this section. The lines read as abstract, needed explaining, and pulled attention from the story. Drafts kept below for the record.
+
 You asked for ideas. These are **my drafts**. Each one is only worth using if it is true for you. Approve, rewrite or decline each. Approved ones go at the end of the story under `## What I would change`.
 
 - **Hop**: "I would design for two devices from day one. Hop started as a single SQLite file on one machine, and using it from my phone came later."
@@ -97,7 +99,7 @@ Done: status first in the metadata line; the "How AI was used" box removed from 
 | --- | --- |
 | J1 | **Screenshot.** One of the Today view with test data, 1600 × 900, under the header; later the phone PWA view. I can make it from Hop's test data if you give me access, or you take it. |
 | J2 | **The result.** Proposed: a fact line "6 releases · 40 test files · in daily use since Oct 2026", then one sentence such as "I've used it every day since v1; it holds my study, habit and career plans." Is that true as written? |
-| J3 | **What I would change.** My earlier draft: "I would design for two devices from day one. Hop started as a single SQLite file on one machine, and using it from my phone came later." True, or what is? |
+| J3 | **Closed 3 Dec: dropped with section C.** ~~**What I would change.**~~ My earlier draft: "I would design for two devices from day one. Hop started as a single SQLite file on one machine, and using it from my phone came later." True, or what is? |
 | J4 | **Answered 1 Dec: Hop is public, so the story links to the code.** ~~**Code link.**~~ Hop is private. Add "Code: private for now; a public copy is planned"? Only if a public copy really is planned. |
 | J5 | **Offline sync.** How do you handle the phone and laptop both changing data offline (last write wins, the server decides, merge, or the phone is read-only offline)? One sentence on this turns the PWA line into a decision. |
 | J6 | ~~**AI notes on other stories.**~~ **Answered 17 Nov:** removed everywhere. The box read as forced; where AI matters (Hop), "My part" already says how it was used. |

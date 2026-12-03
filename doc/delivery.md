@@ -16,6 +16,23 @@ Each entry: date, version or branch, then **Delivered**, **Updated** (changes to
 
 ---
 
+## 2026-12-03 · Mawaheb finished; LinkedIn project added (`v2-design`, not committed)
+
+**Delivered**
+- LinkedIn: a Mawaheb entry under Projects (Jun 2025 – Present; React.js, Node.js, Express.js, MongoDB, Tailwind CSS; the demo link as "Live demo (sample data)"). Added by Claude in Chrome after your OK.
+- New project state **In development** (running, filled dot) in the content schema, `Status` and `/styleguide`.
+
+**Updated**
+- Mawaheb story rewritten in plain words to match LinkedIn: "talented", not "gifted" (Mawaheb means "talents"); volunteer work; state In development instead of Live; the demo note says every *student* is invented, since the admin account carries my name.
+- "What I would change" dropped from the story format for every story (C and J3 closed).
+
+**Notes**
+- The real platform is not online yet (Mawaheb decision 0002, 4 Nov 2026); only the Madar demo is live.
+- The demo's link preview still says "gifted" (Mawaheb repository; not changed without your OK).
+- Later: once Mawaheb is in production, add a LinkedIn Volunteering entry for the ongoing role (maintenance, fixes, features).
+
+---
+
 ## 2026-12-01 (afternoon) · design audit fixes, `claude/trusting-pascal-ndea6q` (based on `v2-design`)
 
 All 23 findings of the design audit (UI/UX, brand and design system), approved as proposed. Audit IDs in brackets.

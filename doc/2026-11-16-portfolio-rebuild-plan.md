@@ -170,7 +170,7 @@ Card titles say what the product does, not what it is built with.
 | Safha | Tutorials for Arabic-speaking developers | Live at safha.dev |
 | Volunteer platform | A platform for a foundation's students and staff | Added after launch |
 
-Every story page has a header and five parts, 150 to 250 words in all:
+Every story page has a header and four parts, 150 to 250 words in all:
 
 | Part | Holds |
 | --- | --- |
@@ -179,7 +179,6 @@ Every story page has a header and five parts, 150 to 250 words in all:
 | My part | What I designed and built myself |
 | Key decisions | Two or three choices and the reason for each |
 | The result | What exists now, with a number where one exists |
-| What I would change | One or two honest lines |
 
 Plus two to four captioned screenshots and, where true, one line on how AI was used:
 
@@ -206,7 +205,7 @@ A short "page not found" message with links to Home, Work and Journey.
 
 | File or folder | Holds | Fields |
 | --- | --- | --- |
-| `src/content/projects/*.md` | One file per story | `title`, `summary`, `role`, `team`, `start`, `end`, `status`, `stack`, `repo`, `live`, `cover`, `featured`, `order`; body = the five parts |
+| `src/content/projects/*.md` | One file per story | `title`, `summary`, `role`, `team`, `start`, `end`, `status`, `stack`, `repo`, `live`, `cover`, `featured`, `order`; body = the four parts |
 | `src/content/journey/*.md` | Milestones | `date`, `title`, `kind` (study, work, project, community), `line`, `link` |
 | `src/data/profile.ts` | Identity and facts | name, headline, second line, email, links, experience, education, languages |
 | `src/data/skills.ts` | Skills with proof (if D1 is yes) | `name`, `group`, `proof` (story pages or repository links) |
@@ -330,7 +329,7 @@ The weekly scheduled rebuild only refreshes `repos.json`; it is not a release.
 | Open answers: Eskici and Safha start and end dates; the two consent checks from the identity plan | Me | Sun 27 Dec |
 | Route art as a vector file, two or three versions | Claude drafts; I pick | Fri 8 Jan |
 | Facts for `profile.ts` | Claude, from the dossier | Fri 8 Jan |
-| Story drafts in five parts | Claude drafts; I correct | Fri 15 Jan |
+| Story drafts in four parts | Claude drafts; I correct | Fri 15 Jan |
 | Journey milestones, 10 to 12 dated lines | Claude drafts; I correct | Fri 22 Jan |
 
 ---
@@ -437,7 +436,7 @@ The site launches only when every line is ticked.
 
 The one place to see what is done and what remains. Updated at the end of every work session; what was delivered in each session is logged in `doc/delivery.md`, and answers I still owe are in `doc/questions.md`.
 
-Last updated: **1 Dec 2026, Mawaheb story; hop and learn-turkish reviewed** · current version `2.0.0-alpha.1` · next release `v2.0.0-beta.1`
+Last updated: **3 Dec 2026, Mawaheb story finished; on LinkedIn Projects** · current version `2.0.0-alpha.1` · next release `v2.0.0-beta.1`
 
 Legend: `[x]` done · `[ ]` to do · *(me)* needs my answer or action · *(Claude)* Claude builds it.
 
@@ -476,12 +475,14 @@ Legend: `[x]` done · `[ ]` to do · *(me)* needs my answer or action · *(Claud
 - [x] About text from LinkedIn (A4)
 - [ ] Safha wording checked against safha.dev (B6) *(me)*
 - [ ] Journey milestones checked against each repository (B8) *(me)*
-- [ ] "What I would change" lines approved for each story (C) *(me)*
+- [x] ~~"What I would change" lines (C)~~: dropped (3 Dec). The lines read as abstract and pulled attention from the story; stories keep four parts
 - [ ] Skills with proof: final yes or no (D1) *(me)*
 - [ ] Screenshots, 2–4 per story *(me; Claude for Hop)*
 - [ ] Eskici demo or walkthrough link (D8) *(me)*
 - [x] Volunteer platform story: **Mawaheb** (`/work/mawaheb/`), from the project brief, with both demo links labelled "(sample data)" and a note that the demos run under the fictional name Madar; third home card instead of career-copilot (1 Dec)
-- [ ] Mawaheb screenshots: the four demo screenshots from the brief into the story *(Claude, after your OK)*
+- [x] Mawaheb screenshots: staff workspace (cover) and public profiles (figure), 1 Dec
+- [x] Mawaheb story matches LinkedIn (3 Dec): "talented", not "gifted"; volunteer work; state **In development** (the real platform is not deployed; only the demo is live); plain wording. On LinkedIn Projects with the demo link
+- [ ] Mawaheb: trim the story after your read-through (about 260 words; the plan allows 250) *(me)*
 
 ### Visibility and GitHub
 
@@ -544,7 +545,7 @@ Open, see `doc/questions.md` section I:
 - [ ] Journey: hide repositories with no description until the GitHub cleanup *(me: yes or no)*
 - [ ] GitHub cleanup (27 Nov block): descriptions, typos, topics; this fixes the Journey list *(me)*
 - [ ] Ghiras: improve its README and description, or keep it out of skills *(me)*
-- [ ] "What I would change" lines and screenshots (already listed under Content)
+- [ ] Screenshots (already listed under Content)
 - [ ] Design choices due 27 Dec were made by Claude's defaults: confirm they are yours (section E of questions) *(me)*
 
 ### Release candidate (`v2.0.0-rc.1`)
