@@ -1,5 +1,5 @@
 // Identity and facts. These strings must match LinkedIn, GitHub and the CV word for word
-// (doc/2026-11-16-portfolio-rebuild-plan.md, section 1). Change the dossier first, then this file.
+// Change the dossier first, then this file.
 
 export const profile = {
   name: "Nasser Hussein",
