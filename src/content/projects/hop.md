@@ -25,8 +25,8 @@ I designed Hop and wrote its specs, decision records and release rules. I built 
 
 - **One TypeScript monorepo** The React web app, the Node.js API and the shared domain and validation packages live together, so the app and the API use one definition of the data.
 - **SQLite with migrations** Hop has one user and runs on my own machine. A single database file is simple to run and to back up, and migrations keep every change to it on record.
-- **An installable PWA that works offline** I use it on my phone, often without a connection.
+- **An installable PWA that reads offline** I use it on my phone, often without a connection. It shows the last loaded data, but changes need the server, so the laptop's copy is always the one that counts and there is nothing to merge.
 
 ## The result
 
-Hop is in daily use. It has 40 test files, database migrations and six tagged releases.
+I have used Hop every day since October 2026, and I keep improving it in regular releases. It has more than 45 test files across the app and the API, and database migrations.
