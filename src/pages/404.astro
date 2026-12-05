@@ -13,7 +13,7 @@ const pages = ["/", "/work/", "/journey/", "/about/", ...projects.map((p) => `/w
   <div class="flex min-h-[55dvh] flex-col items-center justify-center text-center">
     <!-- The Home route, and the visitor as a dot off it: not on any stop, not joined to the
          road, because they came from outside (a broken or mistyped link). -->
-    <svg viewBox="0 0 420 110" class="mb-2 w-full max-w-md" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 420 98" class="mb-2 w-full max-w-md" aria-hidden="true" focusable="false">
       <path
         d="M14 62Q40 60 64 50"
         fill="none"
@@ -40,10 +40,25 @@ const pages = ["/", "/work/", "/journey/", "/about/", ...projects.map((p) => `/w
       <circle cx="230" cy="56" r="4" style="fill: var(--bg); stroke: var(--text-subtle)"></circle>
       <circle cx="320" cy="30" r="4" style="fill: var(--bg); stroke: var(--text-subtle)"></circle>
       <circle cx="406" cy="30" r="4" style="fill: var(--bg); stroke: var(--text-subtle)"></circle>
-      <circle cx="168" cy="100" r="5" style="fill: var(--danger)"></circle>
+      <!-- The visitor's own short trail, from outside (hollow ring) to where they landed. -->
+      <circle
+        cx="92"
+        cy="72"
+        r="4"
+        stroke-width="1.5"
+        style="fill: var(--bg); stroke: var(--danger)"
+      ></circle>
+      <path
+        d="M97 75Q128 94 165 84"
+        fill="none"
+        stroke-width="1.4"
+        stroke-dasharray="2 5"
+        style="stroke: var(--danger)"
+      ></path>
+      <circle cx="171" cy="82" r="5" style="fill: var(--danger)"></circle>
       <text
-        x="180"
-        y="104"
+        x="183"
+        y="86"
         font-size="11"
         style="fill: var(--text-subtle); font-family: var(--font-mono)"
       >
