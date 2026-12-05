@@ -2,11 +2,21 @@
 import { profile } from "../data/profile";
 import { version, releaseUrl } from "../data/site";
 import ExternalLink from "./ExternalLink.astro";
+
+// The build date (YYYY-MM-DD, Istanbul time), written like a log line. The weekly rebuild
+// keeps it fresh.
+const built = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
 ---
 
 <footer class="border-t border-line text-sm text-muted">
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-8 sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
-    <p>Built by {profile.name}</p>
+    <!-- The ↻ uses the accent, so it follows the colour dot too. -->
+    <p class="font-mono text-xs text-subtle">
+      <span class="text-accent" aria-hidden="true">
+        ↻
+      </span>{" "}
+      updated <time datetime={built}>{built}</time>
+    </p>
     <ul class="link-list flex flex-wrap gap-x-5">
       <li>
         <a href={`mailto:${profile.email}`}>Email</a>
@@ -28,22 +38,45 @@ import ExternalLink from "./ExternalLink.astro";
           v{version}
         </ExternalLink>
       </li>
-      <!-- Colour dot: each click gives another colour (sometimes grey, sometimes mint again,
-           otherwise a random hue). Not saved: every visit starts with mint. Hidden until the
-           script runs. -->
+      <!-- Colour dot: "try →" invites the first click; after that the label names the colour.
+           Each click gives another colour (sometimes grey, sometimes mint again, otherwise a
+           random hue). Not saved: every visit starts with mint. Hidden until the script runs. -->
       <li id="colour-dot" hidden class="colour-dot flex items-center gap-2 whitespace-nowrap">
         <span
           id="colour-name"
           class="inline-block min-w-[7ch] text-right font-mono text-xs text-subtle"
         >
-          mint
+          try →
         </span>
         <button
           type="button"
           id="colour-swatch"
           aria-label="Colour: mint. Click for another colour."
-          class="size-6 cursor-pointer rounded-full border-0 bg-accent p-0 ring-1 ring-line transition-transform hover:scale-110"
-        ></button>
+          class="colour-route flex cursor-pointer flex-col items-center gap-1 rounded-sm border-0 bg-transparent p-1"
+        >
+          <!-- The Home route in small: solid stretch, filled stop, two dots, the next stop's ring. -->
+          <svg viewBox="0 0 44 18" width="40" height="16" aria-hidden="true" focusable="false">
+            <path
+              d="M3 14Q8 13 12 10"
+              fill="none"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              style="stroke: var(--accent)"
+            ></path>
+            <circle cx="12" cy="10" r="4" style="fill: var(--accent)"></circle>
+            <circle cx="21" cy="7.5" r="1.5" style="fill: var(--text-subtle)"></circle>
+            <circle cx="27" cy="6" r="1.5" style="fill: var(--text-subtle)"></circle>
+            <circle
+              cx="36"
+              cy="5"
+              r="3.4"
+              stroke-width="2.2"
+              style="fill: var(--bg); stroke: var(--accent)"
+            ></circle>
+          </svg>
+          <!-- Dotted underline, like the road ahead. -->
+          <span class="route-dots" aria-hidden="true"></span>
+        </button>
       </li>
     </ul>
   </div>
@@ -52,6 +85,17 @@ import ExternalLink from "./ExternalLink.astro";
 <style>
   .colour-dot[hidden] {
     display: none;
+  }
+  .route-dots {
+    display: block;
+    width: 40px;
+    border-bottom: 2.5px dotted var(--accent);
+  }
+  .colour-route svg {
+    transition: transform 150ms;
+  }
+  .colour-route:hover svg {
+    transform: translateX(2px);
   }
 </style>
 
