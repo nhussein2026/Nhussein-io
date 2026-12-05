@@ -29,6 +29,9 @@ jobs:
         run: bun run check
       - name: Build
         run: bun run build
+        env:
+          # The workflow's own token reads the contribution calendar from GitHub's API (I6).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Links in the built site
         run: bun run check:links
       - name: Chromium for the accessibility check

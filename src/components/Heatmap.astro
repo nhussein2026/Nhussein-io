@@ -1,6 +1,6 @@
 ---
 // GitHub contribution calendar, drawn at build time from src/data/contributions.json (D10).
-// No visitor's browser calls GitHub; the weekly build refreshes the data.
+// No visitor's browser calls GitHub; every build refreshes the data (scripts/fetch-contributions.mjs).
 import data from "../data/contributions.json";
 
 // 10px cells and a 2.5px gap: 54 weeks fit the 768px column on desktop without scrolling.
@@ -50,14 +50,10 @@ const fill = (level: number) => `var(--seq-${level})`;
 const activeDays = days.filter((d) => d.count > 0).length;
 const from = days[0]!.date;
 const to = days[days.length - 1]!.date;
+// Built from monthNames, not toLocaleDateString: en-GB writes September as "Sept" (R15).
 const fmt = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-const summary = `${data.total.toLocaleString("en-US")} contributions on GitHub on ${activeDays} of ${days.length} days, ${fmt(from)} to ${fmt(to)}.`;
+  `${Number(iso.slice(8, 10))} ${monthNames[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+const summary = `${data.total.toLocaleString("en-US")} contributions on ${activeDays} of ${days.length} days, from ${fmt(from)} to ${fmt(to)}.`;
 ---
 
 <figure>
