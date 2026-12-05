@@ -9,6 +9,16 @@ state: In use
 context: Used every day
 stack: [TypeScript, React, Node.js, SQLite]
 repo: hop
+# Screens from a throwaway local copy of Hop v1.7.0 with invented sample data (Hop has no hosted demo).
+cover: ../../assets/work/hop-today.png
+coverAlt: "Hop's Today screen with sample data. A large card shows the next task, a problem set on balanced trees, with Mark done and Not now buttons. Below it are today's study group at 15:00 and three priority tasks. On the right are a goal that needs a next action, a deadline coming up on Tuesday, and three goals with progress bars."
+figures:
+  - src: ../../assets/work/hop-goals.png
+    alt: "Hop's Goals screen with three sample goals, a course, a portfolio site and a running target. Each shows its area, a progress bar with criteria met, the target date with days left, and the next task. Two are marked on track; one is flagged with no next action."
+    caption: "Goals. Each goal is measured by criteria you can tick, and Hop flags a goal that has no next task."
+  - src: ../../assets/work/hop-calendar.png
+    alt: "Hop's Calendar for December 2026 with sample data: tasks, a deadline, an exam and a milestone placed on their days in a month grid, and today's events and tasks listed in a panel on the right."
+    caption: "Calendar. Events, tasks, deadlines and milestones on one grid, with the day's list beside it."
 featured: true
 order: 1
 ---
