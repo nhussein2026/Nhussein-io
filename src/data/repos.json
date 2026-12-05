@@ -35,6 +35,24 @@
     "archived": false
   },
   {
+    "name": "Ghiras",
+    "description": "Hackathon prototype of a platform that organises community literacy classes in rural Yemen.",
+    "topics": [
+      "drizzle-orm",
+      "education",
+      "express",
+      "hackathon",
+      "postgresql",
+      "react",
+      "typescript"
+    ],
+    "language": "TypeScript",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/Ghiras",
+    "homepage": null,
+    "archived": true
+  },
+  {
     "name": "learn-turkish",
     "description": "A website where I write up and practise the Turkish I study: words, suffixes, grammar and practice.",
     "topics": [

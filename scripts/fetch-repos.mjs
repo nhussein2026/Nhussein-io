@@ -14,6 +14,7 @@ const SHOWN = new Set([
   "brewhaus-practicum-learning-travel-agency",
   "quiz-managemnt-system",
   "learn-turkish",
+  "Ghiras",
 ]);
 
 async function main() {
