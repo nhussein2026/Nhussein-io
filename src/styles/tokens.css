@@ -9,7 +9,8 @@
   Neutrals are a cool ink (hue 261, chroma under 0.02). Buttons and links are ink, not colour.
   The one colour is a calm mint (hue 172), a nod to the first version of the site: it marks
   the route, link underlines and the logo, and nothing else competes with it.
-  Light is the default; dark follows the device (prefers-color-scheme).
+  Light is the default; dark follows the device (prefers-color-scheme) until the visitor
+  picks one with the switch in the header (data-theme, below).
 */
 
 :root {
@@ -72,7 +73,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: oklch(0.19 0.012 261); /* #111419 */
     --surface: oklch(0.225 0.014 261); /* #181c22 */
     --surface-raised: oklch(0.26 0.016 261); /* #20242c */
@@ -163,4 +164,91 @@
   --astro-code-token-parameter: var(--text-muted);
   --astro-code-token-punctuation: var(--text-muted);
   --astro-code-token-link: var(--accent);
+}
+
+/*
+  The light/dark switch in the header (Header.astro) sets data-theme on <html>.
+  "light" turns the block above off; "dark" applies this copy of it on a light device.
+  Keep the two dark lists the same: bun run check:contrast fails if they differ.
+*/
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0.19 0.012 261); /* #111419 */
+  --surface: oklch(0.225 0.014 261); /* #181c22 */
+  --surface-raised: oklch(0.26 0.016 261); /* #20242c */
+  --text: oklch(0.93 0.008 261); /* #e5e8ed */
+  --text-muted: oklch(0.78 0.014 261); /* #b2b8c1 */
+  --text-subtle: oklch(0.68 0.014 261); /* #9399a1 */
+  --border: oklch(0.32 0.016 261); /* #2e333b */
+  --border-strong: oklch(0.55 0.018 261); /* #6c727c */
+
+  --accent: oklch(0.8 0.09 172); /* #7ed1b7: calm, no glow */
+  --accent-soft: oklch(0.3 0.04 172); /* #16342b */
+  --accent-text: oklch(0.8 0.09 172); /* #7ed1b7 */
+  --logo-bg: oklch(0.21 0.012 261); /* #15181e: unchanged, listed so both themes are checked */
+  --logo-fg: oklch(0.8 0.09 172);
+
+  --success: oklch(0.74 0.12 150); /* #6fc082 */
+  --success-soft: oklch(0.28 0.04 150); /* #1a2e1e */
+  --success-text: oklch(0.85 0.08 150); /* #a9ddb2 */
+  --warning: oklch(0.8 0.12 80); /* #e6b55d */
+  --warning-soft: oklch(0.29 0.04 75); /* #372813 */
+  --warning-text: oklch(0.88 0.08 85); /* #f0d49b */
+  --danger: oklch(0.72 0.13 27); /* #eb8278 */
+  --danger-soft: oklch(0.29 0.05 27); /* #41211e */
+  --danger-text: oklch(0.85 0.07 27); /* #f8bdb5 */
+  --disabled: oklch(0.45 0.012 261); /* #52555c */
+
+  --cat-1: oklch(0.74 0.11 258); /* #7facf0 */
+  --cat-2: oklch(0.7 0.11 52); /* #d48a5c */
+  --cat-3: oklch(0.8 0.09 195); /* #72d0d0 */
+  --cat-4: oklch(0.72 0.1 335); /* #cc8dbe */
+  --cat-5: oklch(0.8 0.08 98); /* #cbbf83 */
+  --cat-6: oklch(0.62 0.12 293); /* #8977c8 */
+
+  --seq-0: oklch(0.225 0.014 261); /* #181c22 */
+  --seq-1: oklch(0.36 0.05 172); /* #1e463a */
+  --seq-2: oklch(0.5 0.08 172); /* #28725e */
+  --seq-3: oklch(0.68 0.11 172); /* #3fae90 */
+  --seq-4: oklch(0.8 0.09 172); /* #7ed1b7 */
+
+  --div-n3: oklch(0.82 0.1 55); /* #f7b385 */
+  --div-n2: oklch(0.67 0.11 52); /* #ca8153 */
+  --div-n1: oklch(0.48 0.07 50); /* #7e5239 */
+  --div-0: oklch(0.3 0.01 261); /* #2b2e33 */
+  --div-p1: oklch(0.48 0.07 258); /* #445f85 */
+  --div-p2: oklch(0.66 0.11 258); /* #6793d5 */
+  --div-p3: oklch(0.82 0.09 258); /* #a0c6ff */
+}
+
+/*
+  The colour dot in the footer (Footer.astro) sets data-accent and two numbers on <html>:
+  --accent-h, the hue (0–359), and --accent-k, 1 for colour or 0 for grey. Only the hue and
+  the strength change; every lightness stays mint's, so contrast stays the same at any hue
+  (check:contrast tests all 360 hues and grey). Without data-accent the site is mint.
+*/
+:root[data-accent] {
+  --accent: oklch(0.6 calc(0.1 * var(--accent-k)) var(--accent-h));
+  --accent-soft: oklch(0.955 calc(0.03 * var(--accent-k)) var(--accent-h));
+  --accent-text: oklch(0.52 calc(0.09 * var(--accent-k)) var(--accent-h));
+  --logo-fg: oklch(0.8 calc(0.09 * var(--accent-k)) var(--accent-h));
+  --seq-1: oklch(0.9 calc(0.05 * var(--accent-k)) var(--accent-h));
+  --seq-2: oklch(0.8 calc(0.09 * var(--accent-k)) var(--accent-h));
+  --seq-3: oklch(0.68 calc(0.115 * var(--accent-k)) var(--accent-h));
+  --seq-4: oklch(0.56 calc(0.105 * var(--accent-k)) var(--accent-h));
+}
+
+:root[data-accent][data-theme="dark"] {
+  --accent: oklch(0.8 calc(0.09 * var(--accent-k)) var(--accent-h));
+  --accent-soft: oklch(0.3 calc(0.04 * var(--accent-k)) var(--accent-h));
+  --accent-text: oklch(0.8 calc(0.09 * var(--accent-k)) var(--accent-h));
+  --logo-fg: oklch(0.8 calc(0.09 * var(--accent-k)) var(--accent-h));
+  --seq-1: oklch(0.36 calc(0.05 * var(--accent-k)) var(--accent-h));
+  --seq-2: oklch(0.5 calc(0.08 * var(--accent-k)) var(--accent-h));
+  --seq-3: oklch(0.68 calc(0.11 * var(--accent-k)) var(--accent-h));
+  --seq-4: oklch(0.8 calc(0.09 * var(--accent-k)) var(--accent-h));
 }

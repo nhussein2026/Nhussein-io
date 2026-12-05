@@ -48,5 +48,48 @@ for (const [file, theme, names] of hexChecks) {
   }
 }
 
+// The header switch applies a copy of the dark tokens (`:root[data-theme="dark"]`); it must match.
+const css = read("src/styles/tokens.css");
+const forcedStart = css.indexOf(':root[data-theme="dark"] {');
+const forced = parseTokens(
+  "@media (prefers-color-scheme: dark)" +
+    css.slice(forcedStart, css.indexOf("\n}", forcedStart)) +
+    "/* Roles built from the tokens above",
+).dark;
+const drift = [...new Set([...Object.keys(themes.dark), ...Object.keys(forced)])].filter(
+  (k) => String(themes.dark[k]) !== String(forced[k]),
+);
+if (drift.length) failures++;
+console.log(
+  `\nDark copy for the switch: ${drift.length ? `FAIL, differs in ${drift.join(", ")}` : "ok, same as the device dark"}`,
+);
+
+// The footer colour dot keeps every accent lightness and changes only the hue (or drops to
+// grey), so the accent pairs must pass at all 360 hues and with no colour at all.
+const accentPairs = pairs.filter(
+  ([fg, bg]) => /^(accent|logo-fg|seq-)/.test(fg) || /^accent/.test(bg),
+);
+let hueFails = 0;
+for (const [name, t] of Object.entries(themes)) {
+  for (const hue of [...Array(360).keys(), "grey"]) {
+    const shift = (k) =>
+      /^(accent|logo-fg|seq-)/.test(k) && t[k][2] === 172
+        ? hue === "grey"
+          ? [t[k][0], 0, 0]
+          : [t[k][0], t[k][1], hue]
+        : t[k];
+    for (const [fg, bg, min, use] of accentPairs) {
+      if (contrast(shift(fg), shift(bg)) < min) {
+        hueFails++;
+        if (hueFails <= 10) console.log(`  FAIL ${name} hue ${hue}: ${fg} on ${bg} (${use})`);
+      }
+    }
+  }
+}
+if (hueFails) failures++;
+console.log(
+  `Footer colour dot, all hues and grey: ${hueFails ? `${hueFails} pair(s) fail` : "ok"}`,
+);
+
 console.log(failures ? `\n${failures} check(s) failed.` : `\nAll ${pairs.length * 2} pairs pass.`);
 process.exit(failures ? 1 : 0);

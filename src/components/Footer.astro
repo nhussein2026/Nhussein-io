@@ -8,14 +8,86 @@ import ExternalLink from "./ExternalLink.astro";
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-8 sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
     <p>Built by {profile.name}</p>
     <ul class="link-list flex flex-wrap gap-x-5">
-      <li><a href={`mailto:${profile.email}`}>Email</a></li>
-      <li><ExternalLink href={profile.links.github} me>GitHub</ExternalLink></li>
-      <li><ExternalLink href={profile.links.linkedin} me>LinkedIn</ExternalLink></li>
+      <li>
+        <a href={`mailto:${profile.email}`}>Email</a>
+      </li>
+      <li>
+        <ExternalLink href={profile.links.github} me>
+          GitHub
+        </ExternalLink>
+      </li>
+      <li>
+        <ExternalLink href={profile.links.linkedin} me>
+          LinkedIn
+        </ExternalLink>
+      </li>
       <!-- Source and version stay together when the row wraps on phones. -->
       <li class="flex gap-x-5 whitespace-nowrap">
         <ExternalLink href={profile.links.source}>Source</ExternalLink>
-        <ExternalLink href={releaseUrl} class="tabular">v{version}</ExternalLink>
+        <ExternalLink href={releaseUrl} class="tabular">
+          v{version}
+        </ExternalLink>
+      </li>
+      <!-- Colour dot: each click gives another colour (sometimes grey, sometimes mint again,
+           otherwise a random hue). Not saved: every visit starts with mint. Hidden until the
+           script runs. -->
+      <li id="colour-dot" hidden class="colour-dot flex items-center gap-2 whitespace-nowrap">
+        <span
+          id="colour-name"
+          class="inline-block min-w-[7ch] text-right font-mono text-xs text-subtle"
+        >
+          mint
+        </span>
+        <button
+          type="button"
+          id="colour-swatch"
+          aria-label="Colour: mint. Click for another colour."
+          class="size-6 cursor-pointer rounded-full border-0 bg-accent p-0 ring-1 ring-line transition-transform hover:scale-110"
+        ></button>
       </li>
     </ul>
   </div>
 </footer>
+
+<style>
+  .colour-dot[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  // Sets data-accent with a hue and a strength on <html>; tokens.css turns them into the
+  // accent family. Every lightness stays mint's, so contrast holds at any hue.
+  const root = document.documentElement;
+  const item = document.getElementById("colour-dot");
+  const swatch = document.getElementById("colour-swatch");
+  const name = document.getElementById("colour-name");
+  const MINT = 172;
+  let current = "mint";
+
+  const set = (kind: "mint" | "grey" | "random", hue = MINT) => {
+    if (kind === "mint") {
+      delete root.dataset.accent;
+      root.style.removeProperty("--accent-h");
+      root.style.removeProperty("--accent-k");
+    } else {
+      root.dataset.accent = "";
+      root.style.setProperty("--accent-h", String(hue));
+      root.style.setProperty("--accent-k", kind === "grey" ? "0" : "1");
+    }
+    const label = kind === "random" ? `hue ${hue}` : kind;
+    if (name) name.textContent = label;
+    swatch?.setAttribute("aria-label", `Colour: ${label}. Click for another colour.`);
+    current = kind;
+  };
+
+  if (item && swatch) {
+    item.hidden = false;
+    swatch.addEventListener("click", () => {
+      const r = Math.random();
+      if (r < 0.2 && current !== "grey") return set("grey");
+      if (r < 0.4 && current !== "mint") return set("mint");
+      set("random", Math.floor(Math.random() * 360));
+    });
+  }
+</script>
