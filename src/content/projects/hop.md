@@ -4,7 +4,6 @@ summary: A self-hosted planning app for goals, habits and study
 role: Designer and sole developer
 team: Solo
 start: Sep 2026
-end: Oct 2026 (v1)
 state: In use
 context: Used every day
 stack: [TypeScript, React, Node.js, SQLite]
@@ -39,4 +38,4 @@ I designed Hop and wrote its specs, decision records and release rules. I built 
 
 ## The result
 
-I have used Hop every day since October 2026, and I keep improving it in regular releases. It has more than 45 test files across the app and the API, and database migrations.
+I have used Hop every day since October 2026, and I still release new versions of it. It has tests for the app and the API, and every database change is a migration.

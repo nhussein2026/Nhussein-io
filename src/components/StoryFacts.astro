@@ -34,7 +34,7 @@ const pct = (y: number) => ((y - first) / (last - first)) * 100;
 const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
 
 const from = pct(toYear(d.start));
-// A project still running reaches today, even when its end field marks a release (Hop v1).
+// A project still running reaches today, even when it has an end field.
 const to = pct(running || !d.end ? nowYear : toYear(d.end) + 1 / 12);
 const dates = d.end ? `${d.start} – ${d.end}` : `${d.start} – now`;
 

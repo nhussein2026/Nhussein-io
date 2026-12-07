@@ -18,14 +18,14 @@ A job search has many steps: the CV, LinkedIn, the search itself, applications, 
 
 ## My part
 
-I wrote an open-source set of Claude Code skills that cover the search from the master profile to the offer. I packaged them as a plugin that installs in one step, and I maintain them.
+I wrote an open-source set of Claude Code skills that cover the search from your CV to the job offer. I packaged them as a Claude Code plugin that installs straight from the GitHub repository, and I maintain them.
 
 ## Key decisions
 
-- **Grounding rules** Every claim a skill writes must trace back to a source the user gave it.
+- **Grounding rules** Each skill tells the AI to back every claim with something the user gave it.
 - **Skills that work as a set** They share references and pass results to each other, so they install together as one plugin.
 - **A validator in CI** A Python script checks every skill before a release.
 
 ## The result
 
-The skills install as one Claude Code plugin with two commands.
+Anyone can install the skills from GitHub as one Claude Code plugin; the repository is its own plugin marketplace.

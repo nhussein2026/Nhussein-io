@@ -45,4 +45,4 @@ I volunteered to build it, and I have worked on it alone since June 2025, from t
 
 ## The result
 
-In the demo you can try all 14 roles, in Arabic or English. Tests run on every change, including a browser test of every role in both languages.
+In the demo you can sign in as each role, in Arabic or English. Tests run on every change, including a browser test of every role in both languages.

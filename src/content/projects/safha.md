@@ -23,8 +23,9 @@ Safha is my own developer blog. I started it on WordPress with a custom theme, t
 
 ## Key decisions
 
+- **Astro instead of WordPress** WordPress decides much of how a site is built. I wanted to control every part myself, so I moved Safha to Astro, where the whole site is my own code.
 - **Reading first, right to left** The layout is built for Arabic technical text.
 
 ## The result
 
-Safha is live at safha.dev.
+Articles are written and published in Arabic, right to left, on my own site.
