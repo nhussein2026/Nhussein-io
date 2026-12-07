@@ -40,8 +40,8 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
 
   <Section id="work" title="Selected work" link={{ href: "/work/", label: "All work" }}>
     <div class="divide-y divide-line border-b border-line">
-      {featured.map((p, i) => (
-        <ProjectCard project={p} lead={i === 0} />
+      {featured.map((p) => (
+        <ProjectCard project={p} />
       ))}
     </div>
   </Section>

@@ -263,8 +263,8 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       Project list
     </h2>
     <div class="mt-2 divide-y divide-line border-b border-line">
-      {projects.slice(0, 2).map((p, i) => (
-        <ProjectCard project={p} lead={i === 0} />
+      {projects.slice(0, 2).map((p) => (
+        <ProjectCard project={p} />
       ))}
     </div>
   </section>
