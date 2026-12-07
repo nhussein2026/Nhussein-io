@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/Button.astro";
-import Status from "../../components/Status.astro";
+import StoryFacts from "../../components/StoryFacts.astro";
 import Figure from "../../components/Figure.astro";
 import { profile } from "../../data/profile";
 import { publicRepoUrl } from "../../data/site";
@@ -33,7 +33,6 @@ const links = [
   !repoUrl && d.code && { href: d.code, label: "Code on GitHub" },
 ].filter(Boolean) as { href: string; label: string }[];
 
-const dates = d.end ? `${d.start} – ${d.end}` : `${d.start} – now`;
 ---
 
 <Base title={d.title} description={`${d.title}: ${d.summary}. ${d.state}.${d.context ? ` ${d.context}.` : ""}`}>
@@ -46,17 +45,9 @@ const dates = d.end ? `${d.start} – ${d.end}` : `${d.start} – now`;
     <header class="mt-4">
       <h1 class="text-2xl">{d.title}</h1>
       <p class="mt-2 max-w-measure text-lg text-muted">{d.summary}</p>
-      <p class="mt-5 text-sm text-muted">
-        <Status state={d.state} class="text-text" />{d.context && <span> · {d.context}</span>}
-      </p>
-      <p class="mt-1 text-sm text-muted">
-        <time class="tabular">{dates}</time>
-        <span aria-hidden="true"> · </span>
-        <span>{d.team}</span>
-        <span aria-hidden="true"> · </span>
-        <span>{d.role}</span>
-      </p>
-      <p class="mt-1 text-sm text-muted">Built with {d.stack.join(", ")}</p>
+      <div class="mt-6">
+        <StoryFacts project={project} />
+      </div>
       {/* The story's actions are buttons: the first (live site, demo or code) is the primary. */}
       {links.length > 0 && (
         <div class="mt-5 flex flex-wrap gap-3">
