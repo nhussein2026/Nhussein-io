@@ -18,7 +18,7 @@
   },
   {
     "name": "career-copilot",
-    "description": "A set of 16 Claude Code skills that guide a job search from start to finish, from the master profile and CV to interviews and offers.",
+    "description": "A set of 17 Claude Code skills that guide a job search from start to finish, from the master profile and CV to interviews and offers.",
     "topics": [
       "claude-code",
       "claude-code-plugin",

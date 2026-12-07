@@ -18,7 +18,7 @@ A job search has many steps: the CV, LinkedIn, the search itself, applications, 
 
 ## My part
 
-I wrote an open-source set of 16 Claude Code skills that cover the search from the master profile to the offer. I packaged them as a plugin that installs in one step, and I maintain them.
+I wrote an open-source set of 17 Claude Code skills that cover the search from the master profile to the offer. I packaged them as a plugin that installs in one step, and I maintain them.
 
 ## Key decisions
 
@@ -28,4 +28,4 @@ I wrote an open-source set of 16 Claude Code skills that cover the search from t
 
 ## The result
 
-16 skills, installable as a Claude Code plugin with two commands.
+17 skills, installable as a Claude Code plugin with two commands.
