@@ -81,8 +81,21 @@ export const education = [
   },
 ];
 
-export const languages = [
-  { name: "Arabic", level: "native" },
-  { name: "English", level: "TOEFL iBT 67 (Nov 2025)" }, // score valid until 1 Nov 2027; drop it then
-  { name: "Turkish", level: "A2, working toward C1" },
+// Languages on one road (About): A1 → C1, then Native. C2 is left out: for Turkish, C1 is
+// the top level a learner aims for. `at` is where I am, `goal` the next stop I am working toward.
+// English sits at B1, the ETS mapping of TOEFL iBT 67 (42–71 = B1); no self-estimate on the
+// site. Update it after the İTÜ English exam (Jan 2027). The score is valid until 1 Nov 2027.
+export const languageStops = ["A1", "A2", "B1", "B2", "C1", "Native"] as const;
+export type LanguageStop = (typeof languageStops)[number];
+
+export const languages: {
+  name: string;
+  at: LanguageStop;
+  goal?: LanguageStop;
+  detail: string;
+  note?: string;
+}[] = [
+  { name: "Turkish", at: "A2", goal: "C1", detail: "A2 now, aiming for C1", note: "İTÜ preparation year" },
+  { name: "English", at: "B1", detail: "B1", note: "TOEFL iBT 67, Nov 2025" },
+  { name: "Arabic", at: "Native", detail: "Native" },
 ];

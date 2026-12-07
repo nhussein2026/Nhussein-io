@@ -1,0 +1,136 @@
+---
+// Languages as travellers on one road, drawn in the route art's language (RouteArt.astro):
+// a dotted road, a "now" dot with a soft halo for where each language stands, and a hollow
+// mint stop for a goal. The details row under it says the same in words; the picture is
+// hidden from screen readers, which read the details.
+import { languages, languageStops } from "../data/profile";
+
+const W = 600;
+const H = 128;
+const x0 = 36;
+const x1 = 564;
+const cy = 62;
+const amp = 7;
+const sx = (i: number) => x0 + (i * (x1 - x0)) / (languageStops.length - 1);
+const fy = (x: number) => cy - amp * Math.sin(((x - x0) / (x1 - x0)) * Math.PI * 2);
+function road(): string {
+  const n = 180;
+  return Array.from({ length: n + 1 }, (_, k) => {
+    const x = x0 + ((x1 - x0) * k) / n;
+    return `${k ? "L" : "M"}${x.toFixed(1)} ${fy(x).toFixed(1)}`;
+  }).join(" ");
+}
+
+const index = (s: string) => languageStops.indexOf(s as (typeof languageStops)[number]);
+const taken = new Set(languages.map((l) => index(l.at)));
+const goals = new Map(
+  languages.filter((l) => l.goal).map((l) => [index(l.goal!), l.name] as const),
+);
+const last = languageStops.length - 1;
+
+// Details read in the order of the road's far end first: Arabic, English, Turkish.
+const details = [...languages].sort((a, b) => index(b.at) - index(a.at));
+---
+
+<figure class="max-w-measure">
+  <svg viewBox={`0 0 ${W} ${H}`} class="h-auto w-full" aria-hidden="true" focusable="false">
+    <path
+      d={road()}
+      fill="none"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-dasharray="1 7"
+      vector-effect="non-scaling-stroke"
+      style="stroke: var(--border-strong)"></path>
+
+    {languageStops.map((stop, i) => {
+      const x = sx(i);
+      const y = fy(x);
+      const goal = goals.get(i);
+      return (
+        <g>
+          {!taken.has(i) &&
+            (goal ? (
+              <circle cx={x} cy={y} r="6" stroke-width="2" style="fill: var(--bg); stroke: var(--accent)"></circle>
+            ) : (
+              <circle cx={x} cy={y} r="4" stroke-width="2" style="fill: var(--bg); stroke: var(--border-strong)"></circle>
+            ))}
+          <text
+            x={x}
+            y={y + 26}
+            text-anchor="middle"
+            class:list={["stop-label", goal && "goal"]}>{stop}</text>
+          {goal && (
+            <text x={x} y={y + 49} text-anchor="middle" class="goal-note">{goal} goal</text>
+          )}
+        </g>
+      );
+    })}
+
+    {languages.map((l) => {
+      const i = index(l.at);
+      const x = sx(i);
+      const y = fy(x);
+      const end = i === last;
+      return (
+        <g>
+          <circle cx={x} cy={y} r="12" style="fill: var(--accent-soft)"></circle>
+          <circle cx={x} cy={y} r="6" style="fill: var(--accent)"></circle>
+          <line x1={x} y1={y - 14} x2={x} y2={y - 22} stroke-width="1" style="stroke: var(--border-strong)"></line>
+          <text x={x} y={y - 28} dx={end ? 8 : 0} text-anchor={end ? "end" : "middle"} class="name">{l.name}</text>
+        </g>
+      );
+    })}
+  </svg>
+
+  <figcaption class="mt-3 flex flex-wrap gap-x-10 gap-y-3 border-t border-line pt-3 text-sm">
+    {details.map((l) => (
+      <div>
+        <span class="label">{l.name}</span>
+        <span class="text-text">{l.detail}</span>
+        {l.note && <span class="text-muted"> · {l.note}</span>}
+      </div>
+    ))}
+  </figcaption>
+</figure>
+
+<style>
+  .label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .stop-label {
+    font: 11px var(--font-mono);
+    fill: var(--text-muted);
+  }
+  .stop-label.goal {
+    font-weight: 600;
+    fill: var(--accent-text);
+  }
+  .goal-note {
+    font: 10px var(--font-mono);
+    fill: var(--accent-text);
+  }
+  .name {
+    font: 600 13px var(--font-sans);
+    fill: var(--text);
+  }
+  /* Phones: the picture scales down to about half, so its text grows to stay readable. */
+  @media (max-width: 639.98px) {
+    .stop-label {
+      font-size: 18px;
+    }
+    .goal-note {
+      font-size: 16px;
+    }
+    .name {
+      font-size: 21px;
+    }
+  }
+</style>

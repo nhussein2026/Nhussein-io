@@ -3,7 +3,8 @@ import Base from "../layouts/Base.astro";
 import SkillList from "../components/SkillList.astro";
 import Section from "../components/Section.astro";
 import ContactBlock from "../components/ContactBlock.astro";
-import { experience, education, languages } from "../data/profile";
+import LanguageRoad from "../components/LanguageRoad.astro";
+import { experience, education } from "../data/profile";
 ---
 
 <Base
@@ -69,14 +70,7 @@ import { experience, education, languages } from "../data/profile";
   </Section>
 
   <Section id="languages" title="Languages">
-    <ul class="space-y-1">
-      {languages.map((l) => (
-        <li>
-          <span class="font-medium">{l.name}</span>
-          <span class="text-muted"> · {l.level}</span>
-        </li>
-      ))}
-    </ul>
+    <LanguageRoad />
   </Section>
 
   <Section id="skills" title="Skills and where I used them">
