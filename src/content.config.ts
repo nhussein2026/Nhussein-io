@@ -32,11 +32,22 @@ const projects = defineCollection({
       demoNote: z.string().optional(),
       // Screenshots: captured by scripts/capture-screenshots.mjs, all framed the same way
       // (1600×900, light, sample data only). The cover opens the story; figures follow it
-      // under "Screens", each with a caption.
+      // under "Screens", each with a caption. A crop (scripts/crop-screens.mjs) is one readable
+      // area of the full screen: the page shows the crop, links to the full screen, and the alt
+      // text describes the crop.
       cover: image().optional(),
+      coverCrop: image().optional(),
       coverAlt: z.string().optional(),
+      coverCaption: z.string().optional(),
       figures: z
-        .array(z.object({ src: image(), alt: z.string(), caption: z.string() }))
+        .array(
+          z.object({
+            src: image(),
+            crop: image().optional(),
+            alt: z.string(),
+            caption: z.string(),
+          }),
+        )
         .optional(),
       featured: z.boolean().default(false),
       order: z.number(),
