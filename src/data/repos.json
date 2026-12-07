@@ -8,8 +8,7 @@
       "postgresql",
       "react",
       "stripe",
-      "tailwindcss",
-      "university-project"
+      "tailwindcss"
     ],
     "language": "JavaScript",
     "year": 2026,
@@ -54,7 +53,7 @@
   },
   {
     "name": "learn-turkish",
-    "description": "A website where I write up and practise the Turkish I study: words, suffixes, grammar and practice.",
+    "description": "A website where I keep the Turkish I study, with words, suffixes and grammar notes, a suffix visualiser, flashcards and a quiz.",
     "topics": [
       "astro",
       "language-learning",
@@ -88,15 +87,13 @@
   },
   {
     "name": "DevLab",
-    "description": "DevLab: Streamline web development with an integrated code editor, live preview, API docs, and tools for linting, testing, and performance analysis.  Fork, contribute, and help us create the ultimate dev toolkit!",
+    "description": "Small developer tools that run in the browser, such as HTML to JSX, a flexbox generator, a code minifier and CSV to charts. Built as my Advanced Web course project at university.",
     "topics": [
-      "api",
       "code-editor",
       "html-to-jsx",
       "live-preview",
-      "performance-analysis",
       "responsive-design",
-      "software-engineering"
+      "university-project"
     ],
     "language": "HTML",
     "year": 2024,
