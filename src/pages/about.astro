@@ -4,7 +4,24 @@ import SkillList from "../components/SkillList.astro";
 import Section from "../components/Section.astro";
 import ContactBlock from "../components/ContactBlock.astro";
 import LanguageRoad from "../components/LanguageRoad.astro";
-import { experience, education } from "../data/profile";
+import { experience, education, orgNotes } from "../data/profile";
+
+// Dates as one short range: "Feb – Jul 2025" when both ends share a year, "now" for present.
+const range = (start: string | undefined, end: string) => {
+  const to = end === "present" ? "now" : end;
+  if (!start) return to;
+  const [sm, sy] = start.split(" ");
+  const [, ey] = to.split(" ");
+  return sy && sy === ey ? `${sm} – ${to}` : `${start} – ${to}`;
+};
+
+// Roles grouped by company, in order, so a company shows once with its roles under it.
+const companies: { org: string; roles: typeof experience }[] = [];
+for (const role of experience) {
+  const last = companies.at(-1);
+  if (last?.org === role.org) last.roles.push(role);
+  else companies.push({ org: role.org, roles: [role] });
+}
 ---
 
 <Base
@@ -35,35 +52,54 @@ import { experience, education } from "../data/profile";
     <p>I'm from Yemen. I work in Arabic and English, and I'm learning Turkish.</p>
   </div>
 
+  <!-- Experience and education: a date column, as on Journey. A dot marks each role, filled
+       for the current one; a thin line joins the roles at one company. -->
   <Section id="experience" title="Experience">
-    <ol class="space-y-10">
-      {experience.map((e) => (
-        <li>
-          <h3 class="text-base font-semibold">
-            {e.title} · {e.org}
-          </h3>
-          <p class="tabular mt-1 text-sm text-muted">
-            {e.start} – {e.end} · {e.terms}
-          </p>
-          <ul class="mt-2 max-w-measure list-disc space-y-1 pl-5 marker:text-muted">
-            {e.lines.map((l) => (
-              <li>{l}</li>
+    <ol class="border-t border-line">
+      {companies.map((c) => (
+        <li class="border-b border-line py-5">
+          <div class="path-row">
+            <span />
+            <div>
+              <h3 class="text-base font-semibold">{c.org}</h3>
+              {orgNotes[c.org] && <p class="max-w-measure text-muted">{orgNotes[c.org]}</p>}
+            </div>
+          </div>
+          <ol>
+            {c.roles.map((r, i) => (
+              <li class:list={["path-row role", { joined: i < c.roles.length - 1 }]}>
+                <p class="date text-sm text-muted">
+                  <span class:list={["dot", { now: r.end === "present" }]} aria-hidden="true" />
+                  <span class="tabular">{range(r.start, r.end)}</span>
+                </p>
+                <div class="max-w-measure">
+                  <p>
+                    <span class="font-medium">{r.title}</span>
+                    <span class="text-sm text-muted"> · {r.terms}</span>
+                  </p>
+                  <p>{r.lines.join(" ")}</p>
+                </div>
+              </li>
             ))}
-          </ul>
+          </ol>
         </li>
       ))}
     </ol>
   </Section>
 
   <Section id="education" title="Education">
-    <ol class="space-y-10">
+    <ol class="border-t border-line">
       {education.map((e) => (
-        <li>
-          <h3 class="text-base font-semibold">{e.degree}</h3>
-          <p class="mt-1">{e.school}</p>
-          <p class="tabular text-sm text-muted">
-            {e.start ? `${e.start} – ${e.end}` : e.end} · {e.line}
+        <li class="path-row border-b border-line py-5">
+          <p class="date text-sm text-muted">
+            <span class:list={["dot", { now: e.end === "present" }]} aria-hidden="true" />
+            <span class="tabular">{range(e.start, e.end)}</span>
           </p>
+          <div class="max-w-measure">
+            <h3 class="text-base font-semibold">{e.degree}</h3>
+            <p>{e.school}</p>
+            <p class="text-sm text-muted">{e.line}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -81,3 +117,48 @@ import { experience, education } from "../data/profile";
     <ContactBlock profiles />
   </Section>
 </Base>
+
+<style>
+  .path-row {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+  }
+  .role {
+    position: relative;
+    margin-top: 1rem;
+  }
+  .date {
+    position: relative;
+    padding-left: 1.1rem;
+    white-space: nowrap;
+  }
+  .dot {
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1.5px solid var(--text-muted);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  .dot.now {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  @media (min-width: 640px) {
+    .path-row {
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+    }
+    /* The thin line from one role's dot down to the next role's dot at the same company. */
+    .role.joined::before {
+      content: "";
+      position: absolute;
+      top: 0.95rem;
+      bottom: -1.5rem;
+      left: 0.22rem;
+      width: 1px;
+      background: var(--border-strong);
+    }
+  }
+</style>
