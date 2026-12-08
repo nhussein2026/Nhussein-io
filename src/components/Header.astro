@@ -2,7 +2,7 @@
 import { nav } from "../data/site";
 import { profile } from "../data/profile";
 
-// Links end with a slash (trailingSlash: "always"); compare without it.
+// Nav links end with a slash, and the page may be served with or without one; compare without.
 const strip = (p: string) => p.replace(/\/$/, "") || "/";
 const path = strip(Astro.url.pathname);
 const isCurrent = (href: string) => path === strip(href) || path.startsWith(href);
@@ -14,13 +14,30 @@ const isCurrent = (href: string) => path === strip(href) || path.startsWith(href
     class="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-x-6 px-4 sm:px-6"
   >
     <!-- py-3 makes each link at least 44px tall: well over the 24px of WCAG 2.2, 2.5.8. -->
+    <!-- The "N." mark from the favicon beside the name: the same tile in the browser tab,
+         the header and the preview image, so every page carries the brand (audit M9). -->
     <a
       href="/"
-      class="inline-block py-3 font-semibold text-text no-underline hover:text-accent-text"
+      class="inline-flex items-center gap-2.5 py-3 font-semibold text-text no-underline hover:text-accent-text"
     >
+      <svg
+        viewBox="0 0 64 64"
+        width="22"
+        height="22"
+        aria-hidden="true"
+        focusable="false"
+        class="shrink-0"
+      >
+        <rect width="64" height="64" rx="14" style="fill: var(--logo-bg)"></rect>
+        <path
+          d="M17 48V16h6.2l15.6 21.4V16H45v32h-6.2L23.2 26.6V48z"
+          style="fill: var(--logo-fg)"
+        ></path>
+        <circle cx="52" cy="48" r="4.5" style="fill: var(--logo-fg)"></circle>
+      </svg>
       {profile.name}
     </a>
-    <ul class="flex gap-5">
+    <ul class="ml-auto flex gap-5">
       {nav.map((item) => (
         <li>
           <a
@@ -33,5 +50,90 @@ const isCurrent = (href: string) => path === strip(href) || path.startsWith(href
         </li>
       ))}
     </ul>
+    <!-- Light/dark switch: a round button with a moon in light and a sun in dark. Hidden until
+         the script runs; without JavaScript the site follows the device. -->
+    <button
+      type="button"
+      id="theme-switch"
+      hidden
+      aria-label="Switch to dark theme"
+      class="theme-switch -mr-1 grid size-9 cursor-pointer place-items-center rounded-full border border-line bg-transparent text-text hover:border-line-strong"
+    >
+      <svg
+        class="icon-moon"
+        viewBox="0 0 24 24"
+        width="17"
+        height="17"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"></path>
+      </svg>
+      <svg
+        class="icon-sun"
+        viewBox="0 0 24 24"
+        width="17"
+        height="17"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="12" cy="12" r="4.5"></circle>
+        <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+      </svg>
+    </button>
   </nav>
 </header>
+
+<style>
+  .theme-switch[hidden] {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .icon-moon,
+  :global(:root:not([data-theme="dark"])) .icon-sun {
+    display: none;
+  }
+</style>
+
+<script>
+  // The head script in Base.astro has already set data-theme. A click saves the choice;
+  // until the visitor clicks, the site keeps following the device, even while open.
+  const root = document.documentElement;
+  const button = document.getElementById("theme-switch");
+  const device = matchMedia("(prefers-color-scheme: dark)");
+  const label = () =>
+    button?.setAttribute(
+      "aria-label",
+      root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
+    );
+  const saved = () => {
+    try {
+      return localStorage.getItem("theme");
+    } catch {
+      return null;
+    }
+  };
+  if (button) {
+    button.hidden = false;
+    label();
+    button.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("theme", root.dataset.theme);
+      } catch {}
+      label();
+    });
+    device.addEventListener("change", (e) => {
+      if (saved()) return;
+      root.dataset.theme = e.matches ? "dark" : "light";
+      label();
+    });
+  }
+</script>

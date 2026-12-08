@@ -32,7 +32,8 @@
     "check:version": "bun scripts/check-version.mjs",
     "format": "prettier --write .",
     "check:content": "bun scripts/check-content.mjs",
-    "check:contrast": "bun scripts/check-contrast.mjs"
+    "check:contrast": "bun scripts/check-contrast.mjs",
+    "check:a11y": "node scripts/check-a11y.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.5",
@@ -44,7 +45,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "axe-core": "4.10.2",
     "linkinator": "8.1.0",
+    "playwright": "1.63.0",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3"

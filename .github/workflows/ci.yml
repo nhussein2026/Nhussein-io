@@ -29,8 +29,15 @@ jobs:
         run: bun run check
       - name: Build
         run: bun run build
+        env:
+          # The workflow's own token reads the contribution calendar from GitHub's API (I6).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Links in the built site
         run: bun run check:links
+      - name: Chromium for the accessibility check
+        run: bunx playwright install --with-deps chromium
+      - name: Accessibility (axe, WCAG 2.2 AA, phone and laptop, both themes)
+        run: bun run check:a11y
       - name: Open TO CONFIRM markers
         # Warns on v2; the deploy workflow fails on them, so nothing unconfirmed goes live.
         run: bun run check:content --warn

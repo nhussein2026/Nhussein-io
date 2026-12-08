@@ -1,27 +1,142 @@
 ---
 // A screenshot with its caption. Renders nothing until an image exists: no empty boxes.
-// Width and height come from the image, so the page does not jump while it loads.
+// With a crop, the page shows that one readable area at close to real size and links to the
+// full screen; without one, it shows the full screen. Width and height come from the image,
+// so the page does not jump while it loads. Dark themes dim the light screens a little.
+// "Full screen" opens the whole screenshot in a dialog on the page, closed with its Close
+// button, Escape or a click outside the image. Without JavaScript the link opens the image file.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface Props {
   src?: ImageMetadata;
+  crop?: ImageMetadata;
   alt: string;
-  caption: string;
+  caption?: string;
+  class?: string;
+  eager?: boolean;
 }
-const { src, alt, caption } = Astro.props;
+const { src, crop, alt, caption, class: className, eager = false } = Astro.props;
+const shown = crop ?? src;
+const id = `screen-${(src?.src ?? "").split("/").pop()?.split(".")[0] ?? "x"}`;
+const widths = shown
+  ? [...new Set([Math.min(640, shown.width), Math.min(960, shown.width), shown.width])]
+  : [];
 ---
 
-{src && (
-  <figure class="my-8">
-    <Image
-      src={src}
-      alt={alt}
-      widths={[640, 960, 1600]}
-      sizes="(min-width: 768px) 720px, 100vw"
-      loading="lazy"
-      class="h-auto w-full rounded border border-line"
-    />
-    <figcaption class="mt-2 max-w-measure text-sm text-muted">{caption}</figcaption>
+{src && shown && (
+  <figure class:list={["my-8", className]}>
+    {crop ? (
+      <a href={src.src} class="block no-underline" data-screen={id}>
+        <Image
+          src={crop}
+          alt={alt}
+          widths={widths}
+          sizes={`(min-width: 768px) ${Math.min(720, crop.width)}px, 100vw`}
+          loading={eager ? "eager" : "lazy"}
+          class="screen h-auto w-full rounded-md border border-line-strong"
+        />
+      </a>
+    ) : (
+      <Image
+        src={src}
+        alt={alt}
+        widths={widths}
+        sizes="(min-width: 768px) 720px, 100vw"
+        loading={eager ? "eager" : "lazy"}
+        class="screen h-auto w-full rounded-md border border-line-strong"
+      />
+    )}
+    {(caption || crop) && (
+      <figcaption class="mt-2 max-w-measure text-sm text-muted">
+        {caption}
+        {crop && (
+          <>
+            {caption && " "}
+            <a href={src.src} data-screen={id}>
+              Full screen
+            </a>
+          </>
+        )}
+      </figcaption>
+    )}
+    {crop && (
+      <dialog id={id} class="screen-dialog" aria-label={caption ?? alt}>
+        <form method="dialog" class="flex justify-end">
+          <button type="submit" class="close">
+            Close
+          </button>
+        </form>
+        <Image
+          src={src}
+          alt=""
+          widths={[960, 1600]}
+          sizes="min(1600px, 94vw)"
+          loading="lazy"
+          class="screen-full mt-2 rounded-md"
+        />
+        {caption && <p class="mt-2 text-sm text-muted">{caption}</p>}
+      </dialog>
+    )}
   </figure>
 )}
+
+<script>
+  // Open the full screen in its dialog instead of leaving the page.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-screen]")) {
+    const dialog = document.getElementById(link.dataset.screen ?? "");
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      dialog.showModal();
+    });
+    // A click on the dimmed area around the dialog closes it.
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .screen-dialog {
+    width: fit-content;
+    max-width: 96vw;
+    max-height: 94vh;
+    margin: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+  }
+  /* The whole screen fits the window: no scrolling inside the dialog. */
+  .screen-full {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(94vh - 7rem);
+  }
+  .screen-dialog::backdrop {
+    background: oklch(0 0 0 / 0.7);
+  }
+  .close {
+    min-height: 2.25rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.375rem;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .close:hover {
+    background: var(--surface-raised);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .screen {
+      filter: brightness(0.9);
+    }
+  }
+  :global(:root[data-theme="dark"]) .screen {
+    filter: brightness(0.9);
+  }
+</style>

@@ -1,8 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import SkillList from "../components/SkillList.astro";
-import Button from "../components/Button.astro";
-import { profile, experience, education, languages } from "../data/profile";
+import Section from "../components/Section.astro";
+import ContactBlock from "../components/ContactBlock.astro";
+import LanguageRoad from "../components/LanguageRoad.astro";
+import { experience, education } from "../data/profile";
 ---
 
 <Base
@@ -12,7 +14,7 @@ import { profile, experience, education, languages } from "../data/profile";
 >
   <h1 class="text-2xl">About</h1>
 
-  <div class="prose mt-6">
+  <div class="prose mt-4">
     <!-- Same facts as the LinkedIn About, written for this page: what the sections below
          already say (experience, languages, contact) is not repeated here. -->
     <p>
@@ -23,7 +25,7 @@ import { profile, experience, education, languages } from "../data/profile";
       Right now my week is split between work and study. At Veribir I work part-time in a team that
       puts industrial manufacturers' product data online, straight from their existing databases,
       and my part runs from the interface to the backend. At İTÜ I'm doing an M.Sc. in Computer
-      Engineering, going deeper into the foundations and into machine learning.
+      Engineering.
     </p>
     <p>
       Outside work and study, I build my own tools. The one I use every day is Hop, a planning app I
@@ -33,17 +35,14 @@ import { profile, experience, education, languages } from "../data/profile";
     <p>I'm from Yemen. I work in Arabic and English, and I'm learning Turkish.</p>
   </div>
 
-  <section aria-labelledby="experience" class="mt-14">
-    <h2 id="experience" class="text-xl">
-      Experience
-    </h2>
-    <ol class="mt-5 space-y-8">
+  <Section id="experience" title="Experience">
+    <ol class="space-y-10">
       {experience.map((e) => (
         <li>
           <h3 class="text-base font-semibold">
             {e.title} · {e.org}
           </h3>
-          <p class="tabular text-sm text-muted">
+          <p class="tabular mt-1 text-sm text-muted">
             {e.start} – {e.end} · {e.terms}
           </p>
           <ul class="mt-2 max-w-measure list-disc space-y-1 pl-5 marker:text-muted">
@@ -54,66 +53,31 @@ import { profile, experience, education, languages } from "../data/profile";
         </li>
       ))}
     </ol>
-  </section>
+  </Section>
 
-  <section aria-labelledby="education" class="mt-14">
-    <h2 id="education" class="text-xl">
-      Education
-    </h2>
-    <ol class="mt-5 space-y-6">
+  <Section id="education" title="Education">
+    <ol class="space-y-10">
       {education.map((e) => (
         <li>
           <h3 class="text-base font-semibold">{e.degree}</h3>
-          <p>{e.school}</p>
+          <p class="mt-1">{e.school}</p>
           <p class="tabular text-sm text-muted">
             {e.start} – {e.end} · {e.line}
           </p>
         </li>
       ))}
     </ol>
-  </section>
+  </Section>
 
-  <section aria-labelledby="languages" class="mt-14">
-    <h2 id="languages" class="text-xl">
-      Languages
-    </h2>
-    <ul class="mt-4 space-y-1">
-      {languages.map((l) => (
-        <li>
-          <span class="font-medium">{l.name}</span>
-          <span class="text-muted"> · {l.level}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <Section id="languages" title="Languages">
+    <LanguageRoad />
+  </Section>
 
-  <section aria-labelledby="skills" class="mt-14">
-    <h2 id="skills" class="text-xl">
-      Skills and where I used them
-    </h2>
-    <div class="mt-5">
-      <SkillList />
-    </div>
-  </section>
+  <Section id="skills" title="Skills and where I used them">
+    <SkillList />
+  </Section>
 
-  <section aria-labelledby="contact" class="mt-14 border-t border-line pt-10">
-    <h2 id="contact" class="text-xl">
-      Contact
-    </h2>
-    <p class="mt-2 max-w-measure">{profile.openTo}</p>
-    <p class="mt-2">
-      <a href={`mailto:${profile.email}`}>{profile.email}</a>
-    </p>
-    <div class="mt-5 flex flex-wrap gap-3">
-      <Button href={profile.cv} download>
-        Download CV (PDF)
-      </Button>
-      <Button href={profile.links.linkedin} variant="plain" newTab>
-        LinkedIn
-      </Button>
-      <Button href={profile.links.github} variant="plain" newTab>
-        GitHub
-      </Button>
-    </div>
-  </section>
+  <Section id="contact" title="Contact">
+    <ContactBlock profiles />
+  </Section>
 </Base>

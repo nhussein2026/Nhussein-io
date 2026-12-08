@@ -35,8 +35,14 @@ jobs:
         run: bun run check:content
       - run: bun run check:contrast
       - run: bun run check
-      - run: bun run build
+      - name: Build (prebuild fetches the repo list and heatmap data)
+        run: bun run build
+        env:
+          # The workflow's own token reads the contribution calendar from GitHub's API (I6).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: bun run check:links
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run check:a11y
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

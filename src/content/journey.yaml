@@ -21,7 +21,7 @@
   date: "2026-07"
   title: career-copilot
   kind: project
-  line: Published 16 open-source Claude Code skills for a job search.
+  line: Published open-source Claude Code skills for a job search.
   link: https://github.com/nhussein2026/career-copilot
 - id: livecodes
   date: "2025-10"
@@ -49,6 +49,12 @@
   title: Eskici
   kind: project
   line: Led a team of three on a marketplace in Arabic, English and Turkish.
+- id: safha
+  date: "2023-12"
+  title: Safha
+  kind: project
+  line: Started safha.dev, my developer blog in Arabic. It runs on Astro today.
+  link: https://safha.dev
 - id: eartech
   date: "2023-12"
   title: First internship

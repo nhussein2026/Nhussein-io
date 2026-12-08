@@ -60,6 +60,19 @@ const personLd = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111419" media="(prefers-color-scheme: dark)" />
+    <!-- Before the first paint: the theme saved by the header switch, else the device's.
+         Without JavaScript nothing is set and tokens.css follows the device. -->
+    <script is:inline>
+      (() => {
+        let t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch {}
+        if (t !== "light" && t !== "dark")
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <meta name="author" content={profile.name} />
 
     <meta property="og:type" content={person ? "profile" : "website"} />

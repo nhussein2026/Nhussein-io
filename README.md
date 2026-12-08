@@ -92,8 +92,6 @@ A new job or degree is one edit in `src/data/profile.ts`.
 
 ## Additional Documentation
 
-- [Rebuild plan](doc/2026-11-16-portfolio-rebuild-plan.md): goals, site map, design decisions and the progress tracker (section 14).
-- [Delivery log](doc/delivery.md): what was delivered, session by session.
 - [How the site reads READMEs](doc/readme-standard.md).
 - [CHANGELOG.md](CHANGELOG.md): changes per released version.
 

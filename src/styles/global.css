@@ -57,6 +57,14 @@
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /*
+    Two radii only. rounded-md: controls, images and code blocks. rounded-sm: focus ring,
+    inline code, swatches and heatmap cells. No shadows anywhere: hairlines carry structure.
+  */
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
 }
 
 @layer base {
@@ -81,12 +89,18 @@
   h2,
   h3 {
     letter-spacing: -0.012em;
-    font-weight: 650;
+    font-weight: 600;
     text-wrap: balance;
   }
 
+  /*
+    Links are ink with a mint underline. Tailwind's Preflight sets text-decoration: inherit on
+    every link, so the underline has to be switched on here, not only styled. Links that are
+    not running text (header, buttons, project titles) opt out with no-underline.
+  */
   a {
     color: var(--link);
+    text-decoration-line: underline;
     text-underline-offset: 0.2em;
     text-decoration-thickness: 1px;
     text-decoration-color: var(--link-underline);
@@ -100,7 +114,7 @@
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
   }
 
   ::selection {
@@ -165,8 +179,28 @@
     margin-top: 1rem;
   }
   .story li > strong:first-child {
-    display: block;
     font-weight: 600;
+  }
+  /* Key decisions: the title on its own line, the reason below. Other lists keep bold inline. */
+  .story #key-decisions + ul li > strong:first-child {
+    display: block;
+  }
+  .story p + ul {
+    margin-top: 1rem;
+  }
+
+  /*
+    Phones have no label column, so each section opens with a hairline and an ink label.
+    Without them, the bold decision titles read as the headings.
+  */
+  @media (max-width: 639.98px) {
+    .story h2 {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      font-weight: 600;
+    }
   }
 
   @media (min-width: 640px) {
@@ -239,13 +273,13 @@
   .prose pre {
     padding: 0.875rem 1rem;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     overflow-x: auto;
     line-height: 1.5;
   }
   .prose :not(pre) > code {
     padding: 0.1em 0.3em;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
     background: var(--surface);
   }
 }

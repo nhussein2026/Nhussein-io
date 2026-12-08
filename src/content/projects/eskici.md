@@ -5,7 +5,8 @@ role: Team lead and main developer
 team: Three people
 start: Nov 2024
 end: Jul 2025
-status: Graduation project; ran live for about a year; offline now
+state: Offline
+context: Graduation project; ran live for about a year
 stack: [MongoDB, Express, React, Node.js, Tailwind CSS]
 code: https://github.com/3skici
 featured: true

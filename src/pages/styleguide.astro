@@ -6,6 +6,8 @@ import { Code } from "astro:components";
 import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import Status from "../components/Status.astro";
 import tokensCss from "../styles/tokens.css?raw";
 import { parseTokens, toHex, contrast, type Oklch } from "../lib/color";
 
@@ -80,6 +82,13 @@ const bars = [
   ["Other", 18],
 ] as const;
 const divergingSteps = ["n3", "n2", "n1", "0", "p1", "p2", "p3"];
+const spacing = [
+  ["Section", "mt-16", "4rem", "between the sections of a page"],
+  ["Subsection", "mt-10", "2.5rem", "between blocks headed by an h3"],
+  ["Heading", "mt-4", "1rem", "from a heading to its content; between plain list items"],
+  ["Title", "mt-1", "0.25rem", "from a title to its one-line summary"],
+] as const;
+const states = ["Live", "In use", "Maintained", "In development", "Archived", "Offline"] as const;
 const sample = `// Repositories are fetched at build time, so no visitor calls GitHub.
 const repos = await fetchRepos("nhussein2026", { limit: 100 });
 const shown = repos.filter((r) => !r.fork && r.description !== "");`;
@@ -173,11 +182,80 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       </Button>
       <span
         aria-disabled="true"
-        class="inline-flex min-h-11 cursor-not-allowed items-center rounded bg-surface px-4 font-medium text-disabled"
+        class="inline-flex min-h-11 cursor-not-allowed items-center rounded-md bg-surface px-4 font-medium text-disabled"
       >
         Disabled
       </span>
     </div>
+  </section>
+
+  <section aria-labelledby="link-roles" class="mt-16">
+    <h2 id="link-roles" class="text-xl">
+      Four kinds of link
+    </h2>
+    <ul class="mt-4 max-w-measure space-y-3">
+      <li>
+        <strong class="font-semibold">In running text:</strong> ink with a mint underline, mint
+        on hover. <a href="#link-roles">Like this</a>.
+      </li>
+      <li>
+        <strong class="font-semibold">Navigation:</strong> no underline; the current page is
+        underlined (header).
+      </li>
+      <li>
+        <strong class="font-semibold">A whole row:</strong> the title and an arrow, underlined on
+        hover (project lists).
+      </li>
+      <li>
+        <strong class="font-semibold">Opens a new tab:</strong> always through
+        <code>ExternalLink</code> or <code>Button newTab</code>, which add ↗ and a screen-reader
+        note. <ExternalLink href="https://github.com/nhussein2026/Nhussein-io">Like this</ExternalLink>.
+      </li>
+    </ul>
+    <p class="mt-4 max-w-measure text-sm text-muted">
+      Buttons: one primary per view. Email is the primary contact action; on a story, the live
+      site or demo is.
+    </p>
+  </section>
+
+  <section aria-labelledby="spacing" class="mt-16">
+    <h2 id="spacing" class="text-xl">
+      Spacing
+    </h2>
+    <p class="mt-4 max-w-measure text-muted">
+      Four steps, in rem (1rem = 17px). <code>Section</code> applies the first and third.
+    </p>
+    <ul class="mt-4 divide-y divide-line border-y border-line">
+      {spacing.map(([name, cls, size, use]) => (
+        <li class="flex flex-wrap items-center gap-x-6 gap-y-1 py-3">
+          <span class="block h-3 shrink-0 rounded-sm bg-accent" style={`width: ${size}`}></span>
+          <span class="font-medium">{name}</span>
+          <code class="text-sm">{cls}</code>
+          <span class="text-sm text-muted">{use}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 max-w-measure text-sm text-muted">
+      Radii: <code>rounded-md</code> (4px) for controls, images and code blocks;
+      <code>rounded-sm</code> (2px) for the focus ring, inline code and swatches. No shadows.
+    </p>
+  </section>
+
+  <section aria-labelledby="project-state" class="mt-16">
+    <h2 id="project-state" class="text-xl">
+      Project state
+    </h2>
+    <p class="mt-4 max-w-measure text-muted">
+      One of five words, with the route art's dot: filled for running work, hollow for stopped
+      work. Anything else goes in the context line.
+    </p>
+    <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      {states.map((s) => (
+        <li>
+          <Status state={s} />
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section aria-labelledby="projects" class="mt-16">
@@ -185,8 +263,8 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       Project list
     </h2>
     <div class="mt-2 divide-y divide-line border-b border-line">
-      {projects.slice(0, 2).map((p, i) => (
-        <ProjectCard project={p} lead={i === 0} />
+      {projects.slice(0, 2).map((p) => (
+        <ProjectCard project={p} />
       ))}
     </div>
   </section>
@@ -196,14 +274,14 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       Status messages
     </h2>
     <div class="mt-4 space-y-2">
-      <p class="rounded bg-success-soft px-4 py-2 text-success-text">Saved. The page is live.</p>
-      <p class="rounded bg-accent-soft px-4 py-2 text-accent-text">
+      <p class="rounded-md bg-success-soft px-4 py-2 text-success-text">Saved. The page is live.</p>
+      <p class="rounded-md bg-accent-soft px-4 py-2 text-accent-text">
         The list refreshes every week.
       </p>
-      <p class="rounded bg-warning-soft px-4 py-2 text-warning-text">
+      <p class="rounded-md bg-warning-soft px-4 py-2 text-warning-text">
         Too many requests. Try again in a minute.
       </p>
-      <p class="rounded bg-danger-soft px-4 py-2 text-danger-text">The request failed.</p>
+      <p class="rounded-md bg-danger-soft px-4 py-2 text-danger-text">The request failed.</p>
     </div>
   </section>
 
@@ -329,7 +407,7 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
     </svg>
     <p class="mt-2">
       <span
-        class="inline-block rounded px-2 py-1 text-sm"
+        class="inline-block rounded-md px-2 py-1 text-sm"
         style="background: var(--tooltip-bg); color: var(--tooltip-text)"
       >
         Tooltip: 12 contributions on 3 Nov 2026
@@ -348,12 +426,12 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       <p class="font-mono text-sm" style="color: var(--demo-meta)">
         claude-opus-5-5 · 1.2 s
       </p>
-      <div class="rounded px-4 py-3" style="background: var(--demo-user-bg)">
+      <div class="rounded-md px-4 py-3" style="background: var(--demo-user-bg)">
         <p class="text-sm text-muted">You</p>
         <p>What did you build Hop with?</p>
       </div>
       <div
-        class="rounded border border-line px-4 py-3"
+        class="rounded-md border border-line px-4 py-3"
         style="background: var(--demo-assistant-bg)"
       >
         <p class="text-sm text-muted">Assistant</p>
@@ -367,13 +445,13 @@ const shown = repos.filter((r) => !r.fork && r.description !== "");`;
       <p class="font-mono text-sm" style="color: var(--demo-meta)" role="status">
         Writing…
       </p>
-      <p class="rounded bg-warning-soft px-4 py-2 text-warning-text">
+      <p class="rounded-md bg-warning-soft px-4 py-2 text-warning-text">
         The demo is busy. Try again in a minute.
       </p>
-      <p class="rounded bg-danger-soft px-4 py-2 text-danger-text">
+      <p class="rounded-md bg-danger-soft px-4 py-2 text-danger-text">
         The answer could not be loaded.
       </p>
-      <p class="rounded border border-line px-4 py-6 text-center text-muted">
+      <p class="rounded-md border border-line px-4 py-6 text-center text-muted">
         Nothing yet. Ask about one of the projects.
       </p>
     </div>

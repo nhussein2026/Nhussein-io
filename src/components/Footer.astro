@@ -1,33 +1,137 @@
 ---
 import { profile } from "../data/profile";
 import { version, releaseUrl } from "../data/site";
+import ExternalLink from "./ExternalLink.astro";
+
+// The build date (YYYY-MM-DD, Istanbul time), written like a log line. The weekly rebuild
+// keeps it fresh.
+const built = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
 ---
 
 <footer class="border-t border-line text-sm text-muted">
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-8 sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
-    <p>Built by {profile.name}</p>
+    <!-- The ↻ uses the accent, so it follows the colour dot too. -->
+    <p class="font-mono text-xs text-subtle">
+      <span class="text-accent" aria-hidden="true">
+        ↻
+      </span>{" "}
+      updated <time datetime={built}>{built}</time>
+    </p>
     <ul class="link-list flex flex-wrap gap-x-5">
       <li>
         <a href={`mailto:${profile.email}`}>Email</a>
       </li>
       <li>
-        <a href={profile.links.github} target="_blank" rel="me noopener">
-          GitHub<span class="sr-only"> (opens in a new tab)</span>
-        </a>
+        <ExternalLink href={profile.links.github} me>
+          GitHub
+        </ExternalLink>
       </li>
       <li>
-        <a href={profile.links.linkedin} target="_blank" rel="me noopener">
-          LinkedIn<span class="sr-only"> (opens in a new tab)</span>
-        </a>
+        <ExternalLink href={profile.links.linkedin} me>
+          LinkedIn
+        </ExternalLink>
       </li>
-      <li>
-        <a href={profile.links.source} target="_blank" rel="noopener">Source</a>
-      </li>
-      <li>
-        <a href={releaseUrl} class="tabular" target="_blank" rel="noopener">
+      <!-- Source and version stay together when the row wraps on phones. -->
+      <li class="flex gap-x-5 whitespace-nowrap">
+        <ExternalLink href={profile.links.source}>Source</ExternalLink>
+        <ExternalLink href={releaseUrl} class="tabular">
           v{version}
-        </a>
+        </ExternalLink>
+      </li>
+      <!-- Colour dot: "try →" invites the first click; after that the label names the colour.
+           Each click gives another colour (sometimes grey, sometimes mint again, otherwise a
+           random hue). Not saved: every visit starts with mint. Hidden until the script runs. -->
+      <li id="colour-dot" hidden class="colour-dot flex items-center gap-2 whitespace-nowrap">
+        <span
+          id="colour-name"
+          class="inline-block min-w-[7ch] text-right font-mono text-xs text-subtle"
+        >
+          try →
+        </span>
+        <button
+          type="button"
+          id="colour-swatch"
+          aria-label="Colour: mint. Click for another colour."
+          class="colour-route flex cursor-pointer flex-col items-center gap-1 rounded-sm border-0 bg-transparent p-1"
+        >
+          <!-- The Home route in small: solid stretch, filled stop, two dots, the next stop's ring. -->
+          <svg viewBox="0 0 44 18" width="40" height="16" aria-hidden="true" focusable="false">
+            <path
+              d="M3 14Q8 13 12 10"
+              fill="none"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              style="stroke: var(--accent)"
+            ></path>
+            <circle cx="12" cy="10" r="4" style="fill: var(--accent)"></circle>
+            <circle cx="21" cy="7.5" r="1.5" style="fill: var(--text-subtle)"></circle>
+            <circle cx="27" cy="6" r="1.5" style="fill: var(--text-subtle)"></circle>
+            <circle
+              cx="36"
+              cy="5"
+              r="3.4"
+              stroke-width="2.2"
+              style="fill: var(--bg); stroke: var(--accent)"
+            ></circle>
+          </svg>
+          <!-- Dotted underline, like the road ahead. -->
+          <span class="route-dots" aria-hidden="true"></span>
+        </button>
       </li>
     </ul>
   </div>
 </footer>
+
+<style>
+  .colour-dot[hidden] {
+    display: none;
+  }
+  .route-dots {
+    display: block;
+    width: 40px;
+    border-bottom: 2.5px dotted var(--accent);
+  }
+  .colour-route svg {
+    transition: transform 150ms;
+  }
+  .colour-route:hover svg {
+    transform: translateX(2px);
+  }
+</style>
+
+<script>
+  // Sets data-accent with a hue and a strength on <html>; tokens.css turns them into the
+  // accent family. Every lightness stays mint's, so contrast holds at any hue.
+  const root = document.documentElement;
+  const item = document.getElementById("colour-dot");
+  const swatch = document.getElementById("colour-swatch");
+  const name = document.getElementById("colour-name");
+  const MINT = 172;
+  let current = "mint";
+
+  const set = (kind: "mint" | "grey" | "random", hue = MINT) => {
+    if (kind === "mint") {
+      delete root.dataset.accent;
+      root.style.removeProperty("--accent-h");
+      root.style.removeProperty("--accent-k");
+    } else {
+      root.dataset.accent = "";
+      root.style.setProperty("--accent-h", String(hue));
+      root.style.setProperty("--accent-k", kind === "grey" ? "0" : "1");
+    }
+    const label = kind === "random" ? `hue ${hue}` : kind;
+    if (name) name.textContent = label;
+    swatch?.setAttribute("aria-label", `Colour: ${label}. Click for another colour.`);
+    current = kind;
+  };
+
+  if (item && swatch) {
+    item.hidden = false;
+    swatch.addEventListener("click", () => {
+      const r = Math.random();
+      if (r < 0.2 && current !== "grey") return set("grey");
+      if (r < 0.4 && current !== "mint") return set("mint");
+      set("random", Math.floor(Math.random() * 360));
+    });
+  }
+</script>

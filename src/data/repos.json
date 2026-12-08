@@ -8,8 +8,7 @@
       "postgresql",
       "react",
       "stripe",
-      "tailwindcss",
-      "university-project"
+      "tailwindcss"
     ],
     "language": "JavaScript",
     "year": 2026,
@@ -19,7 +18,7 @@
   },
   {
     "name": "career-copilot",
-    "description": "A set of 16 Claude Code skills that guide a job search from start to finish, from the master profile and CV to interviews and offers.",
+    "description": "A set of Claude Code skills that guide a job search from start to finish, from the master profile and CV to interviews and offers.",
     "topics": [
       "claude-code",
       "claude-code-plugin",
@@ -32,6 +31,41 @@
     "year": 2026,
     "url": "https://github.com/nhussein2026/career-copilot",
     "homepage": null,
+    "archived": false
+  },
+  {
+    "name": "Ghiras",
+    "description": "Hackathon prototype of a platform that organises community literacy classes in rural Yemen.",
+    "topics": [
+      "drizzle-orm",
+      "education",
+      "express",
+      "hackathon",
+      "postgresql",
+      "react",
+      "typescript"
+    ],
+    "language": "TypeScript",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/Ghiras",
+    "homepage": null,
+    "archived": true
+  },
+  {
+    "name": "learn-turkish",
+    "description": "A website where I keep the Turkish I study, with words, suffixes and grammar notes, a suffix visualiser, flashcards and a quiz.",
+    "topics": [
+      "astro",
+      "language-learning",
+      "personal-project",
+      "preact",
+      "tailwindcss",
+      "turkish"
+    ],
+    "language": "Astro",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/learn-turkish",
+    "homepage": "https://learn-turkish.nhussein.io/",
     "archived": false
   },
   {
@@ -53,15 +87,13 @@
   },
   {
     "name": "DevLab",
-    "description": "DevLab: Streamline web development with an integrated code editor, live preview, API docs, and tools for linting, testing, and performance analysis.  Fork, contribute, and help us create the ultimate dev toolkit!",
+    "description": "Small developer tools that run in the browser, such as HTML to JSX, a flexbox generator, a code minifier and CSV to charts. Built as my Advanced Web course project at university.",
     "topics": [
-      "api",
       "code-editor",
       "html-to-jsx",
       "live-preview",
-      "performance-analysis",
       "responsive-design",
-      "software-engineering"
+      "university-project"
     ],
     "language": "HTML",
     "year": 2024,

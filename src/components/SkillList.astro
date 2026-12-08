@@ -1,43 +1,144 @@
 ---
-import { skills } from "../data/skills";
+// Skills on one time axis: each place I used a skill is a bar, placed when it ran.
+// Paid work is a solid bar with a bold name; projects are lighter. Beside each skill,
+// "since … · N places" says in words what the bars show. The bars are drawn for the
+// eye only; the links and dates are in the text for everyone.
+import { skills, type Place } from "../data/skills";
+import { MONTHS, toYear, nowYear } from "../lib/dates";
 
+const now = nowYear();
+const span = (p: Place) => ({
+  from: toYear(p.start),
+  to: p.end ? toYear(p.end) + 1 / 12 : now,
+});
+
+const first = Math.floor(Math.min(...skills.flatMap((s) => s.used.map((p) => toYear(p.start)))));
+const last = new Date().getFullYear() + 1;
+const pct = (y: number) => ((y - first) / (last - first)) * 100;
+const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+const edge = (i: number) => (i === 0 ? "0" : i === years.length - 1 ? "-100%" : "-50%");
+
+const label = (y: number) => `${MONTHS[Math.round((y % 1) * 12) % 12]} ${Math.floor(y + 1e-6)}`;
 const groups = [...new Set(skills.map((s) => s.group))];
 const external = (href: string) => /^https?:/.test(href);
+const dates = (p: Place) => (p.end ? (p.end === p.start ? p.start : `${p.start} – ${p.end}`) : `${p.start} – now`);
 ---
 
-<div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+<div class="skills">
+  <div aria-hidden="true" class="axis relative h-5">
+    {years.map((y, i) => (
+      <span
+        class="tabular year absolute font-mono whitespace-nowrap text-subtle"
+        style={`left:${pct(y)}%;transform:translateX(${edge(i)})`}>{y}</span>
+    ))}
+  </div>
+
   {groups.map((group) => (
-    <section>
-      <h3 class="mb-3 text-sm font-semibold text-muted">{group}</h3>
-      <ul class="space-y-4">
+    <section aria-labelledby={`skills-${group}`}>
+      <h3 id={`skills-${group}`} class="label pt-5 pb-2">{group}</h3>
+      <ul>
         {skills
           .filter((s) => s.group === group)
-          .map((s) => (
-            <li>
-              <p class="font-medium">{s.name}</p>
-              <p class="text-sm text-muted">
-                Used in{" "}
-                {s.proof.map((p, i) => (
-                  <>
-                    {i > 0 && (i === s.proof.length - 1 ? " and " : ", ")}
-                    {external(p.href) ? (
-                      <a href={p.href} target="_blank" rel="noopener" class="whitespace-nowrap text-text">
-                        {p.label}
-                        <span aria-hidden="true">&nbsp;↗</span>
-                        <span class="sr-only"> (GitHub, opens in a new tab)</span>
-                      </a>
+          .map((s) => {
+            const used = [...s.used].sort((a, b) => toYear(a.start) - toYear(b.start));
+            const since = Math.min(...used.map((p) => toYear(p.start)));
+            const work = used.some((p) => p.work);
+            return (
+              <li class="row border-t border-line">
+                <div class="py-2.5 pr-4">
+                  <p class="font-semibold">{s.name}</p>
+                  <p class="text-sm text-muted">
+                    since {label(since)} · {used.length} {used.length === 1 ? "place" : "places"}
+                    {work && <span class="text-accent-text"> · used at work</span>}
+                  </p>
+                </div>
+                <div class="relative py-2.5">
+                  {years.map((y) => (
+                    <span
+                      aria-hidden="true"
+                      class="absolute inset-y-0 border-l border-dashed border-line"
+                      style={`left:${pct(y)}%`}></span>
+                  ))}
+                  <ul aria-label={`Where I used ${s.name}`}>
+                  {used.map((p) => {
+                    const { from, to } = span(p);
+                    // Names sit before the bar when there is room on the left, after it otherwise.
+                    const before = pct(from) > 25;
+                    const name = p.href ? (
+                      external(p.href) ? (
+                        <a href={p.href} target="_blank" rel="noopener">{p.label}<span class="sr-only"> (opens in a new tab)</span></a>
+                      ) : (
+                        <a href={p.href}>{p.label}</a>
+                      )
                     ) : (
-                      <a href={p.href} class="whitespace-nowrap text-text">
-                        {p.label}
-                      </a>
-                    )}
-                    {p.what && <> ({p.what})</>}
-                  </>
-                ))}
-              </p>
-            </li>
-          ))}
+                      p.label
+                    );
+                    return (
+                      <li class="relative h-4">
+                        <span
+                          class:list={["bar absolute top-1 h-[7px] rounded-sm", p.work ? "bg-accent" : "project"]}
+                          style={`left:${pct(from)}%;width:${Math.max(pct(to) - pct(from), 1)}%`}>
+                          <span
+                            class:list={[
+                              "name absolute top-1/2 -translate-y-1/2 font-mono whitespace-nowrap",
+                              before ? "right-[calc(100%+6px)]" : "left-[calc(100%+6px)]",
+                              p.work ? "font-semibold text-text" : "text-muted",
+                            ]}>
+                            {name}
+                            <span class="sr-only">, {dates(p)}{p.work ? ", paid work" : ""}</span>
+                          </span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                  </ul>
+                </div>
+              </li>
+            );
+          })}
       </ul>
     </section>
   ))}
+
+  <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
+    <span><span aria-hidden="true" class="mr-1.5 inline-block h-[7px] w-[18px] rounded-sm bg-accent"></span><b class="font-semibold text-text">Paid work</b> (Veribir, EARTech)</span>
+    <span><span aria-hidden="true" class="project mr-1.5 inline-block h-[7px] w-[18px] rounded-sm"></span>Projects: university, personal, volunteer, hackathon, course</span>
+  </p>
 </div>
+
+<style>
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .project {
+    background: color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  .name,
+  .year {
+    font-size: 0.68rem;
+  }
+  .name a {
+    color: inherit;
+    text-decoration-color: var(--border-strong);
+  }
+  .name a:hover {
+    text-decoration-color: var(--accent);
+  }
+  /* Phones: the skill sits above its bars. From sm up: name column, then the bars. */
+  .row {
+    display: grid;
+  }
+  @media (min-width: 40rem) {
+    .row {
+      grid-template-columns: 15rem 1fr;
+    }
+    .axis {
+      margin-left: 15rem;
+    }
+  }
+</style>
