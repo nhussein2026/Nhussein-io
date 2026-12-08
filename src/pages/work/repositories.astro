@@ -1,0 +1,23 @@
+---
+// Every reviewed public repository, grouped. Linked from the end of Work, under the GitHub
+// activity, not from the menu: the stories come first; this page is for readers who want
+// more. /resources and /github-profile redirect here.
+import Base from "../../layouts/Base.astro";
+import RepoList from "../../components/RepoList.astro";
+import { repos } from "../../data/site";
+---
+
+<Base
+  title="Repositories"
+  description="Nasser Hussein's reviewed public repositories, grouped by kind: personal, university, hackathon and other projects."
+>
+  <p>
+    <a href="/work/">← Work</a>
+  </p>
+  <h1 class="mt-6 text-2xl">Repositories</h1>
+  <p class="mt-3 max-w-measure text-muted">
+    {repos.length} reviewed public repositories so far. More are added as each one is reviewed.
+  </p>
+
+  <RepoList repos={repos} headingLevel="h2" />
+</Base>

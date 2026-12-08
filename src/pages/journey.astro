@@ -2,27 +2,6 @@
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Timeline from "../components/Timeline.astro";
-import RepoList from "../components/RepoList.astro";
-import Heatmap from "../components/Heatmap.astro";
-import Section from "../components/Section.astro";
-import { repos } from "../data/site";
-import contributions from "../data/contributions.json";
-
-// The heatmap data is refreshed by every build. If every source failed, the build
-// falls back to the committed file, which may be weeks old: then the heading stops
-// claiming "the last twelve months" and names the last day instead (I6).
-const STALE_DAYS = 14;
-const lastDay = contributions.days.at(-1)!.date;
-const ageDays = (Date.now() - Date.parse(`${lastDay}T00:00:00Z`)) / 86_400_000;
-const activityTitle =
-  ageDays > STALE_DAYS
-    ? `GitHub activity up to ${new Date(`${lastDay}T00:00:00Z`).toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-      })}`
-    : "The last twelve months on GitHub";
 
 const milestones = (await getCollection("journey")).sort((a, b) =>
   b.data.date.localeCompare(a.data.date),
@@ -31,25 +10,14 @@ const milestones = (await getCollection("journey")).sort((a, b) =>
 
 <Base
   title="Journey"
-  description="How Nasser Hussein got here: dated milestones from 2021, a year of GitHub activity and every public repository."
+  description="How Nasser Hussein got here: dated milestones from 2021 to today, in study, work, projects and community."
 >
   <h1 class="text-2xl">Journey</h1>
   <p class="mt-3 max-w-measure text-muted">
-    The path so far, newest first. Early and unfinished work is listed as what it is.
+    The path so far, newest first. Projects and code are on <a href="/work/">Work</a>.
   </p>
 
-  <Section id="milestones" title="Milestones">
+  <div class="mt-10">
     <Timeline items={milestones} />
-  </Section>
-
-  <Section id="activity" title={activityTitle}>
-    <Heatmap />
-  </Section>
-
-  <Section id="repos" title="Public repositories">
-    <p class="text-muted">
-      {repos.length} reviewed repositories so far. More are added as each one is reviewed.
-    </p>
-    <RepoList repos={repos} />
-  </Section>
+  </div>
 </Base>

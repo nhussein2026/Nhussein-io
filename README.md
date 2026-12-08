@@ -71,7 +71,7 @@ A new job or degree is one edit in `src/data/profile.ts`.
 
 | Path                              | Holds                                                                                                         |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `src/pages/`                      | One file per page: home, work, journey, about, style guide, not found                                         |
+| `src/pages/`                      | One file per page: home, work, repositories (under work), journey, about, style guide, not found              |
 | `src/components/`, `src/layouts/` | Shared parts and the page layout                                                                              |
 | `src/styles/`                     | Design tokens (`tokens.css`) and global styles                                                                |
 | `src/data/profile.ts`             | Name, headline, links, experience, education, languages                                                       |
@@ -88,7 +88,7 @@ A new job or degree is one edit in `src/data/profile.ts`.
 
 **Missing features**
 
-- Journey does not yet read each repository's README (Project Journey and Project Status, as in the [README standard](doc/readme-standard.md)). It still shows the GitHub description.
+- The repositories page does not yet read each repository's README (Project Journey and Project Status, as in the [README standard](doc/readme-standard.md)). It still shows the GitHub description.
 
 ## Additional Documentation
 
