@@ -65,7 +65,7 @@ const links = [
     {d.cover && (
       <Figure
         src={d.cover}
-        crop={d.coverCrop}
+        srcDark={d.coverDark}
         alt={d.coverAlt ?? ""}
         caption={d.coverCaption}
         class="mt-8 mb-0"
@@ -78,11 +78,12 @@ const links = [
       {d.figures && d.figures.length > 0 && (
         <>
           <h2 id="screens">Screens</h2>
-          <div>
+          {/* The screens take the full width, like the cover, not only the text column. */}
+          <div class="story-wide">
             {d.figures.map((f, i) => (
               <Figure
                 src={f.src}
-                crop={f.crop}
+                srcDark={f.srcDark}
                 alt={f.alt}
                 caption={f.caption}
                 class={i === 0 ? "mt-0" : ""}

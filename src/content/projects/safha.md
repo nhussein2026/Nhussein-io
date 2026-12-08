@@ -9,8 +9,8 @@ context: My developer blog, in Arabic
 stack: [Astro, MDX, Tailwind CSS]
 live: https://safha.dev
 cover: ../../assets/work/safha-home.png
-coverCrop: ../../assets/work/safha-home-crop.png
-coverAlt: 'The top of the safha.dev home page in Arabic, right to left: the Safha logo, the menu Home, Blog, About and Contact, and the title "Programming and technology in Arabic".'
+coverDark: ../../assets/work/safha-home-dark.png
+coverAlt: 'The safha.dev home page in Arabic, right to left, with the title "Programming and technology in Arabic" and the menu Home, Blog, About and Contact.'
 coverCaption: "The home page, in Arabic, right to left."
 order: 5
 ---

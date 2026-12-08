@@ -213,6 +213,9 @@
     .story > * {
       grid-column: 2;
     }
+    .story > .story-wide {
+      grid-column: 1 / -1;
+    }
     .story > h2 {
       grid-column: 1;
       margin-top: 0;

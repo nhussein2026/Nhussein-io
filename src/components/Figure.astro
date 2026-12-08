@@ -1,95 +1,97 @@
 ---
 // A screenshot with its caption. Renders nothing until an image exists: no empty boxes.
-// With a crop, the page shows that one readable area at close to real size and links to the
-// full screen; without one, it shows the full screen. Width and height come from the image,
-// so the page does not jump while it loads. Dark themes dim the light screens a little.
-// "Full screen" opens the whole screenshot in a dialog on the page, closed with its Close
-// button, Escape or a click outside the image. Without JavaScript the link opens the image file.
+// The page shows the whole screen, never a zoomed-in part of it. With a dark copy (srcDark),
+// the screenshot follows the site's theme; without one, dark themes dim the light screen a
+// little. A click on the image (or "Full screen") opens it larger in a dialog, fitted to the
+// window, closed with Close, Escape or a click outside. Without JavaScript the link opens the
+// image file. Width and height come from the image, so the page does not jump.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface Props {
   src?: ImageMetadata;
-  crop?: ImageMetadata;
+  srcDark?: ImageMetadata;
   alt: string;
   caption?: string;
   class?: string;
   eager?: boolean;
 }
-const { src, crop, alt, caption, class: className, eager = false } = Astro.props;
-const shown = crop ?? src;
+const { src, srcDark, alt, caption, class: className, eager = false } = Astro.props;
 const id = `screen-${(src?.src ?? "").split("/").pop()?.split(".")[0] ?? "x"}`;
-const widths = shown
-  ? [...new Set([Math.min(640, shown.width), Math.min(960, shown.width), shown.width])]
+const widths = (img: ImageMetadata) => [
+  ...new Set([Math.min(640, img.width), Math.min(960, img.width), img.width]),
+];
+const variants = src
+  ? srcDark
+    ? [
+        { img: src, cls: "light-only" },
+        { img: srcDark, cls: "dark-only" },
+      ]
+    : [{ img: src, cls: "dim" }]
   : [];
 ---
 
-{src && shown && (
+{src && (
   <figure class:list={["my-8", className]}>
-    {crop ? (
-      <a href={src.src} class="block no-underline" data-screen={id}>
+    <a href={src.src} class="zoom block no-underline" data-screen={id}>
+      {variants.map((v) => (
         <Image
-          src={crop}
+          src={v.img}
           alt={alt}
-          widths={widths}
-          sizes={`(min-width: 768px) ${Math.min(720, crop.width)}px, 100vw`}
+          widths={widths(v.img)}
+          sizes="(min-width: 768px) 768px, 100vw"
           loading={eager ? "eager" : "lazy"}
-          class="screen h-auto w-full rounded-md border border-line-strong"
+          class:list={["screen h-auto w-full rounded-md border border-line-strong", v.cls]}
         />
+      ))}
+    </a>
+    <figcaption class="mt-2 max-w-measure text-sm text-muted">
+      {caption}
+      {caption && " "}
+      <a href={src.src} data-screen={id}>
+        Full screen
       </a>
-    ) : (
-      <Image
-        src={src}
-        alt={alt}
-        widths={widths}
-        sizes="(min-width: 768px) 720px, 100vw"
-        loading={eager ? "eager" : "lazy"}
-        class="screen h-auto w-full rounded-md border border-line-strong"
-      />
-    )}
-    {(caption || crop) && (
-      <figcaption class="mt-2 max-w-measure text-sm text-muted">
-        {caption}
-        {crop && (
-          <>
-            {caption && " "}
-            <a href={src.src} data-screen={id}>
-              Full screen
-            </a>
-          </>
-        )}
-      </figcaption>
-    )}
-    {crop && (
-      <dialog id={id} class="screen-dialog" aria-label={caption ?? alt}>
-        <form method="dialog" class="flex justify-end">
-          <button type="submit" class="close">
-            Close
-          </button>
-        </form>
-        <Image
-          src={src}
-          alt=""
-          widths={[960, 1600]}
-          sizes="min(1600px, 94vw)"
-          loading="lazy"
-          class="screen-full mt-2 rounded-md"
-        />
-        {caption && <p class="mt-2 text-sm text-muted">{caption}</p>}
-      </dialog>
-    )}
+    </figcaption>
+    <dialog id={id} class="screen-dialog" aria-label={caption ?? alt}>
+      <div class="bar">
+        <button type="button" class="btn" data-close>
+          Close
+        </button>
+      </div>
+      <div>
+        {variants.map((v) => (
+          <Image
+            src={v.img}
+            alt=""
+            widths={[960, v.img.width]}
+            sizes="min(1600px, 94vw)"
+            loading="lazy"
+            class:list={["screen-full rounded-md", v.cls]}
+          />
+        ))}
+      </div>
+      {caption && <p class="mt-2 text-sm text-muted">{caption}</p>}
+    </dialog>
   </figure>
 )}
 
 <script>
-  // Open the full screen in its dialog instead of leaving the page.
-  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-screen]")) {
-    const dialog = document.getElementById(link.dataset.screen ?? "");
-    if (!(dialog instanceof HTMLDialogElement)) continue;
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      dialog.showModal();
-    });
+  // Each dialog is set up once; both its links (the image and "Full screen") open it.
+  for (const dialog of document.querySelectorAll<HTMLDialogElement>("dialog.screen-dialog")) {
+    const links = document.querySelectorAll<HTMLAnchorElement>(`a[data-screen="${dialog.id}"]`);
+    // Start loading the large image as soon as the pointer or focus reaches a link.
+    const preload = () => {
+      for (const img of dialog.querySelectorAll("img")) img.setAttribute("loading", "eager");
+    };
+    for (const link of links) {
+      link.addEventListener("pointerenter", preload, { once: true });
+      link.addEventListener("focus", preload, { once: true });
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        dialog.showModal();
+      });
+    }
+    dialog.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
     // A click on the dimmed area around the dialog closes it.
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog) dialog.close();
@@ -98,45 +100,73 @@ const widths = shown
 </script>
 
 <style>
+  .zoom {
+    cursor: zoom-in;
+  }
   .screen-dialog {
     width: fit-content;
     max-width: 96vw;
     max-height: 94vh;
     margin: auto;
     padding: 0.75rem;
+    overflow: hidden;
     border: 1px solid var(--border-strong);
     border-radius: 0.5rem;
     background: var(--bg);
     color: var(--text);
   }
-  /* The whole screen fits the window: no scrolling inside the dialog. */
-  .screen-full {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: calc(94vh - 7rem);
-  }
   .screen-dialog::backdrop {
     background: oklch(0 0 0 / 0.7);
   }
-  .close {
+  .bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+  }
+  .btn {
+    margin-left: auto;
     min-height: 2.25rem;
     padding: 0 0.9rem;
     border: 1px solid var(--border-strong);
     border-radius: 0.375rem;
     background: var(--surface);
     color: var(--text);
+    white-space: nowrap;
     cursor: pointer;
   }
-  .close:hover {
+  .btn:hover {
     background: var(--surface-raised);
   }
+  /* The whole screen inside the window, no scrolling. */
+  .screen-full {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(94vh - 9rem);
+  }
+
+  /* One screenshot per theme. The dark copy shows when the site is dark, by choice or device. */
+  .dark-only {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .light-only {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .dark-only {
+    display: block;
+  }
+  :global(:root[data-theme="dark"]) .dim {
+    filter: brightness(0.9);
+  }
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .screen {
+    :global(:root:not([data-theme="light"])) .light-only {
+      display: none;
+    }
+    :global(:root:not([data-theme="light"])) .dark-only {
+      display: block;
+    }
+    :global(:root:not([data-theme="light"])) .dim {
       filter: brightness(0.9);
     }
-  }
-  :global(:root[data-theme="dark"]) .screen {
-    filter: brightness(0.9);
   }
 </style>
