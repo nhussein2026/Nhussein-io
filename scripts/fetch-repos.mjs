@@ -15,6 +15,7 @@ const SHOWN = new Set([
   "quiz-managemnt-system",
   "learn-turkish",
   "Ghiras",
+  "hop",
 ]);
 
 async function main() {
