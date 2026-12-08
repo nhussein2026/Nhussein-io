@@ -79,6 +79,13 @@ export const education = [
     end: "Jul 2025",
     line: "Taught in English. Graduation project: Eskici.",
   },
+  {
+    // A certificate with one date: LinkedIn gives only the issue date, Nov 2022.
+    degree: "Full-Stack Software Development (certificate)",
+    school: "YOUTHINK Academy / Woz U",
+    end: "Nov 2022",
+    line: "Graduation project: a book-review community, built by a team of three.",
+  },
 ];
 
 // Languages on one road (About): A1 → C1, then Native. C2 is left out: for Turkish, C1 is

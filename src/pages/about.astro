@@ -62,7 +62,7 @@ import { experience, education } from "../data/profile";
           <h3 class="text-base font-semibold">{e.degree}</h3>
           <p class="mt-1">{e.school}</p>
           <p class="tabular text-sm text-muted">
-            {e.start} – {e.end} · {e.line}
+            {e.start ? `${e.start} – ${e.end}` : e.end} · {e.line}
           </p>
         </li>
       ))}

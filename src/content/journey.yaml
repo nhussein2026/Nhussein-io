@@ -77,6 +77,11 @@
   kind: project
   line: A quiz management system for students and teachers, my first university app.
   link: https://github.com/nhussein2026/quiz-managemnt-system
+- id: youthink
+  date: "2022-11"
+  title: Full-stack certificate
+  kind: study
+  line: "Completed the Full-Stack Software Development programme at YOUTHINK Academy / Woz U: HTML to React, Express and SQL."
 - id: bsc
   date: "2021-10"
   title: Started the B.Sc.
