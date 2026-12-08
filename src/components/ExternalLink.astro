@@ -8,7 +8,15 @@ interface Props {
   class?: string;
 }
 const { href, me = false, class: className } = Astro.props;
+
+// The link is built as one string, so no line break (from Prettier or by hand) can add a
+// space the ↗ could wrap after. The link text is trimmed for the same reason.
+const attr = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+const text = (await Astro.slots.render("default")).trim();
+const link =
+  `<a href="${attr(href)}" target="_blank" rel="${me ? "me noopener" : "noopener"}"` +
+  (className ? ` class="${attr(className)}"` : "") +
+  `>${text}<span aria-hidden="true">&nbsp;↗</span><span class="sr-only"> (opens in a new tab)</span></a>`;
 ---
 
-<!-- Kept on one line: a line break here would add a space the ↗ could wrap after. -->
-<a href={href} target="_blank" rel={me ? "me noopener" : "noopener"} class={className}><slot /><span aria-hidden="true">&nbsp;↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+<Fragment set:html={link} />
