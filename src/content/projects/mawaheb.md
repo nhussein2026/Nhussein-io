@@ -4,7 +4,7 @@ summary: A platform for nurturing talented students
 role: Designer and sole developer
 team: Solo
 start: Jun 2025
-state: In development
+state: Maintained
 context: Volunteer work for Mawaheb Foundation, a non-profit in Yemen
 stack: [React, Node.js, MongoDB, Express, Redux Toolkit, Tailwind CSS]
 demos:

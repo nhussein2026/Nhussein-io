@@ -8,8 +8,8 @@ import ContactBlock from "../components/ContactBlock.astro";
 import ExternalLink from "../components/ExternalLink.astro";
 import { profile, experience } from "../data/profile";
 
-// Three home cards: Hop, Eskici and Mawaheb (the volunteer platform, live since
-// Dec 2026; career-copilot held the third slot until then).
+// Three home cards: Hop, Eskici and Mawaheb (the volunteer platform; career-copilot held the
+// third slot until 1 Dec 2026).
 const featured = (await getCollection("projects", ({ data }) => data.featured))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
