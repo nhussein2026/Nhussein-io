@@ -1,4 +1,12 @@
 ---
+// Journey as a timeline: one thin line down the left, the years as markers on it, and a circle
+// for each milestone, coloured by kind (a small key above explains the colours). Three levels:
+//   degree: a large ringed circle that fills as the degree progresses (0 started, 1 finished),
+//           with the title as a headline;
+//   strong: a medium solid circle (real work, internships, the main products);
+//   everyday: a small ring and a quieter title, like a note.
+// Size, ring and fill carry the meaning too, so nothing depends on colour alone.
+// On phones the line stays at the left edge and the text sits beside it.
 import type { CollectionEntry } from "astro:content";
 import ExternalLink from "./ExternalLink.astro";
 
@@ -8,35 +16,230 @@ interface Props {
 const { items } = Astro.props;
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const label = (d: string) => {
-  const [y, m] = d.split("-");
-  return m ? `${months[Number(m) - 1]} ${y}` : y;
-};
-const kindLabel = { study: "Study", work: "Work", project: "Project", community: "Community" };
+const kinds = [
+  { key: "study", label: "Study" },
+  { key: "work", label: "Work" },
+  { key: "project", label: "Project" },
+  { key: "community", label: "Community" },
+] as const;
+const kindLabel = Object.fromEntries(kinds.map((k) => [k.key, k.label]));
+
+// Milestones grouped by year, newest first (the page passes them sorted).
+const years: { year: string; items: typeof items }[] = [];
+for (const item of items) {
+  const year = item.data.date.slice(0, 4);
+  const last = years.at(-1);
+  if (last?.year === year) last.items.push(item);
+  else years.push({ year, items: [item] });
+}
 ---
 
-<!-- A date column beside the text, as on a CV. On phones the date sits above. -->
-<ol class="divide-y divide-line border-y border-line">
-  {items.map(({ data }) => (
-    <li class="grid gap-x-6 py-4 sm:grid-cols-[7.5rem_1fr]">
-      <p class="text-sm text-muted sm:pt-0.5">
-        <time datetime={data.date} class="tabular">
-          {label(data.date)}
-        </time>
-        <span class="sr-only">, {kindLabel[data.kind]}</span>
-      </p>
-      <div>
-        <h3 class="text-base font-semibold">
-          {data.link && /^https?:/.test(data.link) ? (
-            <ExternalLink href={data.link}>{data.title}</ExternalLink>
-          ) : data.link ? (
-            <a href={data.link}>{data.title}</a>
-          ) : (
-            data.title
-          )}
-        </h3>
-        <p class="max-w-measure text-muted">{data.line}</p>
-      </div>
+<ul class="key" aria-label="Colours on the timeline">
+  {kinds.map((k) => (
+    <li class={`k-${k.key}`}>
+      <span class="swatch" aria-hidden="true" />
+      {k.label}
     </li>
   ))}
-</ol>
+</ul>
+
+<div class="timeline">
+  <p class="now">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="label">Now</span>
+  </p>
+  {years.map((y) => (
+    <section aria-labelledby={`year-${y.year}`}>
+      <h2 id={`year-${y.year}`} class="year tabular">
+        {y.year}
+      </h2>
+      <ol>
+        {y.items.map(({ data }) => {
+          const [, m] = data.date.split("-");
+          const level = data.weight ?? "everyday";
+          return (
+            <li class={`item ${level} k-${data.kind}`}>
+              <p class="when text-sm">
+                <span
+                  class="dot"
+                  aria-hidden="true"
+                  style={level === "degree" ? `--p: ${data.progress ?? 0}` : undefined}
+                />
+                <time datetime={data.date} class="tabular">
+                  {m ? months[Number(m) - 1] : ""}
+                </time>
+                <span class="sr-only">
+                  {m ? ` ${y.year}` : y.year}, {kindLabel[data.kind]}
+                </span>
+              </p>
+              <div>
+                <h3 class="title">
+                  {data.link && /^https?:/.test(data.link) ? (
+                    <ExternalLink href={data.link}>{data.title}</ExternalLink>
+                  ) : data.link ? (
+                    <a href={data.link}>{data.title}</a>
+                  ) : (
+                    data.title
+                  )}
+                </h3>
+                <p class="line max-w-measure text-muted">{data.line}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<style>
+  /* Kind colours: the site's categorical tokens, checked for contrast in both themes. */
+  .k-study {
+    --k: var(--cat-1);
+  }
+  .k-work {
+    --k: var(--cat-3);
+  }
+  .k-project {
+    --k: var(--cat-2);
+  }
+  .k-community {
+    --k: var(--cat-4);
+  }
+
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .swatch {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: var(--k);
+  }
+
+  /* The line runs 0.75rem from the left, through the centre of every circle. The small left
+     padding leaves room for the large rings, which the overflow would otherwise clip. */
+  .timeline {
+    position: relative;
+    overflow: hidden;
+    padding-left: 0.25rem;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0;
+    left: calc(0.75rem - 0.5px);
+    width: 1px;
+    background: var(--border-strong);
+  }
+  .dot {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.25rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1.5px solid var(--k, var(--text-muted));
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  .now {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+  .now .dot {
+    border-color: var(--text);
+    background: var(--text);
+  }
+  .label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  /* A year sits on the line, with the page colour behind it, like a marker. */
+  .year {
+    position: relative;
+    margin: 2rem 0 0.75rem -0.25rem;
+    padding: 0.1rem 0;
+    background: var(--bg);
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+  .item {
+    display: grid;
+    gap: 0.1rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+  .when {
+    position: relative;
+    padding-left: 1.6rem;
+    color: var(--text-muted);
+  }
+  .item > div {
+    padding-left: 1.6rem;
+  }
+  /* The line stops at the oldest milestone: below its circle, the page colour covers it. */
+  section:last-child .item:last-child .when::after {
+    content: "";
+    position: absolute;
+    top: 1.4rem;
+    left: 0;
+    width: 1.25rem;
+    height: 100vh;
+    background: var(--bg);
+  }
+
+  /* Everyday: a small ring, the title and line as a quiet note. */
+  .everyday .title {
+    font-weight: 500;
+  }
+  .everyday .line {
+    font-size: var(--text-sm);
+  }
+  /* Strong: a medium solid circle; a normal title and line. */
+  .strong .dot {
+    top: 0.42rem;
+    left: 0.125rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: none;
+    background: var(--k);
+  }
+  .strong .title {
+    font-weight: 600;
+  }
+  /* Degree: a large circle with a ring, filled like a clock as the degree progresses. */
+  .degree .dot {
+    top: 0.35rem;
+    left: 0;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1.5px var(--k);
+    background: conic-gradient(var(--k) calc(var(--p) * 360deg), var(--bg) 0);
+  }
+  .degree .title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .strong .when,
+  .degree .when {
+    color: var(--text);
+  }
+
+  @media (min-width: 640px) {
+    .item {
+      grid-template-columns: 6rem minmax(0, 1fr);
+    }
+    .item > div {
+      padding-left: 0;
+    }
+  }
+</style>

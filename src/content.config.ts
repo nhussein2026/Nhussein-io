@@ -63,6 +63,13 @@ const journey = defineCollection({
     kind: z.enum(["study", "work", "project", "community"]),
     line: z.string(),
     link: z.url().optional(),
+    // How much the milestone weighs on the timeline. "degree": a large ringed circle that fills
+    // as the degree progresses (see progress); "strong": a medium solid circle (real work,
+    // internships, the main products). Left out: an everyday milestone, a small ring.
+    weight: z.enum(["degree", "strong"]).optional(),
+    // Degrees only: how far along, from 0 (started) to 1 (finished). Set by hand when a phase is
+    // done, like the route art on Home.
+    progress: z.number().min(0).max(1).optional(),
   }),
 });
 
