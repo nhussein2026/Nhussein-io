@@ -22,7 +22,8 @@ I wrote an open-source set of Claude Code skills that cover the search from your
 
 ## Key decisions
 
-- **Grounding rules** Each skill tells the AI to back every claim with something the user gave it.
+- **No made-up claims** The skills write CVs, LinkedIn profiles and cover letters. Each skill tells the AI to use only facts the user gave it, from their CV, GitHub or LinkedIn. A fact with no source is left out.
+- **An honest check on each job** Before writing a cover letter, the skill compares what the job asks for with the user's real experience. If the main requirements are missing, it tells the user before writing anything and lists what is missing.
 - **Skills that work as a set** They share references and pass results to each other, so they install together as one plugin.
 - **A validator in CI** A Python script checks every skill before a release.
 
