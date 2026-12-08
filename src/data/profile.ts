@@ -28,6 +28,13 @@ export type Experience = {
   lines: string[];
 };
 
+// One line about each company, shown once above its roles on About. The LinkedIn text starts
+// "Veribir puts…"; on About the company name sits right above it, so the line starts with the verb.
+export const orgNotes: Record<string, string> = {
+  "Veribir Technology Services Ltd":
+    "Puts industrial manufacturers' product data online, straight from their existing databases, with every website built on one standard CMS structure.",
+};
+
 export const experience: Experience[] = [
   {
     title: "Software Engineer",
@@ -36,7 +43,6 @@ export const experience: Experience[] = [
     start: "Jul 2025",
     end: "present",
     lines: [
-      "Veribir puts industrial manufacturers' product data online, straight from their existing databases, with every website built on one standard CMS structure.",
       "I build multilingual websites on that structure, from the interface to the backend.",
       "I use AI in the team's daily work, with MCP, Claude and Claude Code skills.",
       "I ship through pull requests with regular code review, following the team's shared components and standards.",
@@ -79,6 +85,13 @@ export const education = [
     end: "Jul 2025",
     line: "Taught in English. Graduation project: Eskici.",
   },
+  {
+    // A certificate with one date: LinkedIn gives only the issue date, Nov 2022.
+    degree: "Full-Stack Software Development (certificate)",
+    school: "YOUTHINK Academy / Woz U",
+    end: "Nov 2022",
+    line: "Graduation project: a book-review community, built by a team of three.",
+  },
 ];
 
 // Languages on one road (About): A1 → C1, then Native. C2 is left out: for Turkish, C1 is
@@ -95,7 +108,13 @@ export const languages: {
   detail: string;
   note?: string;
 }[] = [
-  { name: "Turkish", at: "A2", goal: "C1", detail: "A2 now, aiming for C1", note: "İTÜ preparation year" },
+  {
+    name: "Turkish",
+    at: "A2",
+    goal: "C1",
+    detail: "A2 now, aiming for C1",
+    note: "İTÜ preparation year",
+  },
   { name: "English", at: "B1", detail: "B1", note: "TOEFL iBT 67, Nov 2025" },
   { name: "Arabic", at: "Native", detail: "Native" },
 ];

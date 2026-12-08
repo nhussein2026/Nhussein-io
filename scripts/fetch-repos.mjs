@@ -5,7 +5,7 @@ import { writeFile } from "node:fs/promises";
 const USER = "nhussein2026";
 const OUT = new URL("../src/data/repos.json", import.meta.url);
 
-// Journey shows only repositories I have reviewed.
+// The repositories page (/work/repositories/) shows only repositories I have reviewed.
 // Add a name here when its review is done; everything else stays off the site.
 const SHOWN = new Set([
   "DevLab",
@@ -15,6 +15,7 @@ const SHOWN = new Set([
   "quiz-managemnt-system",
   "learn-turkish",
   "Ghiras",
+  "hop",
 ]);
 
 async function main() {

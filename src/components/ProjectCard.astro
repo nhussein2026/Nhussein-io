@@ -21,7 +21,10 @@ const dates = `${start} – ${end ?? "now"}`;
       href={`/work/${project.id}/`}
       class="text-text no-underline group-hover:underline after:absolute after:inset-0"
     >
-      {title}<span aria-hidden="true" class="ml-1.5 inline-block text-accent-text">→</span>
+      {title}
+      <span aria-hidden="true" class="ml-1.5 inline-block text-accent-text">
+        →
+      </span>
     </a>
   </Heading>
   <p class="mt-1 max-w-measure">{summary}</p>
@@ -29,6 +32,7 @@ const dates = `${start} – ${end ?? "now"}`;
     <span class="tabular">{dates}</span> · {team} · {stack.slice(0, 3).join(", ")}
   </p>
   <p class="mt-1 text-sm text-muted">
-    <Status state={state} class="text-text" />{context && <span> · {context}</span>}
+    <Status state={state} class="text-text" />
+    {context && <span> · {context}</span>}
   </p>
 </article>

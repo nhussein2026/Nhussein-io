@@ -5,8 +5,11 @@ import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
   repos: Repo[];
+  /** Group headings: h2 when the list is the page's main content, h3 inside a section. */
+  headingLevel?: "h2" | "h3";
 }
-const { repos } = Astro.props;
+const { repos, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
 
 // A repository that has a story on Work links to it (matched on the story's repo field).
 const stories = new Map(
@@ -18,6 +21,7 @@ const stories = new Map(
 // Grouping by GitHub topic (plan section 5). Until the topics are set on GitHub,
 // every repository falls into one list sorted by year.
 const groups = [
+  { topic: "personal-project", label: "Personal projects" },
   { topic: "university-project", label: "University projects" },
   { topic: "hackathon", label: "Hackathons" },
   { topic: "learning", label: "Learning" },
@@ -34,12 +38,14 @@ const sections = grouped.length
 
 {sections.map((s) => (
   <section class="mt-10" aria-label={s.label || undefined}>
-    {s.label && <h3 class="mb-4 text-base font-semibold">{s.label}</h3>}
+    {s.label && <Heading class="mb-4 text-base font-semibold">{s.label}</Heading>}
     <ul class="divide-y divide-line border-y border-line">
       {s.items.map((r) => (
         <li class="py-3">
           <p class="flex flex-wrap items-baseline justify-between gap-x-4">
-            <ExternalLink href={r.url} class="font-medium">{r.name}</ExternalLink>
+            <ExternalLink href={r.url} class="font-medium">
+              {r.name}
+            </ExternalLink>
             <span class="tabular text-sm text-muted">
               {[r.language, r.year, r.archived ? "archived" : null].filter(Boolean).join(" · ")}
             </span>

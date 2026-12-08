@@ -1,7 +1,20 @@
 // Dates in content are written "Mon YYYY" (optionally followed by a note, as in
 // "Oct 2026 (v1)"). These helpers turn them into fractional years for the time bars.
 
-export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 
 /** "Jul 2026" → 2026.5 (the start of July). Fails the build on anything else. */
 export function toYear(s: string): number {

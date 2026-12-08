@@ -9,15 +9,15 @@ context: My developer blog, in Arabic
 stack: [Astro, MDX, Tailwind CSS]
 live: https://safha.dev
 cover: ../../assets/work/safha-home.png
-coverCrop: ../../assets/work/safha-home-crop.png
-coverAlt: 'The top of the safha.dev home page in Arabic, right to left: the Safha logo, the menu Home, Blog, About and Contact, and the title "Programming and technology in Arabic".'
+coverDark: ../../assets/work/safha-home-dark.png
+coverAlt: 'The safha.dev home page in Arabic, right to left, with the title "Programming and technology in Arabic" and the menu Home, Blog, About and Contact.'
 coverCaption: "The home page, in Arabic, right to left."
 order: 5
 ---
 
 ## The problem
 
-Most programming tutorials are written in English. Safha publishes tutorials and articles for developers who read Arabic first.
+Most programming tutorials are written in English. I started Safha to publish tutorials and articles for developers who read Arabic first.
 
 ## My part
 
@@ -30,4 +30,4 @@ Safha is my own developer blog. I started it on WordPress with a custom theme, t
 
 ## The result
 
-Articles are written and published in Arabic, right to left, on my own site.
+I published articles regularly until July 2025 and the last one in December 2025. Since then, work and study have taken my time, and I have not written new ones. The site and its articles are still online.

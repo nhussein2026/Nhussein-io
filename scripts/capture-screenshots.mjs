@@ -1,5 +1,6 @@
 // Captures the story screenshots from the live demos and sites, all framed the same way:
-// 1600×900, light theme, reduced motion, no browser chrome, sample data only.
+// 1600×900, reduced motion, no browser chrome, sample data only. Light always; a dark copy
+// (name-dark.png) too for products that have a dark theme, so the site can match its own theme.
 // Output goes to src/assets/work/; the stories point at those files (cover, figures).
 //
 // Run when a product changes (needs network access to the hosts below):
@@ -12,7 +13,7 @@ import { chromium } from "playwright";
 const out = fileURLToPath(new URL("../src/assets/work/", import.meta.url));
 const ENTER_ROLE = "ادخل بهذا الدور"; // "Enter with this role" on the demo's role picker
 
-/** @type {{ file: string; url: string; prepare?: (page: import("playwright").Page) => Promise<void> }[]} */
+/** @type {{ file: string; url: string; dark?: boolean; prepare?: (page: import("playwright").Page) => Promise<void> }[]} */
 const shots = [
   {
     // The staff workspace, entered as the demo's system administrator (the first role).
@@ -32,6 +33,7 @@ const shots = [
     // safha.dev's home page: "Programming and technology in Arabic".
     file: "safha-home.png",
     url: "https://safha.dev",
+    dark: true,
   },
 ];
 
@@ -39,18 +41,21 @@ const only = process.argv[2];
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch();
 for (const shot of shots.filter((s) => !only || s.file.startsWith(only))) {
-  const context = await browser.newContext({
-    viewport: { width: 1600, height: 900 },
-    colorScheme: "light",
-    reducedMotion: "reduce",
-  });
-  const page = await context.newPage();
-  await page.goto(shot.url, { waitUntil: "networkidle", timeout: 60_000 });
-  await shot.prepare?.(page);
-  await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(1_500); // fonts and charts settle
-  await page.screenshot({ path: out + shot.file });
-  console.log(`captured ${shot.file}`);
-  await context.close();
+  for (const colorScheme of shot.dark ? ["light", "dark"] : ["light"]) {
+    const file = colorScheme === "dark" ? shot.file.replace(".png", "-dark.png") : shot.file;
+    const context = await browser.newContext({
+      viewport: { width: 1600, height: 900 },
+      colorScheme,
+      reducedMotion: "reduce",
+    });
+    const page = await context.newPage();
+    await page.goto(shot.url, { waitUntil: "networkidle", timeout: 60_000 });
+    await shot.prepare?.(page);
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(1_500); // fonts and charts settle
+    await page.screenshot({ path: out + file });
+    console.log(`captured ${file}`);
+    await context.close();
+  }
 }
 await browser.close();

@@ -52,6 +52,24 @@
     "archived": true
   },
   {
+    "name": "hop",
+    "description": "A self-hosted planning app for one person: goals, habits, career, university and money",
+    "topics": [
+      "node",
+      "personal-project",
+      "pwa",
+      "react",
+      "self-hosted",
+      "sqlite",
+      "typescript"
+    ],
+    "language": "TypeScript",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/hop",
+    "homepage": "https://nhussein.io",
+    "archived": false
+  },
+  {
     "name": "learn-turkish",
     "description": "A website where I keep the Turkish I study, with words, suffixes and grammar notes, a suffix visualiser, flashcards and a quiz.",
     "topics": [

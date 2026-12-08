@@ -18,7 +18,7 @@ export default defineConfig({
   vite: { plugins: [tailwindcss()] },
   // Old addresses from version 1 lead to Journey.
   redirects: {
-    "/resources": "/journey/",
-    "/github-profile": "/journey/",
+    "/resources": "/work/repositories/",
+    "/github-profile": "/work/repositories/",
   },
 });

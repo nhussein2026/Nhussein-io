@@ -26,12 +26,10 @@ const { href, variant = "primary", download = false, newTab = false, me = false 
   ]}
 >
   <slot />
-  {
-    newTab && (
-      <>
-        <span aria-hidden="true">&nbsp;↗</span>
-        <span class="sr-only"> (opens in a new tab)</span>
-      </>
-    )
-  }
+  {newTab && (
+    <>
+      <span aria-hidden="true">&nbsp;↗</span>
+      <span class="sr-only"> (opens in a new tab)</span>
+    </>
+  )}
 </a>

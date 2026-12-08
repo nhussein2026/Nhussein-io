@@ -6,7 +6,7 @@ team: Three people
 start: Nov 2024
 end: Jul 2025
 state: Offline
-context: Graduation project; ran live for about a year
+context: B.Sc. graduation project; ran live for about a year
 stack: [MongoDB, Express, React, Node.js, Tailwind CSS]
 code: https://github.com/3skici
 featured: true
@@ -15,7 +15,7 @@ order: 2
 
 ## The problem
 
-Eskici was our graduation project: a marketplace for second-hand goods. Buyers and sellers in Istanbul do not all share one language, so the interface had to work in Arabic, English and Turkish.
+Eskici was our graduation project for the B.Sc. in Software Engineering at İstanbul Nişantaşı Üniversitesi. We built a marketplace for second-hand goods. Buyers and sellers in Istanbul do not all share one language, so the interface had to work in Arabic, English and Turkish.
 
 ## My part
 

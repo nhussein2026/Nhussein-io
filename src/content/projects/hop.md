@@ -8,19 +8,19 @@ state: In use
 context: Used every day
 stack: [TypeScript, React, Node.js, SQLite]
 repo: hop
-# Crops by scripts/crop-screens.mjs. Screens from a throwaway local copy of Hop v1.7.0 with invented sample data (Hop has no hosted demo).
+# Screens from a throwaway local copy of Hop v1.7.0 with invented sample data (Hop has no hosted demo), in light and dark, with the clock set to Sun 6 Dec 2026.
 cover: ../../assets/work/hop-today.png
-coverCrop: ../../assets/work/hop-today-crop.png
-coverAlt: "Part of Hop's Today screen with sample data. A large card shows the next task, a problem set on balanced trees, with Mark done and Not now buttons. Below it, today's study group at 15:00."
+coverDark: ../../assets/work/hop-today-dark.png
+coverAlt: "Hop's Today screen with sample data. A large card shows the next task, a problem set on balanced trees, with Mark done and Not now buttons. Below it are today's study group at 15:00 and three priority tasks. On the right are a goal that needs a next action, a deadline coming up on Tuesday, and three goals with progress bars."
 coverCaption: "Today. The next task comes first, with the day's plan below it."
 figures:
   - src: ../../assets/work/hop-goals.png
-    crop: ../../assets/work/hop-goals-crop.png
-    alt: "Two sample goals in Hop, a data structures course and a portfolio site. Each shows a progress bar with criteria met, the target date with days left, and the next task. Both are marked on track."
+    srcDark: ../../assets/work/hop-goals-dark.png
+    alt: "Hop's Goals screen with three sample goals, a course, a portfolio site and a running target. Each shows its area, a progress bar with criteria met, the target date with days left, and the next task. Two are marked on track; one is flagged with no next action."
     caption: "Goals. Each goal is measured by criteria you can tick, and shows its next task."
   - src: ../../assets/work/hop-calendar.png
-    crop: ../../assets/work/hop-calendar-crop.png
-    alt: "Part of Hop's Calendar for December 2026 with sample data: the end of the month grid, with today's tasks on Sunday the 6th, and beside it today's list: a study group at 15:00 and two tasks."
+    srcDark: ../../assets/work/hop-calendar-dark.png
+    alt: "Hop's Calendar for December 2026 with sample data: tasks, a deadline, an exam and a milestone placed on their days in a month grid, and today's events and tasks listed in a panel on the right."
     caption: "Calendar. Events, tasks, deadlines and milestones on one grid, with the day's list beside it."
 featured: true
 order: 1

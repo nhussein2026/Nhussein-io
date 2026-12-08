@@ -15,7 +15,13 @@ const USER = "nhussein2026";
 const OUT = new URL("../src/data/contributions.json", import.meta.url);
 const MIN_DAYS = 300;
 
-const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+const LEVELS = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+};
 
 async function fromApi(token) {
   const query = `query($login: String!) {
@@ -39,7 +45,11 @@ async function fromApi(token) {
   if (!weeks) throw new Error("API returned no calendar");
   return weeks
     .flatMap((w) => w.contributionDays)
-    .map((d) => ({ date: d.date, level: LEVELS[d.contributionLevel] ?? 0, count: d.contributionCount }));
+    .map((d) => ({
+      date: d.date,
+      level: LEVELS[d.contributionLevel] ?? 0,
+      count: d.contributionCount,
+    }));
 }
 
 async function fromPage() {
@@ -99,7 +109,9 @@ async function main() {
         OUT,
         `{\n  "user": "${USER}",\n  "total": ${total},\n  "days": [\n${body}\n  ]\n}\n`,
       );
-      console.log(`fetch-contributions: ${days.length} days, ${total} contributions (from the ${source})`);
+      console.log(
+        `fetch-contributions: ${days.length} days, ${total} contributions (from the ${source})`,
+      );
       return;
     } catch (err) {
       await warn(`${source} failed: ${err.message}`);
@@ -108,7 +120,9 @@ async function main() {
 
   const saved = JSON.parse(await readFile(OUT, "utf8"));
   const last = saved.days.at(-1)?.date ?? "unknown";
-  await warn(`using the committed file; its last day is ${last}. Commit fresh data or fix the fetch.`);
+  await warn(
+    `using the committed file; its last day is ${last}. Commit fresh data or fix the fetch.`,
+  );
 }
 
 main().catch((err) => warn(`unexpected error: ${err.message}`));

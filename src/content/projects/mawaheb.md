@@ -4,7 +4,7 @@ summary: A platform for nurturing talented students
 role: Designer and sole developer
 team: Solo
 start: Jun 2025
-state: In development
+state: Maintained
 context: Volunteer work for Mawaheb Foundation, a non-profit in Yemen
 stack: [React, Node.js, MongoDB, Express, Redux Toolkit, Tailwind CSS]
 demos:
@@ -14,13 +14,11 @@ demos:
     href: https://mawaheb-profiles-demo.nhussein.io
 demoNote: The demos run in your browser under a fictional name, Madar. Every student and record in them is invented. The code is private.
 cover: ../../assets/work/mawaheb-workspace.png
-coverCrop: ../../assets/work/mawaheb-workspace-crop.png
-coverAlt: "Part of the staff workspace in Arabic, right to left, from the demo: the menu grouped into students and reviews, the overview title, and a card with the total number of users."
+coverAlt: "The staff workspace in Arabic, right to left, from the demo: totals for users, students and pending role requests, a chart of users by role, and a sidebar grouped into students, reviews, support, programmes, the institute and settings."
 coverCaption: "The staff workspace, in Arabic, right to left."
 figures:
   - src: ../../assets/work/mawaheb-profiles.png
-    crop: ../../assets/work/mawaheb-profiles-crop.png
-    alt: "Four sample student cards from the public profiles demo, in Arabic. Each shows a name, a field of study, a university and skill tags."
+    alt: "The public profiles site in Arabic from the demo, with counts of published profiles, a search by name, skill, field and school, and four student cards."
     caption: "The public profiles site. It shows only what each student chose to publish, never contact details or grades."
 featured: true
 order: 3

@@ -2,6 +2,25 @@
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
+import Heatmap from "../../components/Heatmap.astro";
+import Section from "../../components/Section.astro";
+import contributions from "../../data/contributions.json";
+
+// The heatmap data is refreshed by every build. If every source failed, the build
+// falls back to the committed file, which may be weeks old: then the heading stops
+// claiming "the last twelve months" and names the last day instead (I6). On Work since 8 Dec 2026 (was on Journey).
+const STALE_DAYS = 14;
+const lastDay = contributions.days.at(-1)!.date;
+const ageDays = (Date.now() - Date.parse(`${lastDay}T00:00:00Z`)) / 86_400_000;
+const activityTitle =
+  ageDays > STALE_DAYS
+    ? `GitHub activity up to ${new Date(`${lastDay}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+      })}`
+    : "The last twelve months on GitHub";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -13,11 +32,20 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
   <h1 class="text-2xl">Work</h1>
   <p class="mt-3 max-w-measure text-muted">
     Each story says what the product does, what I built myself, the decisions that shaped it and
-    where it stands now. Earlier and smaller work is on <a href="/journey/">Journey</a>.
+    where it stands now.
   </p>
   <div class="mt-6 divide-y divide-line border-b border-line">
     {projects.map((p) => (
       <ProjectCard project={p} headingLevel="h2" />
     ))}
   </div>
+
+  <!-- A year of activity closes the page; the full list of reviewed repositories is one link away. -->
+  <Section id="activity" title={activityTitle}>
+    <Heatmap />
+    <p class="mt-6 max-w-measure text-muted">
+      Smaller and earlier projects are in{" "}
+      <a href="/work/repositories/">all reviewed repositories</a>.
+    </p>
+  </Section>
 </Base>

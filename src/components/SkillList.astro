@@ -21,7 +21,8 @@ const edge = (i: number) => (i === 0 ? "0" : i === years.length - 1 ? "-100%" : 
 const label = (y: number) => `${MONTHS[Math.round((y % 1) * 12) % 12]} ${Math.floor(y + 1e-6)}`;
 const groups = [...new Set(skills.map((s) => s.group))];
 const external = (href: string) => /^https?:/.test(href);
-const dates = (p: Place) => (p.end ? (p.end === p.start ? p.start : `${p.start} – ${p.end}`) : `${p.start} – now`);
+const dates = (p: Place) =>
+  p.end ? (p.end === p.start ? p.start : `${p.start} – ${p.end}`) : `${p.start} – now`;
 ---
 
 <div class="skills">
@@ -29,13 +30,18 @@ const dates = (p: Place) => (p.end ? (p.end === p.start ? p.start : `${p.start} 
     {years.map((y, i) => (
       <span
         class="tabular year absolute font-mono whitespace-nowrap text-subtle"
-        style={`left:${pct(y)}%;transform:translateX(${edge(i)})`}>{y}</span>
+        style={`left:${pct(y)}%;transform:translateX(${edge(i)})`}
+      >
+        {y}
+      </span>
     ))}
   </div>
 
   {groups.map((group) => (
     <section aria-labelledby={`skills-${group}`}>
-      <h3 id={`skills-${group}`} class="label pt-5 pb-2">{group}</h3>
+      <h3 id={`skills-${group}`} class="label pt-5 pb-2">
+        {group}
+      </h3>
       <ul>
         {skills
           .filter((s) => s.group === group)
@@ -57,40 +63,52 @@ const dates = (p: Place) => (p.end ? (p.end === p.start ? p.start : `${p.start} 
                     <span
                       aria-hidden="true"
                       class="absolute inset-y-0 border-l border-dashed border-line"
-                      style={`left:${pct(y)}%`}></span>
+                      style={`left:${pct(y)}%`}
+                    ></span>
                   ))}
                   <ul aria-label={`Where I used ${s.name}`}>
-                  {used.map((p) => {
-                    const { from, to } = span(p);
-                    // Names sit before the bar when there is room on the left, after it otherwise.
-                    const before = pct(from) > 25;
-                    const name = p.href ? (
-                      external(p.href) ? (
-                        <a href={p.href} target="_blank" rel="noopener">{p.label}<span class="sr-only"> (opens in a new tab)</span></a>
+                    {used.map((p) => {
+                      const { from, to } = span(p);
+                      // Names sit before the bar when there is room on the left, after it otherwise.
+                      const before = pct(from) > 25;
+                      const name = p.href ? (
+                        external(p.href) ? (
+                          <a href={p.href} target="_blank" rel="noopener">
+                            {p.label}
+                            <span class="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        ) : (
+                          <a href={p.href}>{p.label}</a>
+                        )
                       ) : (
-                        <a href={p.href}>{p.label}</a>
-                      )
-                    ) : (
-                      p.label
-                    );
-                    return (
-                      <li class="relative h-4">
-                        <span
-                          class:list={["bar absolute top-1 h-[7px] rounded-sm", p.work ? "bg-accent" : "project"]}
-                          style={`left:${pct(from)}%;width:${Math.max(pct(to) - pct(from), 1)}%`}>
+                        p.label
+                      );
+                      return (
+                        <li class="relative h-4">
                           <span
                             class:list={[
-                              "name absolute top-1/2 -translate-y-1/2 font-mono whitespace-nowrap",
-                              before ? "right-[calc(100%+6px)]" : "left-[calc(100%+6px)]",
-                              p.work ? "font-semibold text-text" : "text-muted",
-                            ]}>
-                            {name}
-                            <span class="sr-only">, {dates(p)}{p.work ? ", paid work" : ""}</span>
+                              "bar absolute top-1 h-[7px] rounded-sm",
+                              p.work ? "bg-accent" : "project",
+                            ]}
+                            style={`left:${pct(from)}%;width:${Math.max(pct(to) - pct(from), 1)}%`}
+                          >
+                            <span
+                              class:list={[
+                                "name absolute top-1/2 -translate-y-1/2 font-mono whitespace-nowrap",
+                                before ? "right-[calc(100%+6px)]" : "left-[calc(100%+6px)]",
+                                p.work ? "font-semibold text-text" : "text-muted",
+                              ]}
+                            >
+                              {name}
+                              <span class="sr-only">
+                                , {dates(p)}
+                                {p.work ? ", paid work" : ""}
+                              </span>
+                            </span>
                           </span>
-                        </span>
-                      </li>
-                    );
-                  })}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </li>
@@ -101,8 +119,20 @@ const dates = (p: Place) => (p.end ? (p.end === p.start ? p.start : `${p.start} 
   ))}
 
   <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
-    <span><span aria-hidden="true" class="mr-1.5 inline-block h-[7px] w-[18px] rounded-sm bg-accent"></span><b class="font-semibold text-text">Paid work</b> (Veribir, EARTech)</span>
-    <span><span aria-hidden="true" class="project mr-1.5 inline-block h-[7px] w-[18px] rounded-sm"></span>Projects: university, personal, volunteer, hackathon, course</span>
+    <span>
+      <span
+        aria-hidden="true"
+        class="mr-1.5 inline-block h-[7px] w-[18px] rounded-sm bg-accent"
+      ></span>
+      <b class="font-semibold text-text">Paid work</b> (Veribir, EARTech)
+    </span>
+    <span>
+      <span
+        aria-hidden="true"
+        class="project mr-1.5 inline-block h-[7px] w-[18px] rounded-sm"
+      ></span>
+      Projects: university, personal, volunteer, hackathon, course
+    </span>
   </p>
 </div>
 
