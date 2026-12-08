@@ -41,7 +41,8 @@ const details = [...languages].sort((a, b) => index(b.at) - index(a.at));
       stroke-linecap="round"
       stroke-dasharray="1 7"
       vector-effect="non-scaling-stroke"
-      style="stroke: var(--border-strong)"></path>
+      style="stroke: var(--border-strong)"
+    ></path>
 
     {languageStops.map((stop, i) => {
       const x = sx(i);
@@ -51,17 +52,29 @@ const details = [...languages].sort((a, b) => index(b.at) - index(a.at));
         <g>
           {!taken.has(i) &&
             (goal ? (
-              <circle cx={x} cy={y} r="6" stroke-width="2" style="fill: var(--bg); stroke: var(--accent)"></circle>
+              <circle
+                cx={x}
+                cy={y}
+                r="6"
+                stroke-width="2"
+                style="fill: var(--bg); stroke: var(--accent)"
+              ></circle>
             ) : (
-              <circle cx={x} cy={y} r="4" stroke-width="2" style="fill: var(--bg); stroke: var(--border-strong)"></circle>
+              <circle
+                cx={x}
+                cy={y}
+                r="4"
+                stroke-width="2"
+                style="fill: var(--bg); stroke: var(--border-strong)"
+              ></circle>
             ))}
-          <text
-            x={x}
-            y={y + 26}
-            text-anchor="middle"
-            class:list={["stop-label", goal && "goal"]}>{stop}</text>
+          <text x={x} y={y + 26} text-anchor="middle" class:list={["stop-label", goal && "goal"]}>
+            {stop}
+          </text>
           {goal && (
-            <text x={x} y={y + 49} text-anchor="middle" class="goal-note">{goal} goal</text>
+            <text x={x} y={y + 49} text-anchor="middle" class="goal-note">
+              {goal} goal
+            </text>
           )}
         </g>
       );
@@ -76,8 +89,17 @@ const details = [...languages].sort((a, b) => index(b.at) - index(a.at));
         <g>
           <circle cx={x} cy={y} r="12" style="fill: var(--accent-soft)"></circle>
           <circle cx={x} cy={y} r="6" style="fill: var(--accent)"></circle>
-          <line x1={x} y1={y - 14} x2={x} y2={y - 22} stroke-width="1" style="stroke: var(--border-strong)"></line>
-          <text x={x} y={y - 28} dx={end ? 8 : 0} text-anchor={end ? "end" : "middle"} class="name">{l.name}</text>
+          <line
+            x1={x}
+            y1={y - 14}
+            x2={x}
+            y2={y - 22}
+            stroke-width="1"
+            style="stroke: var(--border-strong)"
+          ></line>
+          <text x={x} y={y - 28} dx={end ? 8 : 0} text-anchor={end ? "end" : "middle"} class="name">
+            {l.name}
+          </text>
         </g>
       );
     })}

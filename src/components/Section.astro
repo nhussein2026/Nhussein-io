@@ -17,7 +17,9 @@ const { id, title, link, class: className } = Astro.props;
 
 <section aria-labelledby={id} class:list={["mt-16", className]}>
   <div class="flex items-baseline justify-between gap-4">
-    <h2 id={id} class="text-xl">{title}</h2>
+    <h2 id={id} class="text-xl">
+      {title}
+    </h2>
     {link && <a href={link.href}>{link.label}</a>}
   </div>
   <div class="mt-4">

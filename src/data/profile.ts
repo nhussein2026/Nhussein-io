@@ -95,7 +95,13 @@ export const languages: {
   detail: string;
   note?: string;
 }[] = [
-  { name: "Turkish", at: "A2", goal: "C1", detail: "A2 now, aiming for C1", note: "İTÜ preparation year" },
+  {
+    name: "Turkish",
+    at: "A2",
+    goal: "C1",
+    detail: "A2 now, aiming for C1",
+    note: "İTÜ preparation year",
+  },
   { name: "English", at: "B1", detail: "B1", note: "TOEFL iBT 67, Nov 2025" },
   { name: "Arabic", at: "Native", detail: "Native" },
 ];

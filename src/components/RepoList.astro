@@ -39,7 +39,9 @@ const sections = grouped.length
       {s.items.map((r) => (
         <li class="py-3">
           <p class="flex flex-wrap items-baseline justify-between gap-x-4">
-            <ExternalLink href={r.url} class="font-medium">{r.name}</ExternalLink>
+            <ExternalLink href={r.url} class="font-medium">
+              {r.name}
+            </ExternalLink>
             <span class="tabular text-sm text-muted">
               {[r.language, r.year, r.archived ? "archived" : null].filter(Boolean).join(" · ")}
             </span>

@@ -31,10 +31,22 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
     <p class="mt-4 text-muted">{profile.now}</p>
     <!-- How to reach me, in the first screen (plan section 11: "what I do and how to reach me"). -->
     <ul class="link-list mt-4 flex flex-wrap gap-x-6" aria-label="Contact and profiles">
-      <li><a href={`mailto:${profile.email}`}>Email</a></li>
-      <li><ExternalLink href={profile.links.github} me>GitHub</ExternalLink></li>
-      <li><ExternalLink href={profile.links.linkedin} me>LinkedIn</ExternalLink></li>
-      <li><a href={profile.cv}>CV (PDF)</a></li>
+      <li>
+        <a href={`mailto:${profile.email}`}>Email</a>
+      </li>
+      <li>
+        <ExternalLink href={profile.links.github} me>
+          GitHub
+        </ExternalLink>
+      </li>
+      <li>
+        <ExternalLink href={profile.links.linkedin} me>
+          LinkedIn
+        </ExternalLink>
+      </li>
+      <li>
+        <a href={profile.cv}>CV (PDF)</a>
+      </li>
     </ul>
   </section>
 

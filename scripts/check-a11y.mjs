@@ -68,14 +68,14 @@ for (const scheme of ["light", "dark"]) {
       await page.addScriptTag({ content: axe.source });
       const violations = await page.evaluate(
         async (runOnly) =>
-          (await window.axe.run(document, { runOnly: { type: "tag", values: runOnly } })).violations.map(
-            (v) => ({
-              id: v.id,
-              impact: v.impact,
-              help: v.help,
-              targets: v.nodes.slice(0, 3).map((n) => n.target.join(" ")),
-            }),
-          ),
+          (
+            await window.axe.run(document, { runOnly: { type: "tag", values: runOnly } })
+          ).violations.map((v) => ({
+            id: v.id,
+            impact: v.impact,
+            help: v.help,
+            targets: v.nodes.slice(0, 3).map((n) => n.target.join(" ")),
+          })),
         tags,
       );
       runs++;
@@ -88,10 +88,14 @@ await browser.close();
 server.close();
 
 if (failures.length === 0) {
-  console.log(`check-a11y: ${pages.length} pages × 2 widths × 2 themes = ${runs} runs, no violations`);
+  console.log(
+    `check-a11y: ${pages.length} pages × 2 widths × 2 themes = ${runs} runs, no violations`,
+  );
 } else {
   console.error(`check-a11y: ${failures.length} violation(s) in ${runs} runs:`);
   for (const f of failures)
-    console.error(`  ${f.path} [${f.viewport}, ${f.scheme}] ${f.impact}: ${f.id} — ${f.help}\n    ${f.targets.join("\n    ")}`);
+    console.error(
+      `  ${f.path} [${f.viewport}, ${f.scheme}] ${f.impact}: ${f.id} — ${f.help}\n    ${f.targets.join("\n    ")}`,
+    );
   process.exit(1);
 }
