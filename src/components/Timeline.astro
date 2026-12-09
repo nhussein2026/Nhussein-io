@@ -140,8 +140,10 @@ for (const item of items) {
     width: 1px;
     background: var(--border-strong);
   }
+  /* Above the patch that ends the line, which would otherwise cut the oldest circle. */
   .dot {
     position: absolute;
+    z-index: 1;
     top: 0.5rem;
     left: 0.25rem;
     width: 0.5rem;
