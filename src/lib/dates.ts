@@ -28,3 +28,12 @@ export function toYear(s: string): number {
 export function nowYear(now = new Date()): number {
   return now.getFullYear() + (now.getMonth() + 1) / 12;
 }
+
+/** One short range: "Feb – Jul 2025" when both ends share a year, "now" for "present". */
+export function range(start: string | undefined, end: string): string {
+  const to = end === "present" ? "now" : end;
+  if (!start) return to;
+  const [sm, sy] = start.split(" ");
+  const [, ey] = to.split(" ");
+  return sy && sy === ey ? `${sm} – ${to}` : `${start} – ${to}`;
+}

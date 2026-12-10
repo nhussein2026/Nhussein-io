@@ -6,15 +6,7 @@ import ContactBlock from "../components/ContactBlock.astro";
 import LanguageRoad from "../components/LanguageRoad.astro";
 import ExternalLink from "../components/ExternalLink.astro";
 import { experience, education, orgNotes, type Course } from "../data/profile";
-
-// Dates as one short range: "Feb – Jul 2025" when both ends share a year, "now" for present.
-const range = (start: string | undefined, end: string) => {
-  const to = end === "present" ? "now" : end;
-  if (!start) return to;
-  const [sm, sy] = start.split(" ");
-  const [, ey] = to.split(" ");
-  return sy && sy === ey ? `${sm} – ${to}` : `${start} – ${to}`;
-};
+import { range } from "../lib/dates";
 
 // Courses that have started, plus announced ones, each marked from its dates on the day of the
 // build (Istanbul time). A past course shows only its dates: the end date is not a result.
