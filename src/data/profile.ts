@@ -79,6 +79,15 @@ export const education = [
     line: "Turkish language preparation year",
   },
   {
+    // Names as on LinkedIn. In progress (Nov 2026 to Jun 2027). Name only the module running
+    // now; the machine learning modules start in Mar 2027. Update the line when a module ends.
+    degree: "Artificial Intelligence (non-degree certificate program, in progress)",
+    school: "Dijital Üniversite Platformu",
+    start: "Nov 2026",
+    end: "present",
+    line: "Online, led by Türkiye's Council of Higher Education (YÖK). Current module: Introduction to Statistics and Python.",
+  },
+  {
     degree: "B.Sc. in Software Engineering",
     school: "İstanbul Nişantaşı Üniversitesi",
     start: "Oct 2021",
@@ -96,18 +105,22 @@ export const education = [
 
 // Languages on one road (About): A1 → C1, then Native. C2 is left out: for Turkish, C1 is
 // the top level a learner aims for. `at` is where I am, `goal` the next stop I am working toward.
-// English sits at B1, the ETS mapping of TOEFL iBT 67 (42–71 = B1); no self-estimate on the
-// site. Update it after the İTÜ English exam (Jan 2027). The score is valid until 1 Nov 2027.
+// English has no `at`, so it is listed under the road but not drawn on it: "Professional", as on
+// the CV and LinkedIn, is not a CEFR level. Give it a stop after the İTÜ English exam (Jan 2027).
+// Remove the TOEFL note after 1 Nov 2027, when the score expires.
+// Listed in this order under the road.
 export const languageStops = ["A1", "A2", "B1", "B2", "C1", "Native"] as const;
 export type LanguageStop = (typeof languageStops)[number];
 
 export const languages: {
   name: string;
-  at: LanguageStop;
+  at?: LanguageStop;
   goal?: LanguageStop;
   detail: string;
   note?: string;
 }[] = [
+  { name: "Arabic", at: "Native", detail: "Native" },
+  { name: "English", detail: "Professional", note: "TOEFL iBT, Nov 2025" },
   {
     name: "Turkish",
     at: "A2",
@@ -115,6 +128,4 @@ export const languages: {
     detail: "A2 now, aiming for C1",
     note: "İTÜ preparation year",
   },
-  { name: "English", at: "B1", detail: "B1", note: "TOEFL iBT 67, Nov 2025" },
-  { name: "Arabic", at: "Native", detail: "Native" },
 ];

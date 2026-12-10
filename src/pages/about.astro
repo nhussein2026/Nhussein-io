@@ -53,7 +53,7 @@ for (const role of experience) {
   </div>
 
   <!-- Experience and education: a date column, as on Journey. A dot marks each role, filled
-       for the current one; a thin line joins the roles at one company. -->
+       for the current one; a thin line joins the roles at one company, and all of Education. -->
   <Section id="experience" title="Experience">
     <ol class="border-t border-line">
       {companies.map((c) => (
@@ -88,9 +88,9 @@ for (const role of experience) {
   </Section>
 
   <Section id="education" title="Education">
-    <ol class="border-t border-line">
-      {education.map((e) => (
-        <li class="path-row border-b border-line py-5">
+    <ol class="studies border-y border-line py-5">
+      {education.map((e, i) => (
+        <li class:list={["path-row role", { joined: i < education.length - 1 }]}>
           <p class="date text-sm text-muted">
             <span class:list={["dot", { now: e.end === "present" }]} aria-hidden="true" />
             <span class="tabular">{range(e.start, e.end)}</span>
@@ -123,9 +123,31 @@ for (const role of experience) {
     display: grid;
     gap: 0.25rem 1.5rem;
   }
+  /* The thin line from one dot down to the next: roles at one company, and all of Education.
+     --gap is the space between two rows; the line crosses it to the next dot. */
   .role {
+    --gap: 1rem;
     position: relative;
-    margin-top: 1rem;
+    margin-top: var(--gap);
+  }
+  .studies .role {
+    --gap: 1.75rem;
+  }
+  .studies .role:first-child {
+    margin-top: 0;
+  }
+  .role.joined::before {
+    content: "";
+    position: absolute;
+    top: 0.95rem;
+    bottom: calc(-0.5rem - var(--gap));
+    left: 0.22rem;
+    width: 1px;
+    background: var(--border-strong);
+  }
+  /* On phones the text sits beside the line, as on Journey. */
+  .role > div {
+    padding-left: 1.1rem;
   }
   .date {
     position: relative;
@@ -150,15 +172,8 @@ for (const role of experience) {
     .path-row {
       grid-template-columns: 10.5rem minmax(0, 1fr);
     }
-    /* The thin line from one role's dot down to the next role's dot at the same company. */
-    .role.joined::before {
-      content: "";
-      position: absolute;
-      top: 0.95rem;
-      bottom: -1.5rem;
-      left: 0.22rem;
-      width: 1px;
-      background: var(--border-strong);
+    .role > div {
+      padding-left: 0;
     }
   }
 </style>

@@ -3,6 +3,11 @@
 # weight: degree (large ringed circle that fills with progress: 0 started, 1 finished) or strong
 # (medium solid circle: real work, internships, the main products). Leave it out for the rest.
 # Link to a repository of mine only once it is on the SHOWN list in scripts/fetch-repos.mjs.
+- id: dijital-universite
+  date: "2026-11"
+  title: Artificial Intelligence certificate program
+  kind: study
+  line: "Started at Dijital Üniversite Platformu, online. First module: Introduction to Statistics and Python."
 - id: hop-v1
   date: "2026-10"
   title: Hop v1
