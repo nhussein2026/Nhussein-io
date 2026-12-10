@@ -3,8 +3,10 @@
 // Paid work is a solid bar with a bold name; projects are lighter. Beside each skill,
 // "since … · N places" says in words what the bars show. The bars are drawn for the
 // eye only; the links and dates are in the text for everyone.
+// Phones get their own rows: the years above every skill, and each place with its dates
+// written beside it and its bar below.
 import { skills, type Place } from "../data/skills";
-import { MONTHS, toYear, nowYear } from "../lib/dates";
+import { MONTHS, toYear, nowYear, range } from "../lib/dates";
 
 const now = nowYear();
 const span = (p: Place) => ({
@@ -21,12 +23,22 @@ const edge = (i: number) => (i === 0 ? "0" : i === years.length - 1 ? "-100%" : 
 const label = (y: number) => `${MONTHS[Math.round((y % 1) * 12) % 12]} ${Math.floor(y + 1e-6)}`;
 const groups = [...new Set(skills.map((s) => s.group))];
 const external = (href: string) => /^https?:/.test(href);
+const newTab = { target: "_blank", rel: "noopener" };
 const dates = (p: Place) =>
   p.end ? (p.end === p.start ? p.start : `${p.start} – ${p.end}`) : `${p.start} – now`;
+// Phones: paid work first, then the newest.
+const forPhone = (used: Place[]) =>
+  [...used].sort(
+    (a, b) =>
+      Number(b.work ?? false) - Number(a.work ?? false) || toYear(b.start) - toYear(a.start),
+  );
+const shortDates = (p: Place) => (p.end === p.start ? p.start : range(p.start, p.end ?? "present"));
+const left = (p: Place) => pct(span(p).from);
+const width = (p: Place, min: number) => Math.max(pct(span(p).to) - left(p), min);
 ---
 
 <div class="skills">
-  <div aria-hidden="true" class="axis relative h-5">
+  <div aria-hidden="true" class="axis relative hidden h-5 sm:block">
     {years.map((y, i) => (
       <span
         class="tabular year absolute font-mono whitespace-nowrap text-subtle"
@@ -51,14 +63,71 @@ const dates = (p: Place) =>
             const work = used.some((p) => p.work);
             return (
               <li class="row border-t border-line">
-                <div class="py-2.5 pr-4">
+                <div class="py-3 sm:hidden">
+                  <p class="font-semibold">
+                    {s.name}
+                    {work && (
+                      <span class="ml-1 text-sm font-normal text-accent-text">used at work</span>
+                    )}
+                  </p>
+                  <div aria-hidden="true" class="relative mt-1 h-5">
+                    {years.slice(0, -1).map((y) => (
+                      <span
+                        class="tabular year absolute -translate-x-1/2 font-mono text-subtle"
+                        style={`left:${pct(y + 0.5)}%`}
+                      >
+                        {y}
+                      </span>
+                    ))}
+                  </div>
+                  <ul aria-label={`Where I used ${s.name}`} class="text-sm">
+                    {forPhone(used).map((p) => (
+                      <li class="py-1">
+                        <div class="flex justify-between gap-4">
+                          <span class:list={[p.work && "font-semibold"]}>
+                            {p.href ? (
+                              <a href={p.href} {...(external(p.href) && newTab)}>
+                                {p.label}
+                                {external(p.href) && (
+                                  <span class="sr-only"> (opens in a new tab)</span>
+                                )}
+                              </a>
+                            ) : (
+                              p.label
+                            )}
+                          </span>
+                          <span class="tabular whitespace-nowrap text-muted">
+                            {shortDates(p)}
+                            {p.work && <span class="sr-only">, paid work</span>}
+                          </span>
+                        </div>
+                        <div aria-hidden="true" class="track relative mt-0.5 h-2 rounded-sm">
+                          {years.slice(1, -1).map((y) => (
+                            <span
+                              class="absolute inset-y-0 w-px bg-bg"
+                              style={`left:${pct(y)}%`}
+                            ></span>
+                          ))}
+                          <span
+                            class:list={[
+                              "absolute inset-y-0 rounded-sm",
+                              p.work ? "bg-accent" : "project",
+                            ]}
+                            style={`left:${left(p)}%;width:${width(p, 1.5)}%`}
+                          ></span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="hidden py-2.5 pr-4 sm:block">
                   <p class="font-semibold">{s.name}</p>
                   <p class="text-sm text-muted">
                     since {label(since)} · {used.length} {used.length === 1 ? "place" : "places"}
                     {work && <span class="text-accent-text"> · used at work</span>}
                   </p>
                 </div>
-                <div class="relative py-2.5">
+                <div class="relative hidden py-2.5 sm:block">
                   {years.map((y) => (
                     <span
                       aria-hidden="true"
@@ -68,9 +137,8 @@ const dates = (p: Place) =>
                   ))}
                   <ul aria-label={`Where I used ${s.name}`}>
                     {used.map((p) => {
-                      const { from, to } = span(p);
                       // Names sit before the bar when there is room on the left, after it otherwise.
-                      const before = pct(from) > 25;
+                      const before = left(p) > 25;
                       const name = p.href ? (
                         external(p.href) ? (
                           <a href={p.href} target="_blank" rel="noopener">
@@ -83,15 +151,14 @@ const dates = (p: Place) =>
                       ) : (
                         p.label
                       );
-                      // Phones: 24px rows, so each link can be tapped (WCAG 2.5.8).
                       return (
-                        <li class="relative h-6 sm:h-4">
+                        <li class="relative h-4">
                           <span
                             class:list={[
-                              "bar absolute top-2 h-[7px] rounded-sm sm:top-1",
+                              "bar absolute top-1 h-[7px] rounded-sm",
                               p.work ? "bg-accent" : "project",
                             ]}
-                            style={`left:${pct(from)}%;width:${Math.max(pct(to) - pct(from), 1)}%`}
+                            style={`left:${left(p)}%;width:${width(p, 1)}%`}
                           >
                             <span
                               class:list={[
@@ -119,7 +186,7 @@ const dates = (p: Place) =>
     </section>
   ))}
 
-  <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
+  <p class="mt-4 hidden flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted sm:flex">
     <span>
       <span
         aria-hidden="true"
@@ -149,6 +216,9 @@ const dates = (p: Place) =>
   .project {
     background: color-mix(in oklab, var(--accent) 45%, transparent);
   }
+  .track {
+    background: color-mix(in oklab, var(--border) 45%, transparent);
+  }
   .name,
   .year {
     font-size: 0.68rem;
@@ -160,7 +230,7 @@ const dates = (p: Place) =>
   .name a:hover {
     text-decoration-color: var(--accent);
   }
-  /* Phones: the skill sits above its bars. From sm up: name column, then the bars. */
+  /* From sm up: name column, then the bars. */
   .row {
     display: grid;
   }
