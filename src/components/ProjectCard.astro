@@ -1,0 +1,38 @@
+---
+// One project in a list: title, what it does, the facts to choose by, and where it stands.
+// The whole row is one link; the arrow says so on phones, where there is no hover.
+// Lists put a hairline between rows (divide-y on the parent). Text only: screenshots live on the story pages.
+import type { CollectionEntry } from "astro:content";
+import Status from "./Status.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  headingLevel?: "h2" | "h3";
+}
+const { project, headingLevel = "h3" } = Astro.props;
+const { title, summary, state, context, start, end, team, stack } = project.data;
+const Heading = headingLevel;
+const dates = `${start} – ${end ?? "now"}`;
+---
+
+<article class="group relative py-6">
+  <Heading class="text-lg">
+    <a
+      href={`/work/${project.id}/`}
+      class="text-text no-underline group-hover:underline after:absolute after:inset-0"
+    >
+      {title}
+      <span aria-hidden="true" class="ml-1.5 inline-block text-accent-text">
+        →
+      </span>
+    </a>
+  </Heading>
+  <p class="mt-1 max-w-measure">{summary}</p>
+  <p class="mt-1 text-sm text-muted">
+    <span class="tabular">{dates}</span> · {team} · {stack.slice(0, 3).join(", ")}
+  </p>
+  <p class="mt-1 text-sm text-muted">
+    <Status state={state} class="text-text" />
+    {context && <span> · {context}</span>}
+  </p>
+</article>

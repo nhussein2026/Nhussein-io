@@ -1,0 +1,88 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import RouteArt from "../components/RouteArt.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Section from "../components/Section.astro";
+import ContactBlock from "../components/ContactBlock.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import { profile, experience } from "../data/profile";
+
+// Three home cards: Hop, Eskici and Mawaheb (the volunteer platform; career-copilot held the
+// third slot until 1 Dec 2026).
+const featured = (await getCollection("projects", ({ data }) => data.featured))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+
+<Base
+  title={profile.name}
+  description={`${profile.headline}. ${profile.secondLine} Based in Istanbul.`}
+  person
+>
+  <section aria-labelledby="intro">
+    <h1 id="intro" class="text-3xl sm:text-4xl">
+      {profile.name}
+    </h1>
+    <p class="mt-3 text-lg font-medium">{profile.headline}</p>
+    <p class="mt-1 text-lg text-muted">{profile.secondLine}</p>
+    <RouteArt class="mt-8 mb-8 max-w-xl" />
+    <p class="max-w-measure">{profile.why}</p>
+    <p class="mt-4 text-muted">{profile.now}</p>
+    <!-- How to reach me, in the first screen (plan section 11: "what I do and how to reach me"). -->
+    <ul class="link-list mt-4 flex flex-wrap gap-x-6" aria-label="Contact and profiles">
+      <li>
+        <a href={`mailto:${profile.email}`}>Email</a>
+      </li>
+      <li>
+        <ExternalLink href={profile.links.github} me>
+          GitHub
+        </ExternalLink>
+      </li>
+      <li>
+        <ExternalLink href={profile.links.linkedin} me>
+          LinkedIn
+        </ExternalLink>
+      </li>
+      <li>
+        <ExternalLink href={profile.cv}>CV (PDF)</ExternalLink>
+      </li>
+    </ul>
+  </section>
+
+  <Section id="work" title="Selected work" link={{ href: "/work/", label: "All work" }}>
+    <div class="divide-y divide-line border-b border-line">
+      {featured.map((p) => (
+        <ProjectCard project={p} />
+      ))}
+    </div>
+  </Section>
+
+  <!-- Experience in three lines; the full history, word for word as on LinkedIn, is on About. -->
+  <Section
+    id="experience"
+    title="Experience"
+    link={{ href: "/about/#experience", label: "Full history" }}
+  >
+    <ul class="divide-y divide-line border-y border-line">
+      {experience.map((e) => (
+        <li class="flex flex-wrap items-baseline justify-between gap-x-6 py-3">
+          <p>
+            <span class="font-medium">{e.title}</span>
+            <span class="text-muted"> · {e.org}</span>
+          </p>
+          <p class="text-sm text-muted">
+            <span class="tabular">
+              {e.start} – {e.end}
+            </span>
+            <span> · {e.terms}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="open" title="Open to">
+    <ContactBlock />
+  </Section>
+</Base>

@@ -1,0 +1,196 @@
+---
+import Base from "../layouts/Base.astro";
+import SkillList from "../components/SkillList.astro";
+import Section from "../components/Section.astro";
+import ContactBlock from "../components/ContactBlock.astro";
+import LanguageRoad from "../components/LanguageRoad.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import { experience, education, orgNotes, type Course } from "../data/profile";
+import { range } from "../lib/dates";
+
+// Courses that have started, plus announced ones, each marked from its dates on the day of the
+// build (Istanbul time). A past course shows only its dates: the end date is not a result.
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
+const month = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const listed = (courses: Course[] = []) =>
+  courses
+    .filter((c) => c.announce || c.start <= today)
+    .map((c) => ({
+      name: c.name,
+      dates: range(month(c.start), month(c.end)),
+      state: c.start > today ? "next" : c.end >= today ? "now" : undefined,
+    }));
+
+// Roles grouped by company, in order, so a company shows once with its roles under it.
+const companies: { org: string; roles: typeof experience }[] = [];
+for (const role of experience) {
+  const last = companies.at(-1);
+  if (last?.org === role.org) last.roles.push(role);
+  else companies.push({ org: role.org, roles: [role] });
+}
+---
+
+<Base
+  title="About"
+  description="About Nasser Hussein: software engineer at Veribir and Computer Engineering M.Sc. student at İTÜ, in Istanbul. Experience, education, languages, skills and contact."
+  person
+>
+  <h1 class="text-2xl">About</h1>
+
+  <div class="prose mt-4">
+    <!-- Same facts as the LinkedIn About, written for this page: what the sections below
+         already say (experience, languages, contact) is not repeated here. -->
+    <p>
+      I'm a software engineer in Istanbul. I care about understanding how things work and building
+      them properly, so they keep working long after launch.
+    </p>
+    <p>
+      Right now my week is split between work and study. At Veribir I work part-time in a team that
+      puts industrial manufacturers' product data online, straight from their existing databases,
+      and my part runs from the interface to the backend. At İTÜ I'm doing an M.Sc. in Computer
+      Engineering.
+    </p>
+    <p>
+      Outside work and study, I build my own tools. The one I use every day is Hop, a planning app I
+      designed, specified and built with Claude Code, reviewing and testing every change. That is
+      how I like to use AI: as part of careful engineering.
+    </p>
+    <p>I'm from Yemen. I work in Arabic and English, and I'm learning Turkish.</p>
+  </div>
+
+  <!-- Experience and education: a date column, as on Journey. A dot marks each role, filled
+       for the current one; a thin line joins the roles at one company, and all of Education. -->
+  <Section id="experience" title="Experience">
+    <ol class="border-t border-line">
+      {companies.map((c) => (
+        <li class="border-b border-line py-5">
+          <div class="path-row">
+            <span />
+            <div>
+              <h3 class="text-base font-semibold">{c.org}</h3>
+              {orgNotes[c.org] && <p class="max-w-measure text-muted">{orgNotes[c.org]}</p>}
+            </div>
+          </div>
+          <ol>
+            {c.roles.map((r, i) => (
+              <li class:list={["path-row role", { joined: i < c.roles.length - 1 }]}>
+                <p class="date text-sm text-muted">
+                  <span class:list={["dot", { now: r.end === "present" }]} aria-hidden="true" />
+                  <span class="tabular">{range(r.start, r.end)}</span>
+                </p>
+                <div class="max-w-measure">
+                  <p>
+                    <span class="font-medium">{r.title}</span>
+                    <span class="text-sm text-muted"> · {r.terms}</span>
+                  </p>
+                  <p>{r.lines.join(" ")}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="education" title="Education">
+    <ol class="studies border-y border-line py-5">
+      {education.map((e, i) => (
+        <li class:list={["path-row role", { joined: i < education.length - 1 }]}>
+          <p class="date text-sm text-muted">
+            <span class:list={["dot", { now: e.end === "present" }]} aria-hidden="true" />
+            <span class="tabular">{range(e.start, e.end)}</span>
+          </p>
+          <div class="max-w-measure">
+            <h3 class="text-base font-semibold">{e.degree}</h3>
+            <p>{e.href ? <ExternalLink href={e.href}>{e.school}</ExternalLink> : e.school}</p>
+            <p class="text-sm text-muted">{e.line}</p>
+            {e.courses && (
+              <ul class="mt-2 text-sm">
+                {listed(e.courses).map((c) => (
+                  <li class="flex flex-wrap gap-x-2">
+                    <span>{c.name}</span>
+                    <span class="text-muted">{[c.dates, c.state].filter(Boolean).join(" · ")}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="languages" title="Languages">
+    <LanguageRoad />
+  </Section>
+
+  <Section id="skills" title="Skills and where I used them">
+    <SkillList />
+  </Section>
+
+  <Section id="contact" title="Contact">
+    <ContactBlock profiles />
+  </Section>
+</Base>
+
+<style>
+  .path-row {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+  }
+  /* The thin line from one dot down to the next: roles at one company, and all of Education.
+     --gap is the space between two rows; the line crosses it to the next dot. */
+  .role {
+    --gap: 1rem;
+    position: relative;
+    margin-top: var(--gap);
+  }
+  .studies .role {
+    --gap: 1.75rem;
+  }
+  .studies .role:first-child {
+    margin-top: 0;
+  }
+  .role.joined::before {
+    content: "";
+    position: absolute;
+    top: 0.95rem;
+    bottom: calc(-0.5rem - var(--gap));
+    left: 0.22rem;
+    width: 1px;
+    background: var(--border-strong);
+  }
+  /* On phones the text sits beside the line, as on Journey. */
+  .role > div {
+    padding-left: 1.1rem;
+  }
+  .date {
+    position: relative;
+    padding-left: 1.1rem;
+    white-space: nowrap;
+  }
+  .dot {
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 1.5px solid var(--text-muted);
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  .dot.now {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  @media (min-width: 640px) {
+    .path-row {
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+    }
+    .role > div {
+      padding-left: 0;
+    }
+  }
+</style>

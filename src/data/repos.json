@@ -1,0 +1,137 @@
+[
+  {
+    "name": "brewhaus-practicum-learning-travel-agency",
+    "description": "Bilingual (English/Turkish) tour booking site with React, Express, Postgres, auth and Stripe Checkout, built in the BrewHaus Practicum.",
+    "topics": [
+      "drizzle-orm",
+      "express",
+      "postgresql",
+      "react",
+      "stripe",
+      "tailwindcss"
+    ],
+    "language": "JavaScript",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/brewhaus-practicum-learning-travel-agency",
+    "homepage": null,
+    "archived": false
+  },
+  {
+    "name": "career-copilot",
+    "description": "A set of Claude Code skills that guide a job search from start to finish, from the master profile and CV to interviews and offers.",
+    "topics": [
+      "claude-code",
+      "claude-code-plugin",
+      "claude-skills",
+      "job-search",
+      "personal-project",
+      "resume"
+    ],
+    "language": "Python",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/career-copilot",
+    "homepage": null,
+    "archived": false
+  },
+  {
+    "name": "Ghiras",
+    "description": "Hackathon prototype of a platform that organises community literacy classes in rural Yemen.",
+    "topics": [
+      "drizzle-orm",
+      "education",
+      "express",
+      "hackathon",
+      "postgresql",
+      "react",
+      "typescript"
+    ],
+    "language": "TypeScript",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/Ghiras",
+    "homepage": null,
+    "archived": true
+  },
+  {
+    "name": "hop",
+    "description": "A self-hosted planning app for one person: goals, habits, career, university and money",
+    "topics": [
+      "node",
+      "personal-project",
+      "pwa",
+      "react",
+      "self-hosted",
+      "sqlite",
+      "typescript"
+    ],
+    "language": "TypeScript",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/hop",
+    "homepage": "https://nhussein.io",
+    "archived": false
+  },
+  {
+    "name": "learn-turkish",
+    "description": "A website where I keep the Turkish I study, with words, suffixes and grammar notes, a suffix visualiser, flashcards and a quiz.",
+    "topics": [
+      "astro",
+      "language-learning",
+      "personal-project",
+      "preact",
+      "tailwindcss",
+      "turkish"
+    ],
+    "language": "Astro",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/learn-turkish",
+    "homepage": "https://learn-turkish.nhussein.io/",
+    "archived": false
+  },
+  {
+    "name": "Rafiq-ai",
+    "description": "Prototype Arabic/English AI companion that shares Islamic guidance only from verified sources (Hacktoberfest Hack Day Istanbul 2026).",
+    "topics": [
+      "ai-safety",
+      "gemini-api",
+      "hackathon",
+      "llm",
+      "python",
+      "streamlit"
+    ],
+    "language": "Python",
+    "year": 2026,
+    "url": "https://github.com/nhussein2026/Rafiq-ai",
+    "homepage": "https://rafiq-ai-elpr2wxpebscy9wrsbywom.streamlit.app/",
+    "archived": true
+  },
+  {
+    "name": "DevLab",
+    "description": "Small developer tools that run in the browser, such as HTML to JSX, a flexbox generator, a code minifier and CSV to charts. Built as my Advanced Web course project at university.",
+    "topics": [
+      "code-editor",
+      "html-to-jsx",
+      "live-preview",
+      "responsive-design",
+      "university-project"
+    ],
+    "language": "HTML",
+    "year": 2024,
+    "url": "https://github.com/nhussein2026/DevLab",
+    "homepage": "https://devlab.nhussein.io",
+    "archived": false
+  },
+  {
+    "name": "quiz-managemnt-system",
+    "description": "My first Java app: a Swing and MySQL quiz system for students and teachers, built for an OOP course (2022–23).",
+    "topics": [
+      "java",
+      "mysql",
+      "swing",
+      "university-project"
+    ],
+    "language": "Java",
+    "year": 2022,
+    "url": "https://github.com/nhussein2026/quiz-managemnt-system",
+    "homepage": null,
+    "archived": true
+  }
+]

@@ -1,0 +1,96 @@
+---
+// The site's one decoration (design rule 3): a route read left to right.
+//
+//   Stop 1 (passed):        B.Sc. and first work.
+//   Now:                    on the way to stop 2, part of the way along the line.
+//   Stop 2 (current goal):  İTÜ M.Sc. and a full-time job. Filled only when I decide this
+//                           phase is complete, not when it starts.
+//   Stops 3–5:              ahead.
+//
+// When stop 2 is complete: fill it, and move "now" onto the next segment
+// (and update scripts/og-image.html the same way).
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+// The first curve, split at t = 0.6 (de Casteljau), so the solid line ends at "now".
+const now = [96.86, 37.74] as const;
+const travelled = "M24 52 C 51.6 52, 73.44 44.08, 96.86 37.74";
+const ahead =
+  "M96.86 37.74 C 112.48 33.52, 128.8 30, 148 30 C 196 30, 230 58, 276 58 C 322 58, 356 26, 404 26 C 452 26, 500 44, 536 44";
+const goal = [148, 30] as const;
+const later = [
+  [276, 58],
+  [404, 26],
+  [536, 44],
+] as const;
+---
+
+<!-- The route links to Journey, where the stops are written out. Strokes keep 2px at any size
+     (non-scaling-stroke), and on phones the stops grow by half so they stay visible. -->
+<a
+  href="/journey/"
+  class:list={["block no-underline", className]}
+  aria-label="Journey: the path so far and what comes next"
+>
+  <svg viewBox="0 0 560 80" class="h-auto w-full" aria-hidden="true" focusable="false">
+    <path
+      d={ahead}
+      fill="none"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-dasharray="1 7"
+      vector-effect="non-scaling-stroke"
+      style="stroke: var(--border-strong)"
+    ></path>
+    <path
+      d={travelled}
+      fill="none"
+      stroke-width="2"
+      stroke-linecap="round"
+      vector-effect="non-scaling-stroke"
+      style="stroke: var(--accent)"
+    ></path>
+
+    <!-- Stop 1: passed -->
+    <circle class="stop" cx="24" cy="52" r="5" style="fill: var(--accent)"></circle>
+    <!-- Stop 2: the current goal, open until the phase is complete -->
+    <circle
+      class="stop"
+      cx={goal[0]}
+      cy={goal[1]}
+      r="5"
+      stroke-width="2"
+      vector-effect="non-scaling-stroke"
+      style="fill: var(--bg); stroke: var(--accent)"
+    ></circle>
+    <!-- Ahead -->
+    {later.map(([x, y]) => (
+      <circle
+        class="stop"
+        cx={x}
+        cy={y}
+        r="4"
+        stroke-width="2"
+        vector-effect="non-scaling-stroke"
+        style="fill: var(--bg); stroke: var(--border-strong)"
+      ></circle>
+    ))}
+    <!-- Now -->
+    <circle class="stop" cx={now[0]} cy={now[1]} r="11" style="fill: var(--accent-soft)"></circle>
+    <circle class="stop" cx={now[0]} cy={now[1]} r="5.5" style="fill: var(--accent)"></circle>
+  </svg>
+</a>
+
+<style>
+  .stop {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (max-width: 639.98px) {
+    .stop {
+      transform: scale(1.5);
+    }
+  }
+</style>

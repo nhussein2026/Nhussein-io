@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The route from Home as a mark (tokens --logo-bg, --logo-fg, dark --text-subtle): a solid
+       stretch to the filled stop, two dots for the road ahead, the ring of the next stop.
+       Drawn without thin dashes so it stays clear at 16 px. Same in both themes. -->
+  <rect fill="#15181e" width="64" height="64" rx="14"/>
+  <path d="M11 47Q19 46 25 39" fill="none" stroke="#7ed1b7" stroke-width="5" stroke-linecap="round"/>
+  <circle fill="#7ed1b7" cx="25" cy="39" r="7"/>
+  <circle fill="#9399a1" cx="35" cy="31" r="2.8"/>
+  <circle fill="#9399a1" cx="41.5" cy="27" r="2.8"/>
+  <circle fill="#15181e" stroke="#7ed1b7" stroke-width="4.5" cx="52" cy="21" r="6"/>
+</svg>

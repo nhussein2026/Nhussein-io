@@ -1,0 +1,154 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+
+// Every real page, for the "did you mean" line. The styleguide is left out on purpose.
+const projects = await getCollection("projects");
+const pages = ["/", "/work/", "/journey/", "/about/", ...projects.map((p) => `/work/${p.id}/`)];
+---
+
+<Base title="Page not found" description="This page does not exist on nhussein.io." noindex>
+  <!-- Centred in the space between header and footer. -->
+  <div class="flex min-h-[55dvh] flex-col items-center justify-center text-center">
+    <!-- The Home route, and the visitor as a dot off it: not on any stop, not joined to the
+         road, because they came from outside (a broken or mistyped link). -->
+    <svg viewBox="0 0 420 98" class="mb-2 w-full max-w-md" aria-hidden="true" focusable="false">
+      <path
+        d="M14 62Q40 60 64 50"
+        fill="none"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        style="stroke: var(--accent)"
+      ></path>
+      <path
+        d="M64 50Q100 36 120 40Q180 66 230 56Q280 44 320 30Q360 20 406 30"
+        fill="none"
+        stroke-width="1.4"
+        stroke-dasharray="2 5"
+        style="stroke: var(--text-subtle)"
+      ></path>
+      <circle cx="14" cy="62" r="4" style="fill: var(--accent)"></circle>
+      <circle cx="64" cy="50" r="6.5" style="fill: var(--accent)"></circle>
+      <circle
+        cx="120"
+        cy="40"
+        r="5"
+        stroke-width="2"
+        style="fill: var(--bg); stroke: var(--accent)"
+      ></circle>
+      <circle cx="230" cy="56" r="4" style="fill: var(--bg); stroke: var(--text-subtle)"></circle>
+      <circle cx="320" cy="30" r="4" style="fill: var(--bg); stroke: var(--text-subtle)"></circle>
+      <circle cx="406" cy="30" r="4" style="fill: var(--bg); stroke: var(--text-subtle)"></circle>
+      <!-- The visitor's own short trail, from outside (hollow ring) to where they landed. -->
+      <circle
+        cx="92"
+        cy="72"
+        r="4"
+        stroke-width="1.5"
+        style="fill: var(--bg); stroke: var(--danger)"
+      ></circle>
+      <path
+        d="M97 75Q128 94 165 84"
+        fill="none"
+        stroke-width="1.4"
+        stroke-dasharray="2 5"
+        style="stroke: var(--danger)"
+      ></path>
+      <circle cx="171" cy="82" r="5" style="fill: var(--danger)"></circle>
+      <text
+        x="183"
+        y="86"
+        font-size="11"
+        style="fill: var(--text-subtle); font-family: var(--font-mono)"
+      >
+        you are here
+      </text>
+    </svg>
+
+    <h1 class="text-2xl">This page isn't on the route</h1>
+
+    <!-- Two log lines: the request, then one way out. The script fills in the address and,
+         when a real page is close, swaps "try one of these" for "did you mean". Without
+         JavaScript it reads "GET this address" and "try one of these instead". -->
+    <div class="mt-6 rounded-md border border-line bg-surface px-4 py-3 text-left font-mono text-sm leading-7 text-subtle">
+      <div>
+        GET{" "}
+        <span id="nf-path" class="break-all text-text">
+          this address
+        </span>
+      </div>
+      <div id="nf-suggest" hidden>
+        <span class="text-accent" aria-hidden="true">
+          ↻
+        </span>{" "}
+        did you mean{" "}
+        <a id="nf-link" href="/">
+          /
+        </a>
+        ?
+      </div>
+      <div id="nf-try">
+        <span class="text-accent" aria-hidden="true">
+          ↻
+        </span>{" "}
+        try one of these instead ↓
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+      <Button href="/">Back to Home</Button>
+      <ul class="link-list flex gap-x-6">
+        <li>
+          <a href="/work/">Work</a>
+        </li>
+        <li>
+          <a href="/journey/">Journey</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<script is:inline define:vars={{ pages }}>
+  (() => {
+    const path = decodeURI(location.pathname);
+    const shown = document.getElementById("nf-path");
+    if (shown) shown.textContent = path;
+
+    // Closest real page by edit distance, on the whole path and on its last part
+    // (so /hop or /work/hopp both find /work/hop/). Suggest only when it is close.
+    const norm = (p) => p.toLowerCase().replace(/\/+$/, "") || "/";
+    const last = (p) => norm(p).split("/").pop() || "";
+    const dist = (a, b) => {
+      const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        let prev = row[0];
+        row[0] = i;
+        for (let j = 1; j <= b.length; j++) {
+          const keep = row[j];
+          row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+          prev = keep;
+        }
+      }
+      return row[b.length];
+    };
+    let best = null;
+    let bestScore = Infinity;
+    for (const page of pages) {
+      if (page === "/") continue;
+      const score = Math.min(dist(norm(path), norm(page)), dist(last(path), last(page)));
+      if (score < bestScore) {
+        best = page;
+        bestScore = score;
+      }
+    }
+    if (best && bestScore <= Math.max(2, Math.floor(last(best).length / 3))) {
+      const link = document.getElementById("nf-link");
+      link.href = best;
+      link.textContent = best;
+      document.getElementById("nf-suggest").hidden = false;
+      document.getElementById("nf-try").hidden = true;
+    }
+  })();
+</script>

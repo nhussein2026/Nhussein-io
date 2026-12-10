@@ -1,83 +1,105 @@
-# Nhussein-io
-"Explore my portfolio repository! As a Software Engineer and Web Developer, it showcases my skills through various projects. Each project demonstrates my proficiency in different technologies. Enjoy!"
+<!-- readme-standard: 1.1 -->
 
+# nhussein.io
 
+## Overview
 
-# colors:
- - #69d3e6
- - #0d1c31
- - #7DFCDB
+The personal site of Nasser Hussein: software engineer and Computer Engineering M.Sc. student at İTÜ. It explains my work, projects and path to someone who already found me on LinkedIn or GitHub.
 
+It is a static site: pages ship no JavaScript, load nothing from other companies' servers, and work with JavaScript turned off. Project and contribution data come from GitHub at build time.
 
+Live: <https://nhussein.io>
 
+## Project Journey
 
-# Getting Started with Create React App
+I started this repository in October 2023 as my first portfolio, a React site based on Brittany Chiang's v4 design. In November 2026 I began rebuilding it from scratch on Astro, in my own plain, editorial design, so that it says the same things as my CV, LinkedIn and GitHub. Version 2 went live in December 2026.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- **Role:** Sole developer and designer
+- **Team:** Solo
+- **Dates:** Oct 2023 – present
+- **AI use:** Version 1 was built by hand. Version 2 is built with Claude Code from my plan and design decisions; the commits it helped write say so (`Co-Authored-By`).
 
-## Available Scripts
+## Project Status
 
-In the project directory, you can run:
+**Active.** Version 2 is live at [nhussein.io](https://nhussein.io), built and published from `main`.
 
-### `npm start`
+## Technologies
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Category                  | Used                                                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Languages                 | TypeScript, Astro components, Markdown and YAML for content                                               |
+| Frameworks and Libraries  | Astro 7.4, Tailwind CSS 4.3, `@astrojs/sitemap`; Inter and JetBrains Mono, self-hosted through Fontsource |
+| Infrastructure and DevOps | GitHub Pages, GitHub Actions (CI, deploy, release), release-please                                        |
+| Development Tools         | Bun 1.4 (package manager and scripts), Node.js 26 LTS, `astro check`, Prettier, linkinator                |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## How to Run
 
-### `npm test`
+Needs [Bun](https://bun.sh) (the version is pinned in `package.json` under `packageManager`) and Node.js, which Astro runs on: 26 LTS, as in `.nvmrc` and CI.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```sh
+bun install
+bun run dev        # http://localhost:4321
+bun run build      # fetches GitHub data, then builds into dist/
+bun run preview    # serves dist/
+```
 
-### `npm run build`
+No configuration or secrets are needed: the GitHub data is fetched without a token. If GitHub does not answer during a build, the committed JSON files are used.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Checks, as CI runs them:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```sh
+bun run check:version   # package.json version is SemVer (and matches the tag, on a release)
+bun run check           # TypeScript and content schemas
+bun run check:links     # every internal link in dist/ resolves
+bun run check:content   # no "TO CONFIRM" left in the content (fails the deploy)
+bun run check:contrast  # colour tokens keep their contrast ratios
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Add a project
 
-### `npm run eject`
+1. Add `src/content/projects/<slug>.md` with the fields in `src/content.config.ts`. The body has four parts: The problem, My part, Key decisions, The result (and, when there is something honest to say, What I would change).
+2. Set `featured: true` and an `order` to put it on the home page (the first three are shown).
+3. Put screenshots (1600 × 900) next to it and reference them with `cover:`; they are resized at build time.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+A new job or degree is one edit in `src/data/profile.ts`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Versions and releases
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+[Semantic Versioning](https://semver.org). The version in `package.json` is the single source of truth and is shown in the footer, linked to its GitHub Release. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org). From 2.0.0 on, [release-please](https://github.com/googleapis/release-please) turns them into a release pull request, the changelog, the tag and the GitHub Release.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Project Structure
 
-## Learn More
+| Path                              | Holds                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `src/pages/`                      | One file per page: home, work, repositories (under work), journey, about, style guide, not found              |
+| `src/components/`, `src/layouts/` | Shared parts and the page layout                                                                              |
+| `src/styles/`                     | Design tokens (`tokens.css`) and global styles                                                                |
+| `src/data/profile.ts`             | Name, headline, links, experience, education, languages                                                       |
+| `src/data/skills.ts`              | Skills, each linked to the work that uses it                                                                  |
+| `src/content/projects/*.md`       | One story per project, shown on `/work`                                                                       |
+| `src/content/journey.yaml`        | Milestones on `/journey`                                                                                      |
+| `src/data/repos.json`             | Public repositories, refreshed by `scripts/fetch-repos.mjs` before each build                                 |
+| `src/data/contributions.json`     | GitHub contribution calendar, refreshed by `scripts/fetch-contributions.mjs`                                  |
+| `scripts/`                        | Data fetching, checks, and the source of the preview image (`og-image.html`, rendered by `render-images.mjs`) |
+| `public/`                         | Files served as they are: the CV, `CNAME`, icons, the preview image                                           |
+| `doc/`                            | The README standard my repositories follow                                                                    |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Limitations
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**Missing features**
 
-### Code Splitting
+- The repositories page does not yet read each repository's README (Project Journey and Project Status, as in the [README standard](doc/readme-standard.md)). It still shows the GitHub description.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Additional Documentation
 
-### Analyzing the Bundle Size
+- [How the site reads READMEs](doc/readme-standard.md).
+- [CHANGELOG.md](CHANGELOG.md): changes per released version.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Credits
 
-### Making a Progressive Web App
+- Version 1 (2023–2026) was based on [Brittany Chiang's v4](https://github.com/bchiang7/v4). It is kept under the tags [`v1.0.0`](https://github.com/nhussein2026/Nhussein-io/releases/tag/v1.0.0) and [`v1.0.1`](https://github.com/nhussein2026/Nhussein-io/releases/tag/v1.0.1). Version 2 shares no code or design with it.
+- Fonts: [Inter](https://rsms.me/inter/) by Rasmus Andersson and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), both under the SIL Open Font License.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## License
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+[MIT](LICENSE) © 2023 Nasser Hussein.

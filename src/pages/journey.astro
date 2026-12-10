@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Timeline from "../components/Timeline.astro";
+
+const milestones = (await getCollection("journey")).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+---
+
+<Base
+  title="Journey"
+  description="How Nasser Hussein got here: dated milestones from 2021 to today, in study, work, projects and community."
+>
+  <h1 class="text-2xl">Journey</h1>
+  <p class="mt-3 max-w-measure text-muted">
+    The path so far, newest first. Projects and code are on <a href="/work/">Work</a>.
+  </p>
+
+  <div class="mt-10">
+    <Timeline items={milestones} />
+  </div>
+</Base>

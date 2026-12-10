@@ -1,0 +1,59 @@
+name: Deploy
+
+# Builds and publishes nhussein.io to GitHub Pages.
+# Runs on every push to main, once a week (to refresh the repository list and the
+# heatmap), and by hand. Needs Settings → Pages → Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1" # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: No open TO CONFIRM markers
+        run: bun run check:content
+      - run: bun run check:contrast
+      - run: bun run check
+      - name: Build (prebuild fetches the repo list and heatmap data)
+        run: bun run build
+        env:
+          # The workflow's own token reads the contribution calendar from GitHub's API (I6).
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: bun run check:links
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run check:a11y
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,35 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "plain";
+  download?: boolean;
+  /** Opens in a new tab, marked with ↗ and a screen-reader note like every other external link. */
+  newTab?: boolean;
+  /** rel="me": only for your own profiles elsewhere (GitHub, LinkedIn). */
+  me?: boolean;
+}
+const { href, variant = "primary", download = false, newTab = false, me = false } = Astro.props;
+---
+
+<!-- min-h-11 = 44px tap target. Primary is ink, not colour. "plain" has a 3:1 border so it reads as a control.
+     One primary per view (see /styleguide). -->
+<a
+  href={href}
+  download={download || undefined}
+  target={newTab ? "_blank" : undefined}
+  rel={newTab ? (me ? "me noopener" : "noopener") : undefined}
+  class:list={[
+    "inline-flex min-h-11 items-center rounded-md px-4 font-medium no-underline",
+    variant === "primary"
+      ? "bg-text text-bg hover:bg-muted hover:text-bg"
+      : "border border-line-strong text-text hover:border-accent hover:text-text",
+  ]}
+>
+  <slot />
+  {newTab && (
+    <>
+      <span aria-hidden="true">&nbsp;↗</span>
+      <span class="sr-only"> (opens in a new tab)</span>
+    </>
+  )}
+</a>

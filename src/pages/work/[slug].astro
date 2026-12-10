@@ -1,0 +1,107 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/Button.astro";
+import StoryFacts from "../../components/StoryFacts.astro";
+import Figure from "../../components/Figure.astro";
+import { profile } from "../../data/profile";
+import { publicRepoUrl } from "../../data/site";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+  // Each story links to the next one; the last links back to the first.
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length]! },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  next: CollectionEntry<"projects">;
+}
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+
+const repoUrl = publicRepoUrl(d.repo);
+const links = [
+  d.live && { href: d.live, label: `Live: ${new URL(d.live).host}` },
+  ...(d.demos ?? []),
+  repoUrl && { href: repoUrl, label: "Code on GitHub" },
+  !repoUrl && d.code && { href: d.code, label: "Code on GitHub" },
+].filter(Boolean) as { href: string; label: string }[];
+---
+
+<Base
+  title={d.title}
+  description={`${d.title}: ${d.summary}. ${d.state}.${d.context ? ` ${d.context}.` : ""}`}
+>
+  <article>
+    <p class="text-sm">
+      <a href="/work/" class="inline-block py-1">
+        ← Work
+      </a>
+    </p>
+    <header class="mt-4">
+      <h1 class="text-2xl">{d.title}</h1>
+      <p class="mt-2 max-w-measure text-lg text-muted">{d.summary}</p>
+      <div class="mt-6">
+        <StoryFacts project={project} />
+      </div>
+      {/* The story's actions are buttons: the first (live site, demo or code) is the primary. */}
+      {links.length > 0 && (
+        <div class="mt-5 flex flex-wrap gap-3">
+          {links.map((l, i) => (
+            <Button href={l.href} variant={i === 0 ? "primary" : "plain"} newTab>
+              {l.label}
+            </Button>
+          ))}
+        </div>
+      )}
+      {d.demoNote && <p class="mt-3 max-w-measure text-sm text-muted">{d.demoNote}</p>}
+    </header>
+
+    {d.cover && (
+      <Figure
+        src={d.cover}
+        srcDark={d.coverDark}
+        alt={d.coverAlt ?? ""}
+        caption={d.coverCaption}
+        class="mt-8 mb-0"
+        eager
+      />
+    )}
+
+    <div class="story mt-10">
+      <Content />
+      {d.figures && d.figures.length > 0 && (
+        <>
+          <h2 id="screens">Screens</h2>
+          {/* The screens take the full width, like the cover, not only the text column. */}
+          <div class="story-wide">
+            {d.figures.map((f, i) => (
+              <Figure
+                src={f.src}
+                srcDark={f.srcDark}
+                alt={f.alt}
+                caption={f.caption}
+                class={i === 0 ? "mt-0" : ""}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  </article>
+
+  <nav aria-label="More work" class="mt-14 max-w-measure border-t border-line pt-6">
+    <p>
+      <span class="text-muted">Next: </span>
+      <a href={`/work/${next.id}/`}>{next.data.title} →</a>
+    </p>
+    <p class="mt-2 text-muted">
+      Questions about this project? <a href={`mailto:${profile.email}`}>Email me</a>.
+    </p>
+  </nav>
+</Base>

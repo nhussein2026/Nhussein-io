@@ -1,0 +1,130 @@
+---
+// GitHub contribution calendar, drawn at build time from src/data/contributions.json (D10).
+// No visitor's browser calls GitHub; every build refreshes the data (scripts/fetch-contributions.mjs).
+import data from "../data/contributions.json";
+
+// 10px cells and a 2.5px gap: 54 weeks fit the 768px column on desktop without scrolling.
+const CELL = 10;
+const GAP = 2.5;
+const STEP = CELL + GAP;
+const TOP = 20;
+const LEFT = 32; // width of the weekday column, which stays in place while the grid scrolls
+const PAD = 2; // keeps the first column's stroke inside the grid
+const LABEL = 12; // label size in px: the smallest text on the site (SVG is drawn 1:1)
+const LABEL_W = 26; // room a three-letter month label needs at that size
+
+const days = data.days;
+const firstWeekday = new Date(`${days[0]!.date}T00:00:00Z`).getUTCDay();
+const cells = days.map((d, i) => {
+  const slot = i + firstWeekday;
+  return { ...d, x: PAD + Math.floor(slot / 7) * STEP, y: TOP + (slot % 7) * STEP };
+});
+const weeks = Math.ceil((days.length + firstWeekday) / 7);
+const width = PAD + weeks * STEP;
+const height = TOP + 7 * STEP;
+
+const monthNames = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+const months = cells
+  .filter((c, i) => c.date.endsWith("-01") || i === 0)
+  .map((c) => ({ x: c.x, label: monthNames[Number(c.date.slice(5, 7)) - 1] }))
+  // Skip a label that would overlap the next one, or run past the right edge.
+  .filter((m, i, all) => !all[i + 1] || all[i + 1]!.x - m.x >= STEP * 3)
+  .filter((m) => m.x + LABEL_W <= width);
+
+// Sequential ramp from tokens.css: seq-0 is a day with no contributions.
+const fill = (level: number) => `var(--seq-${level})`;
+
+const activeDays = days.filter((d) => d.count > 0).length;
+const from = days[0]!.date;
+const to = days[days.length - 1]!.date;
+// Built from monthNames, not toLocaleDateString: en-GB writes September as "Sept" (R15).
+const fmt = (iso: string) =>
+  `${Number(iso.slice(8, 10))} ${monthNames[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+const summary = `${data.total.toLocaleString("en-US")} contributions on ${activeDays} of ${days.length} days, from ${fmt(from)} to ${fmt(to)}.`;
+---
+
+<figure>
+  <div class="flex">
+    <!-- Weekday labels: outside the scroll area, so they never scroll out of view. -->
+    <svg
+      viewBox={`0 0 ${LEFT} ${height}`}
+      width={LEFT}
+      height={height}
+      aria-hidden="true"
+      class="shrink-0 text-muted"
+    >
+      {[
+        [1, "Mon"],
+        [3, "Wed"],
+        [5, "Fri"],
+      ].map(([row, label]) => (
+        <text x="0" y={TOP + Number(row) * STEP + CELL} font-size={LABEL} fill="currentColor">
+          {label}
+        </text>
+      ))}
+    </svg>
+    <!-- row-reverse makes the scroll start at the newest weeks, with no JavaScript.
+         tabindex + role let keyboard users scroll it too (WCAG 2.1.1). -->
+    <div
+      class="flex min-w-0 flex-row-reverse overflow-x-auto pb-2"
+      tabindex="0"
+      role="region"
+      aria-label="Contribution calendar, scrolls sideways"
+    >
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        width={width}
+        height={height}
+        role="img"
+        aria-label={summary}
+        class="max-w-none shrink-0 text-muted"
+      >
+        {months.map((m) => (
+          <text x={m.x} y={LABEL + 1} font-size={LABEL} fill="currentColor">
+            {m.label}
+          </text>
+        ))}
+        {cells.map((c) => (
+          <rect
+            x={c.x}
+            y={c.y}
+            width={CELL}
+            height={CELL}
+            rx="2"
+            style={`fill: ${fill(c.level)}; stroke: ${c.level === 0 ? "var(--border)" : "none"}`}
+            stroke-width="0.5"
+          >
+            <title>{`${c.count} on ${fmt(c.date)}`}</title>
+          </rect>
+        ))}
+      </svg>
+    </div>
+  </div>
+  <figcaption class="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm text-muted">
+    <span class="max-w-measure">{summary}</span>
+    <!-- Legend: what the shades mean. The summary above already says it in words. -->
+    <span class="flex items-center gap-1.5" aria-hidden="true">
+      Less
+      {[0, 1, 2, 3, 4].map((level) => (
+        <span
+          class="inline-block size-[10px] rounded-sm"
+          style={`background: ${fill(level)}; ${level === 0 ? "box-shadow: inset 0 0 0 0.5px var(--border)" : ""}`}
+        />
+      ))}
+      More
+    </span>
+  </figcaption>
+</figure>
