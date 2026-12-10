@@ -4,7 +4,8 @@ import SkillList from "../components/SkillList.astro";
 import Section from "../components/Section.astro";
 import ContactBlock from "../components/ContactBlock.astro";
 import LanguageRoad from "../components/LanguageRoad.astro";
-import { experience, education, orgNotes } from "../data/profile";
+import ExternalLink from "../components/ExternalLink.astro";
+import { experience, education, orgNotes, type Course } from "../data/profile";
 
 // Dates as one short range: "Feb – Jul 2025" when both ends share a year, "now" for present.
 const range = (start: string | undefined, end: string) => {
@@ -14,6 +15,20 @@ const range = (start: string | undefined, end: string) => {
   const [, ey] = to.split(" ");
   return sy && sy === ey ? `${sm} – ${to}` : `${start} – ${to}`;
 };
+
+// Courses that have started, plus announced ones, each marked from its dates on the day of the
+// build (Istanbul time). A past course shows only its dates: the end date is not a result.
+const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" });
+const month = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const listed = (courses: Course[] = []) =>
+  courses
+    .filter((c) => c.announce || c.start <= today)
+    .map((c) => ({
+      name: c.name,
+      dates: range(month(c.start), month(c.end)),
+      state: c.start > today ? "next" : c.end >= today ? "now" : undefined,
+    }));
 
 // Roles grouped by company, in order, so a company shows once with its roles under it.
 const companies: { org: string; roles: typeof experience }[] = [];
@@ -97,8 +112,18 @@ for (const role of experience) {
           </p>
           <div class="max-w-measure">
             <h3 class="text-base font-semibold">{e.degree}</h3>
-            <p>{e.school}</p>
+            <p>{e.href ? <ExternalLink href={e.href}>{e.school}</ExternalLink> : e.school}</p>
             <p class="text-sm text-muted">{e.line}</p>
+            {e.courses && (
+              <ul class="mt-2 text-sm">
+                {listed(e.courses).map((c) => (
+                  <li class="flex flex-wrap gap-x-2">
+                    <span>{c.name}</span>
+                    <span class="text-muted">{[c.dates, c.state].filter(Boolean).join(" · ")}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </li>
       ))}

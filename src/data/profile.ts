@@ -70,7 +70,27 @@ export const experience: Experience[] = [
   },
 ];
 
-export const education = [
+export type Course = {
+  name: string;
+  /** First and last class, YYYY-MM-DD. */
+  start: string;
+  end: string;
+  /** Listed before it starts, as "next". Without it, a course appears on its first day. */
+  announce?: boolean;
+};
+
+export type Education = {
+  degree: string;
+  school: string;
+  /** The official page of the program. */
+  href?: string;
+  start?: string;
+  end: string;
+  line: string;
+  courses?: Course[];
+};
+
+export const education: Education[] = [
   {
     degree: "M.Sc. in Computer Engineering (thesis)",
     school: "İstanbul Teknik Üniversitesi (İTÜ)",
@@ -79,13 +99,26 @@ export const education = [
     line: "Turkish language preparation year",
   },
   {
-    // Names as on LinkedIn. In progress (Nov 2026 to Jun 2027). Name only the module running
-    // now; the machine learning modules start in Mar 2027. Update the line when a module ends.
+    // In progress (Nov 2026 to Jun 2027). Course names and dates from the official schedule:
+    // https://dijitaluniversiteplatformu.org/en/program/
+    // About marks each course "now" or "next" from its dates, at every build (weekly at least).
+    // The March courses stay hidden until they start: no machine learning claim before then.
     degree: "Artificial Intelligence (non-degree certificate program, in progress)",
     school: "Dijital Üniversite Platformu",
+    href: "https://dijitaluniversiteplatformu.org/en/okullar/yapay-zeka/",
     start: "Nov 2026",
     end: "present",
-    line: "Online, led by Türkiye's Council of Higher Education (YÖK). Current module: Introduction to Statistics and Python.",
+    line: "Online, led by Türkiye's Council of Higher Education (YÖK).",
+    courses: [
+      { name: "Introduction to Statistics", start: "2026-11-10", end: "2026-12-15" },
+      { name: "Python", start: "2026-12-25", end: "2027-01-22", announce: true },
+      { name: "Modern Software Development", start: "2027-03-03", end: "2027-06-02" },
+      {
+        name: "Artificial Intelligence: Machine Learning",
+        start: "2027-03-05",
+        end: "2027-06-04",
+      },
+    ],
   },
   {
     degree: "B.Sc. in Software Engineering",
