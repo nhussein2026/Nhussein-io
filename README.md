@@ -12,7 +12,7 @@ Live: <https://nhussein.io>
 
 ## Project Journey
 
-I started this repository in October 2023 as my first portfolio, a React site based on Brittany Chiang's v4 design. In November 2026 I began rebuilding it from scratch on Astro, in my own plain, editorial design, so that it says the same things as my CV, LinkedIn and GitHub. Version 2 is planned to go live on 5 February 2027.
+I started this repository in October 2023 as my first portfolio, a React site based on Brittany Chiang's v4 design. In November 2026 I began rebuilding it from scratch on Astro, in my own plain, editorial design, so that it says the same things as my CV, LinkedIn and GitHub. Version 2 went live in December 2026.
 
 - **Role:** Sole developer and designer
 - **Team:** Solo
@@ -21,7 +21,7 @@ I started this repository in October 2023 as my first portfolio, a React site ba
 
 ## Project Status
 
-**Active.** Version 2 is a release candidate on the `v2` branch (`2.0.0-rc.1`); `nhussein.io` still serves version 1 until the launch.
+**Active.** Version 2 is live at [nhussein.io](https://nhussein.io), built and published from `main`.
 
 ## Technologies
 
@@ -65,7 +65,7 @@ A new job or degree is one edit in `src/data/profile.ts`.
 
 ### Versions and releases
 
-[Semantic Versioning](https://semver.org). The version in `package.json` is the single source of truth and is shown in the footer, linked to its GitHub Release. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org). After launch, [release-please](https://github.com/googleapis/release-please) turns them into a release pull request, the changelog, the tag and the GitHub Release.
+[Semantic Versioning](https://semver.org). The version in `package.json` is the single source of truth and is shown in the footer, linked to its GitHub Release. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org). From 2.0.0 on, [release-please](https://github.com/googleapis/release-please) turns them into a release pull request, the changelog, the tag and the GitHub Release.
 
 ## Project Structure
 
@@ -82,7 +82,7 @@ A new job or degree is one edit in `src/data/profile.ts`.
 | `src/data/contributions.json`     | GitHub contribution calendar, refreshed by `scripts/fetch-contributions.mjs`                                  |
 | `scripts/`                        | Data fetching, checks, and the source of the preview image (`og-image.html`, rendered by `render-images.mjs`) |
 | `public/`                         | Files served as they are: the CV, `CNAME`, icons, the preview image                                           |
-| `doc/`                            | The rebuild plan, delivery log, open questions and backlog                                                    |
+| `doc/`                            | The README standard my repositories follow                                                                    |
 
 ## Limitations
 

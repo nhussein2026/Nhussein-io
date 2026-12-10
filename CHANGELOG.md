@@ -4,6 +4,14 @@ All notable changes to nhussein.io. The format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-10
+
+Version 2 goes live: nhussein.io rebuilt from scratch on Astro, in my own design. The entries for 2.0.0-rc.1 and 2.0.0-alpha.1 below list everything that is new since version 1.
+
+### Changed
+- Footer on phones and tablets: two lines, with contact first and the date, version and source below.
+- Skills on phones: the years above every skill, and the dates written beside each place I used it.
+
 ## [2.0.0-rc.1] - 2026-12-10
 
 Every page is finished and checked. This is the version that goes live if the last read-through finds nothing.
@@ -64,7 +72,8 @@ The site is rebuilt from scratch on Astro. Work in progress on the `v2` branch; 
 
 Version 1 of the site (2023–2026), built with Create React App and based on Brittany Chiang's v4. Tagged as it stands at `e66880d`.
 
-[Unreleased]: https://github.com/nhussein2026/Nhussein-io/compare/v2.0.0-rc.1...HEAD
+[Unreleased]: https://github.com/nhussein2026/Nhussein-io/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/nhussein2026/Nhussein-io/compare/v1.0.1...v2.0.0
 [2.0.0-rc.1]: https://github.com/nhussein2026/Nhussein-io/compare/v2.0.0-alpha.1...v2.0.0-rc.1
 [2.0.0-alpha.1]: https://github.com/nhussein2026/Nhussein-io/compare/v1.0.1...v2.0.0-alpha.1
 [1.0.1]: https://github.com/nhussein2026/Nhussein-io/compare/v1.0.0...v1.0.1
