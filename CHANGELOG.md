@@ -4,26 +4,35 @@ All notable changes to nhussein.io. The format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
+## [2.0.0-rc.1] - 2026-12-10
+
+Every page is finished and checked. This is the version that goes live if the last read-through finds nothing.
+
 ### Added
+- The Mawaheb story, with its demos.
+- Screenshots on the Hop, Mawaheb and Safha stories, opened in a simple viewer; light and dark copies for Hop and Safha.
+- Story facts: project state, dates, team and stack, on a shared time bar.
+- Work: the GitHub activity heatmap, and a page with every reviewed repository (`/work/repositories/`).
+- About: skills on a time axis with the places I used them, languages on a route, and the courses of my certificate program with a link to its official page.
+- A light and dark switch in the header, a colour control in the footer, the N. mark and a new icon.
+- A not-found page that suggests the address you may have meant.
 - Accessibility check in CI and before each deploy: axe-core, WCAG 2.2 A and AA, every page at phone and laptop width in both themes.
-- Screenshots on the Mawaheb and Safha stories, with a script that captures them the same way each time.
-- Project state (Live, In use, Maintained, Archived, Offline) with a dot, and dates, team and stack on every project row.
-- The N. mark beside the name in the header.
-- Contact links (Email, GitHub, LinkedIn, CV) in Home's first screen.
-- Heatmap legend; Journey links repositories to their stories.
 
 ### Changed
-- Story actions (live site, demos, code) are buttons.
-- One contact block on Home and About; one spacing scale; headings at weight 600; two corner radii.
-- Every link that opens a new tab shows ↗.
-- The Mawaheb story follows the five-part format.
+- New design: ink and calm mint colours, one type and spacing scale, stories laid out as case studies.
+- Journey is a timeline of milestones only; repositories moved to Work.
+- `/resources` and `/github-profile` now lead to `/work/repositories/`.
+- New public CV. Same address.
+- Links that open a new tab say so: a GitHub mark for GitHub, ↗ for other sites.
+- Contact links are in Home's first screen.
 
 ### Fixed
+- Text no longer moves when the fonts arrive.
+- Links in the skills chart are easier to tap on phones.
 - Links in running text are underlined again (WCAG 1.4.1).
 - The heatmap can be scrolled by keyboard, and its labels are no longer 10px or clipped.
-- Story section labels are visible on phones.
 
-## [2.0.0-alpha.1] - Unreleased
+## [2.0.0-alpha.1] - 2026-11-17
 
 The site is rebuilt from scratch on Astro. Work in progress on the `v2` branch; not live yet.
 
@@ -55,6 +64,8 @@ The site is rebuilt from scratch on Astro. Work in progress on the `v2` branch; 
 
 Version 1 of the site (2023–2026), built with Create React App and based on Brittany Chiang's v4. Tagged as it stands at `e66880d`.
 
-[Unreleased]: https://github.com/nhussein2026/Nhussein-io/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/nhussein2026/Nhussein-io/compare/v2.0.0-rc.1...HEAD
+[2.0.0-rc.1]: https://github.com/nhussein2026/Nhussein-io/compare/v2.0.0-alpha.1...v2.0.0-rc.1
+[2.0.0-alpha.1]: https://github.com/nhussein2026/Nhussein-io/compare/v1.0.1...v2.0.0-alpha.1
 [1.0.1]: https://github.com/nhussein2026/Nhussein-io/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/nhussein2026/Nhussein-io/releases/tag/v1.0.0
