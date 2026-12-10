@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import mono from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { profile } from "../data/profile";
@@ -54,6 +56,9 @@ const personLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <!-- The two fonts every page uses, fetched early so the text does not move when they arrive. -->
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

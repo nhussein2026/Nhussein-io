@@ -83,11 +83,12 @@ const dates = (p: Place) =>
                       ) : (
                         p.label
                       );
+                      // Phones: 24px rows, so each link can be tapped (WCAG 2.5.8).
                       return (
-                        <li class="relative h-4">
+                        <li class="relative h-6 sm:h-4">
                           <span
                             class:list={[
-                              "bar absolute top-1 h-[7px] rounded-sm",
+                              "bar absolute top-2 h-[7px] rounded-sm sm:top-1",
                               p.work ? "bg-accent" : "project",
                             ]}
                             style={`left:${pct(from)}%;width:${Math.max(pct(to) - pct(from), 1)}%`}

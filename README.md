@@ -21,7 +21,7 @@ I started this repository in October 2023 as my first portfolio, a React site ba
 
 ## Project Status
 
-**Active.** Version 2 is in development on the `v2` branch (`2.0.0-alpha.1`); `nhussein.io` still serves version 1 until the launch.
+**Active.** Version 2 is a release candidate on the `v2` branch (`2.0.0-rc.1`); `nhussein.io` still serves version 1 until the launch.
 
 ## Technologies
 
