@@ -11,13 +11,13 @@ const built = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbu
 <footer class="border-t border-line text-sm text-muted">
   <div class="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-8 sm:flex-row sm:items-baseline sm:justify-between sm:px-6">
     <!-- The ↻ uses the accent, so it follows the colour dot too. -->
-    <p class="font-mono text-xs text-subtle">
+    <p class="shrink-0 font-mono text-xs whitespace-nowrap text-subtle">
       <span class="text-accent" aria-hidden="true">
         ↻
       </span>{" "}
       updated <time datetime={built}>{built}</time>
     </p>
-    <ul class="link-list flex flex-wrap gap-x-5">
+    <ul class="link-list flex flex-wrap gap-x-5 sm:justify-end">
       <li>
         <a href={`mailto:${profile.email}`}>Email</a>
       </li>

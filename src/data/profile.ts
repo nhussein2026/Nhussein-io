@@ -70,13 +70,55 @@ export const experience: Experience[] = [
   },
 ];
 
-export const education = [
+export type Course = {
+  name: string;
+  /** First and last class, YYYY-MM-DD. */
+  start: string;
+  end: string;
+  /** Listed before it starts, as "next". Without it, a course appears on its first day. */
+  announce?: boolean;
+};
+
+export type Education = {
+  degree: string;
+  school: string;
+  /** The official page of the program. */
+  href?: string;
+  start?: string;
+  end: string;
+  line: string;
+  courses?: Course[];
+};
+
+export const education: Education[] = [
   {
     degree: "M.Sc. in Computer Engineering (thesis)",
     school: "İstanbul Teknik Üniversitesi (İTÜ)",
     start: "Sep 2026",
     end: "present",
     line: "Turkish language preparation year",
+  },
+  {
+    // In progress (Nov 2026 to Jun 2027). Course names and dates from the official schedule:
+    // https://dijitaluniversiteplatformu.org/en/program/
+    // About marks each course "now" or "next" from its dates, at every build (weekly at least).
+    // The March courses stay hidden until they start: no machine learning claim before then.
+    degree: "Artificial Intelligence (non-degree certificate program, in progress)",
+    school: "Dijital Üniversite Platformu",
+    href: "https://dijitaluniversiteplatformu.org/en/okullar/yapay-zeka/",
+    start: "Nov 2026",
+    end: "present",
+    line: "Online, led by Türkiye's Council of Higher Education (YÖK).",
+    courses: [
+      { name: "Introduction to Statistics", start: "2026-11-10", end: "2026-12-15" },
+      { name: "Python", start: "2026-12-25", end: "2027-01-22", announce: true },
+      { name: "Modern Software Development", start: "2027-03-03", end: "2027-06-02" },
+      {
+        name: "Artificial Intelligence: Machine Learning",
+        start: "2027-03-05",
+        end: "2027-06-04",
+      },
+    ],
   },
   {
     degree: "B.Sc. in Software Engineering",
@@ -96,18 +138,22 @@ export const education = [
 
 // Languages on one road (About): A1 → C1, then Native. C2 is left out: for Turkish, C1 is
 // the top level a learner aims for. `at` is where I am, `goal` the next stop I am working toward.
-// English sits at B1, the ETS mapping of TOEFL iBT 67 (42–71 = B1); no self-estimate on the
-// site. Update it after the İTÜ English exam (Jan 2027). The score is valid until 1 Nov 2027.
+// English has no `at`, so it is listed under the road but not drawn on it: "Professional", as on
+// the CV and LinkedIn, is not a CEFR level. Give it a stop after the İTÜ English exam (Jan 2027).
+// Remove the TOEFL note after 1 Nov 2027, when the score expires.
+// Listed in this order under the road.
 export const languageStops = ["A1", "A2", "B1", "B2", "C1", "Native"] as const;
 export type LanguageStop = (typeof languageStops)[number];
 
 export const languages: {
   name: string;
-  at: LanguageStop;
+  at?: LanguageStop;
   goal?: LanguageStop;
   detail: string;
   note?: string;
 }[] = [
+  { name: "Arabic", at: "Native", detail: "Native" },
+  { name: "English", detail: "Professional", note: "TOEFL iBT, Nov 2025" },
   {
     name: "Turkish",
     at: "A2",
@@ -115,6 +161,4 @@ export const languages: {
     detail: "A2 now, aiming for C1",
     note: "İTÜ preparation year",
   },
-  { name: "English", at: "B1", detail: "B1", note: "TOEFL iBT 67, Nov 2025" },
-  { name: "Arabic", at: "Native", detail: "Native" },
 ];

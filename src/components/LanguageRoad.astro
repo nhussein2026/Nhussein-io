@@ -1,7 +1,7 @@
 ---
 // Languages as travellers on one road, drawn in the route art's language (RouteArt.astro):
 // a dotted road, a "now" dot with a soft halo for where each language stands, and a hollow
-// mint stop for a goal. The details row under it says the same in words; the picture is
+// mint stop for a goal. A language without a level is only in the details. The details row under it says the same in words; the picture is
 // hidden from screen readers, which read the details.
 import { languages, languageStops } from "../data/profile";
 
@@ -22,14 +22,12 @@ function road(): string {
 }
 
 const index = (s: string) => languageStops.indexOf(s as (typeof languageStops)[number]);
-const taken = new Set(languages.map((l) => index(l.at)));
+const placed = languages.flatMap((l) => (l.at ? [{ name: l.name, i: index(l.at) }] : []));
+const taken = new Set(placed.map((l) => l.i));
 const goals = new Map(
   languages.filter((l) => l.goal).map((l) => [index(l.goal!), l.name] as const),
 );
 const last = languageStops.length - 1;
-
-// Details read in the order of the road's far end first: Arabic, English, Turkish.
-const details = [...languages].sort((a, b) => index(b.at) - index(a.at));
 ---
 
 <figure class="max-w-measure">
@@ -80,8 +78,7 @@ const details = [...languages].sort((a, b) => index(b.at) - index(a.at));
       );
     })}
 
-    {languages.map((l) => {
-      const i = index(l.at);
+    {placed.map(({ name, i }) => {
       const x = sx(i);
       const y = fy(x);
       const end = i === last;
@@ -98,7 +95,7 @@ const details = [...languages].sort((a, b) => index(b.at) - index(a.at));
             style="stroke: var(--border-strong)"
           ></line>
           <text x={x} y={y - 28} dx={end ? 8 : 0} text-anchor={end ? "end" : "middle"} class="name">
-            {l.name}
+            {name}
           </text>
         </g>
       );
@@ -106,7 +103,7 @@ const details = [...languages].sort((a, b) => index(b.at) - index(a.at));
   </svg>
 
   <figcaption class="mt-3 flex flex-wrap gap-x-10 gap-y-3 border-t border-line pt-3 text-sm">
-    {details.map((l) => (
+    {languages.map((l) => (
       <div>
         <span class="label">{l.name}</span>
         <span class="text-text">{l.detail}</span>

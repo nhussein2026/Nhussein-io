@@ -45,7 +45,7 @@ const featured = (await getCollection("projects", ({ data }) => data.featured))
         </ExternalLink>
       </li>
       <li>
-        <a href={profile.cv}>CV (PDF)</a>
+        <ExternalLink href={profile.cv}>CV (PDF)</ExternalLink>
       </li>
     </ul>
   </section>

@@ -19,7 +19,7 @@ Eskici was our graduation project for the B.Sc. in Software Engineering at İsta
 
 ## My part
 
-I led a team of three and wrote 90 of the project's 112 commits. I built the hardest parts myself: real-time messaging between buyers and sellers, and a reporting system for listings.
+I led a team of three and built the hardest parts myself: real-time messaging between buyers and sellers, and a reporting system for listings.
 
 ## Key decisions
 
